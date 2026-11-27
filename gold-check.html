@@ -33,6 +33,10 @@ h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
 .big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; margin-top: 18px; border-radius: 16px; border: 0; background: var(--acc); color: #fff; font: 800 18px/1 'Sora', sans-serif; }
 .big svg { width: 22px; height: 22px; }
 .file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.gst2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.gst2 label { display: block; font-weight: 700; font-size: 13px; color: var(--soft); margin-top: 6px; }
+.gst2 input { min-width: 0; }
+.pickbtn { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 8px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px; cursor: pointer; }
 .or { margin: 10px 0 0; text-align: center; color: var(--soft); font-size: 13.5px; font-weight: 600; }
 .scan { margin-top: 14px; position: relative; border-radius: 18px; overflow: hidden; background: #111; box-shadow: var(--shadow); min-height: 160px; }
 .scan img { display: block; width: 100%; max-height: 50vh; object-fit: contain; opacity: .9; }
@@ -68,7 +72,7 @@ h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
 .r:last-child { border-bottom: 0; }
 .r .l { font-weight: 600; } .r .l small { display: block; color: var(--soft); font-weight: 600; font-size: 12.5px; margin-top: 1px; }
 .r .a { font-weight: 800; font-variant-numeric: tabular-nums; }
-.r.hot .a { color: var(--hot); } .r.mut .a { color: #4F566B; }
+.r.hot .a { color: var(--hot); } .r.good .a { color: var(--good); } .r.mut .a { color: #4F566B; }
 .r.total { border-top: 2px solid var(--ink); border-bottom: 0; } .r.total .l, .r.total .a { font-weight: 800; }
 .tips { display: grid; gap: 8px; }
 .tip { background: var(--card); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); font-size: 14.5px; border-left: 6px solid var(--acc); }
@@ -87,10 +91,12 @@ h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
   <h1>Are the making charges fair?</h1>
   <p class="sub">Put in your jewellery bill or estimate. See how much is gold, how much is making charges, and what you get back if you sell it.</p>
 
-  <label class="big" for="pick">
+  <label class="big" for="cam">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-    Snap the bill or estimate
+    Take a photo of the bill
   </label>
+  <input class="file" id="cam" type="file" accept="image/*" capture="environment">
+  <label class="pickbtn" for="pick">Choose a photo or screenshot</label>
   <input class="file" id="pick" type="file" accept="image/*">
   <p class="or">or type the numbers below</p>
 
@@ -117,19 +123,33 @@ h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
     </div>
     <div class="f">
       <label for="mk">Making charges</label>
-      <small>Also called VA, wastage or labour.</small>
+      <small>Also called VA, wastage or labour. If the bill shows VA in grams, choose "VA in grams".</small>
       <div class="pair">
         <input id="mk" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 12">
         <select id="mku" aria-label="Making charge unit">
           <option value="pct">% of gold</option>
           <option value="rs">₹ total</option>
           <option value="pg">₹ per gram</option>
+          <option value="vag">VA in grams</option>
         </select>
       </div>
     </div>
     <div class="f">
       <label for="stone">Stones and other charges ₹ <span class="opt">(optional)</span></label>
       <input id="stone" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+    </div>
+    <div class="f">
+      <label for="disc">Discount ₹ <span class="opt">(optional)</span></label>
+      <small>Any discount the shop gives on making or the bill.</small>
+      <input id="disc" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+    </div>
+    <div class="f">
+      <span class="lb">GST on the bill <span class="opt">(optional)</span></span>
+      <small>Type the CGST and SGST amounts to check them. Each should be 1.5%.</small>
+      <div class="gst2">
+        <div><label for="cgst">CGST ₹</label><input id="cgst" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 1985"></div>
+        <div><label for="sgst">SGST ₹</label><input id="sgst" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 1985"></div>
+      </div>
     </div>
     <div class="f">
       <label for="total">Total on the bill ₹ <span class="opt">(optional)</span></label>
@@ -172,10 +192,14 @@ function calc() {
   const kt = document.querySelector('input[name=kt]:checked').value;
   if (!(w > 0 && rate > 0)) { $('result').hidden = true; return; }
   const gold = w * rate;
-  const making = u === 'pct' ? gold * mk / 100 : u === 'pg' ? w * mk : mk;
+  const making = u === 'pct' ? gold * mk / 100 : u === 'pg' ? w * mk : u === 'vag' ? mk * rate : mk;
   const mp = making / gold * 100;
-  const gst = 0.03 * (gold + making + stones);
-  const est = gold + making + stones + gst;
+  const disc = Math.min(num('disc'), gold + making + stones), cg = num('cgst'), sg = num('sgst');
+  const taxable = gold + making + stones - disc;
+  const half = 0.015 * taxable;                       // CGST 1.5% + SGST 1.5% = 3% GST
+  const cgst = cg > 0 ? cg : half, sgst = sg > 0 ? sg : half;
+  const gst = cgst + sgst;
+  const est = taxable + gst;
 
   let cls, verdict;
   if (mp <= 8) { cls = 'good'; verdict = 'Low. A good deal for most jewellery.'; }
@@ -195,19 +219,25 @@ function calc() {
     d.lastChild.textContent = a; R.appendChild(d);
   };
   add('', 'Gold value', w + ' g × ' + rs(rate) + ' (' + kt + 'K, ' + KT[kt] + ')', rs(gold));
-  add('hot', 'Making charges', (Math.round(mp * 10) / 10) + '% of gold' + (u !== 'pg' ? ' · ' + rs(making / w) + ' a gram' : ''), rs(making));
+  add('hot', 'Making charges', (u === 'vag' ? 'VA ' + mk + ' g × ' + rs(rate) + ' · ' : '') + (Math.round(mp * 10) / 10) + '% of gold' + (u !== 'pg' ? ' · ' + rs(making / w) + ' a gram' : ''), rs(making));
   if (stones) add('mut', 'Stones and other', '', rs(stones));
-  add('mut', 'GST', '3% of the above', rs(gst));
+  if (disc) add('good', 'Discount', '', '− ' + rs(disc));
+  const gstRow = (name, v, typed) => {
+    const off = typed && Math.abs(v - half) > Math.max(20, half * 0.02);
+    add(off ? 'hot' : 'mut', name, typed ? (off ? 'On the bill. Should be ' + rs(half) + ' (1.5%)' : 'On the bill · 1.5%, correct') : '1.5% of ' + rs(taxable), rs(v));
+  };
+  gstRow('CGST', cgst, cg > 0); gstRow('SGST', sgst, sg > 0);
   add('total', total ? 'Should come to' : 'You pay', '', rs(est));
   if (total) add(Math.abs(total - est) > Math.max(100, est * 0.005) ? 'hot' : '', 'Your bill says', total > est ? rs(total - est) + ' more than it should' : total < est ? rs(est - total) + ' less: maybe a discount' : 'Adds up', rs(total));
 
   const T = $('tips'); T.innerHTML = '';
   const tip = (cls, h) => { const d = document.createElement('div'); d.className = 'tip ' + cls; d.innerHTML = h; T.appendChild(d); };
-  if (total && total - est > Math.max(100, est * 0.005)) tip('hot', 'The bill is <b>' + rs(total - est) + ' more</b> than gold + making + stones + GST. Ask what that amount is for.');
+  if (total && total - est > Math.max(100, est * 0.005)) tip('hot', 'The bill is <b>' + rs(total - est) + ' more</b> than gold + making + stones − discount + GST. Ask what that amount is for.');
+  if ((cg > 0 && Math.abs(cg - half) > Math.max(20, half * 0.02)) || (sg > 0 && Math.abs(sg - half) > Math.max(20, half * 0.02))) tip('hot', 'CGST and SGST should each be <b>1.5%</b> of the price after discount: ' + rs(half) + '. The bill\'s GST is different. Ask the shop to explain it.');
   if (mkt > 0 && rate > mkt * 1.005) tip('hot', 'The bill\'s gold rate is ' + rs(rate - mkt) + ' a gram above today\'s rate. That is <b>' + rs((rate - mkt) * w) + ' extra</b> on this piece.');
   else if (mkt > 0) tip('good', 'The bill\'s gold rate matches today\'s market rate.');
   const back = gold * 0.97 * (mkt > 0 ? mkt / rate : 1);
-  tip('', 'Selling it back later? You get roughly the gold value at that day\'s rate, minus 2–3%: about <b>' + rs(back) + '</b> today. The <b>' + rs(making + gst) + '</b> of making and GST does not come back.');
+  tip('', 'Selling it back later? You get roughly the gold value at that day\'s rate, minus 2–3%: about <b>' + rs(back) + '</b> today. The <b>' + rs(est - gold) + '</b> of making and GST does not come back.');
   tip('', 'Check the piece has the BIS hallmark with a 6-digit HUID code, and that gold is weighed without the stones.');
   $('result').hidden = false;
 }
@@ -240,13 +270,18 @@ function parseGold(raw) {
   out.wt = g(/(?:net\s*w(?:eigh)?t|n\.?\s*wt|net\s*gold)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
   if (!(out.wt > 0)) out.wt = g(/(?:gross\s*w(?:eigh)?t|g\.?\s*wt|weight|wt)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
   out.rate = g(/(?:gold\s*rate|rate\s*(?:per|\/)\s*g(?:ra)?m?|rate)[^\d\n]{0,20}(\d{4,5}(?:\.\d{1,2})?)/i);
+  const vg = t.match(/(?:v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,3}\.\d{1,3})\s*[^\w\n%]{0,2}\s*(?:g|gm|gms|grams?)\b/i)
+    || t.match(/(?:v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,2}\.\d{3})(?!\s*%)/i);   // 1.250 with no % is grams
   const mp = t.match(/(?:making|m\.?\s*c\b|labou?r|v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
-  if (mp) { out.mk = parseFloat(mp[1]); out.mku = 'pct'; }
+  if (vg && +vg[1] > 0) { out.mk = parseFloat(vg[1]); out.mku = 'vag'; }
+  else if (mp) { out.mk = parseFloat(mp[1]); out.mku = 'pct'; }
   else { const mr = g(/(?:making|m\.?\s*c\b|labou?r)\s*(?:charges?)?[^\d\n]{0,15}(\d{2,6}(?:\.\d{1,2})?)/i); if (mr > 0) { out.mk = mr; out.mku = 'rs'; } }
+  const lineNum = re => { const L = t.split(/\n/).find(l => re.test(l)); if (!L) return NaN; const n = (L.replace(/\d+(?:\.\d+)?\s*%/g, '').match(/\d{1,7}(?:\.\d{1,2})?/g) || []).map(Number); return n.length ? n[n.length - 1] : NaN; };
+  out.cgst = lineNum(/c\s*g\s*s\s*t/i); out.sgst = lineNum(/s\s*g\s*s\s*t/i); out.disc = lineNum(/discount|disc\b|less\b/i);
   out.total = g(/(?:net\s*amount|grand\s*total|net\s*payable|amount\s*payable|total\s*amount|invoice\s*total|bill\s*amount)[^\d\n]{0,20}(\d{3,8}(?:\.\d{1,2})?)/i);
   return out;
 }
-$('pick').addEventListener('change', async e => {
+async function onPhoto(e) {
   const f = e.target.files && e.target.files[0]; e.target.value = '';
   if (!f) return;
   const url = URL.createObjectURL(f);
@@ -259,7 +294,7 @@ $('pick').addEventListener('change', async e => {
     const o = parseGold(data.text || '');
     let found = 0;
     if (o.kt) document.querySelector('input[name=kt][value="' + o.kt + '"]').checked = true;
-    for (const k of ['wt', 'rate', 'mk', 'total']) if (o[k] > 0) { $(k).value = o[k]; found++; }
+    for (const k of ['wt', 'rate', 'mk', 'total', 'cgst', 'sgst', 'disc']) if (o[k] > 0) { $(k).value = o[k]; found++; }
     if (o.mku) $('mku').value = o.mku;
     msg(found >= 2, found ? 'Filled in ' + found + ' numbers from the photo. Check each one against the bill and fill the rest.' : "Couldn't read this clearly. Type the numbers from the bill.");
   } catch (err) {
@@ -267,10 +302,11 @@ $('pick').addEventListener('change', async e => {
   }
   $('scan').hidden = true;
   calc();
-});
+}
+for (const id of ['cam', 'pick']) $(id).addEventListener('change', onPhoto);
 function msg(ok, t) { const m = $('readmsg'); m.hidden = false; m.className = 'msg' + (ok ? ' ok' : ''); m.textContent = t; }
 
-document.querySelectorAll('input, select').forEach(el => { if (el.id !== 'pick') el.addEventListener('input', calc); });
+document.querySelectorAll('input, select').forEach(el => { if (el.id !== 'pick' && el.id !== 'cam') el.addEventListener('input', calc); });
 $('share').onclick = async () => {
   const data = { title: 'Gold Check', text: 'Check the making charges on your jewellery bill before you pay.', url: location.href.split('#')[0] };
   try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
