@@ -3,492 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bill Check · why is my current bill so high?</title>
-<meta name="description" content="Snap your Telangana or Andhra Pradesh electricity bill. See your units, your slab, what each slab cost and why the bill jumped. Free, and nothing is uploaded.">
-<meta name="theme-color" content="#F4F2EA">
-<meta property="og:title" content="Bill Check: why is my current bill so high?">
-<meta property="og:description" content="Snap your TG or AP electricity bill. See your slab and why it jumped. Free, nothing uploaded.">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Ravi's free apps</title>
+<meta name="description" content="Free apps for small everyday problems. No sign-up, nothing uploaded.">
+<meta name="theme-color" content="#F6F4EE">
+<meta property="og:title" content="Ravi's free apps">
+<meta property="og:description" content="Free apps for small everyday problems. No sign-up, nothing uploaded.">
+<link rel="icon" href="ravi.svg" type="image/svg+xml">
 <style>
-:root { --bg: #F4F2EA; --card: #FFFFFF; --ink: #14203A; --soft: #626B7A; --line: #E2DED2; --acc: #1F4FD8; --accbg: #E4EBFC;
-  --hot: #E4610F; --hotbg: #FDEBDD; --good: #1E8E3E; --goodbg: #E6F4EA; --shadow: 0 1px 2px rgba(20,32,58,.06), 0 10px 28px rgba(20,32,58,.08); }
+:root { --bg: #F6F4EE; --card: #fff; --ink: #16181D; --sub: #5E6169; --line: #E8E4DA; --acc: #1F4FD8; --acc2: #E4EBFC; }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; color-scheme: light; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-button, input, select { font: inherit; color: inherit; }
-button, label.big, label.btn { cursor: pointer; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
-.wrap { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 48px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-.brand img { width: 36px; height: 36px; flex: none; }
-.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
-h1 { margin: 18px 0 6px; font: 800 34px/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
-.sub { margin: 0; color: var(--soft); font-size: 15.5px; }
-.start { display: grid; gap: 10px; margin-top: 18px; }
-.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; border-radius: 16px; border: 0; background: var(--acc); color: #fff; font: 800 18px/1 'Sora', sans-serif; }
-.big.dark { background: var(--ink); }
-.big svg { width: 22px; height: 22px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 10px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 14.5px; line-height: 1.15; }
-.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.how { margin-top: 16px; background: var(--card); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); font-size: 14.5px; }
-.how ol { margin: 4px 0 0; padding-left: 20px; } .how li { margin: 3px 0; }
-.how p { margin: 8px 0 0; color: var(--soft); font-size: 13.5px; }
-/* reading */
-.scan { margin-top: 18px; position: relative; border-radius: 18px; overflow: hidden; background: #111; box-shadow: var(--shadow); min-height: 200px; }
-.scan img { display: block; width: 100%; max-height: 62vh; object-fit: contain; opacity: .9; }
-.scan .bar { position: absolute; left: 0; right: 0; height: 80px; top: 0; background: linear-gradient(transparent, rgba(31,79,216,.32) 85%, #5B86FF); border-bottom: 3px solid #5B86FF; animation: sweep 1.5s ease-in-out infinite alternate; }
-@keyframes sweep { from { transform: translateY(-80px); } to { transform: translateY(calc(62vh - 10px)); } }
-@media (prefers-reduced-motion: reduce) { .scan .bar { animation: none; opacity: .5; } }
-.scan .say { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(20,32,58,.9); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
-/* confirm */
-h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
-.form { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 6px 16px 14px; }
-.f { padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.f:last-of-type { border-bottom: 0; }
-.f > label, .f > .lb { display: block; font-weight: 700; font-size: 15px; }
-.f small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; margin-top: 1px; }
-.f input[type=number] { margin-top: 6px; width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 18px; font-weight: 800; background: #FAF9F5; font-variant-numeric: tabular-nums; }
-.f input[type=number]:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 4px var(--accbg); }
-.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
-.seg label { position: relative; }
-.seg input { position: absolute; opacity: 0; }
-.seg span { display: block; text-align: center; padding: 10px 6px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: 14.5px; background: #FAF9F5; }
-.seg input:checked + span { border-color: var(--acc); background: var(--accbg); color: var(--acc); }
-.seg input:focus-visible + span { outline: 3px solid #2563EB; outline-offset: 2px; }
-.chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; font-size: 15px; }
-.chk input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--acc); flex: none; }
-.msg { margin-top: 12px; border-radius: 14px; padding: 11px 14px; font-weight: 600; font-size: 14.5px; background: var(--hotbg); color: #7A2E00; }
-.msg.ok { background: var(--goodbg); color: #0E5A26; }
-.err { color: #B3261E; font-size: 13px; font-weight: 700; margin-top: 4px; }
-.go { margin-top: 14px; }
-/* the answer */
-.head { margin-top: 18px; border-radius: 20px; padding: 18px 18px 16px; background: var(--acc); color: #fff; }
-.head.hot { background: var(--hot); } .head.good { background: var(--good); }
-.head .k { font-size: 14.5px; font-weight: 700; opacity: .92; }
-.head b { display: block; margin-top: 2px; font: 800 46px/1 'Sora', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.head span { display: block; margin-top: 8px; font-size: 15.5px; font-weight: 600; }
-.pill { display: inline-block; margin-top: 12px; background: rgba(255,255,255,.2); border-radius: 99px; padding: 4px 10px; font-size: 13px; font-weight: 700; }
-.rows { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 4px 16px; }
-.r { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--line); }
-.r:last-child { border-bottom: 0; }
-.r .l { font-weight: 600; } .r .l small { display: block; color: var(--soft); font-weight: 600; font-size: 12.5px; margin-top: 1px; }
-.r .a { font-weight: 800; font-variant-numeric: tabular-nums; }
-.r.hot .a { color: var(--hot); } .r.mut .a { color: #4F566B; }
-.r.total { border-top: 2px solid var(--ink); border-bottom: 0; } .r.total .l, .r.total .a { font-weight: 800; }
-.tips { display: grid; gap: 8px; }
-.tip { background: var(--card); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); font-size: 14.5px; border-left: 6px solid var(--acc); }
-.tip.hot { border-left-color: var(--hot); } .tip.good { border-left-color: var(--good); }
-.tip b { font-weight: 800; }
-.whatif { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 14px 16px; }
-.whatif input[type=range] { width: 100%; accent-color: var(--acc); margin: 10px 0 4px; }
-.whatif .out { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.whatif .out b { font: 800 26px/1 'Sora', sans-serif; font-variant-numeric: tabular-nums; }
-.whatif .out span { font-weight: 700; color: var(--soft); font-size: 14px; }
-.whatif small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; margin-top: 4px; }
-.again { margin-top: 18px; display: grid; gap: 8px; }
-.note { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
-.note a { color: inherit; }
-.more { display: block; margin-top: 14px; text-align: center; color: var(--acc); font-weight: 800; text-decoration: none; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 560px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 16px 56px; }
+header { text-align: center; }
+.av { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 6px 22px rgba(22,24,29,.14); }
+h1 { margin: 12px 0 2px; font-size: 26px; line-height: 1.15; letter-spacing: -.02em; font-weight: 800; }
+.tag { margin: 10px auto 0; max-width: 400px; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.chips li { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; color: #34363C; }
+.chips li b { color: var(--acc); }
+.btns { display: flex; gap: 10px; justify-content: center; margin: 18px 0 0; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 12px 20px; font: inherit; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; }
+.btn.pri { background: var(--acc); color: #fff; box-shadow: 0 6px 16px rgba(31,79,216,.28); }
+.btn svg { width: 18px; height: 18px; }
+h2 { margin: 30px 4px 10px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); font-weight: 800; }
+.card { display: flex; align-items: center; gap: 14px; padding: 13px 14px; margin: 0 0 10px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
+.card:active { transform: scale(.98); }
+@media (hover: hover) { .card:hover { box-shadow: 0 8px 24px rgba(22,24,29,.08); } }
+.ic { width: 52px; height: 52px; border-radius: 13px; flex: none; }
+.tx { flex: 1; min-width: 0; }
+.nm { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; letter-spacing: -.01em; }
+.ds { display: block; margin-top: 2px; color: var(--sub); font-size: 14px; line-height: 1.35; }
+.new { background: var(--acc); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; padding: 3px 7px; border-radius: 6px; }
+.go { flex: none; background: var(--acc2); color: var(--acc); font-weight: 800; font-size: 13px; padding: 8px 12px; border-radius: 999px; white-space: nowrap; }
+footer { margin-top: 30px; text-align: center; color: var(--sub); font-size: 14px; }
+footer .how { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; text-align: left; color: var(--ink); }
+footer .how b { display: block; margin-bottom: 4px; }
+footer .by { margin-top: 18px; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: .2s; pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="brand" href="../"><img src="icon.svg" alt="" width="36" height="36"><b>Bill Check</b></a>
+<header>
+  <img class="av" src="ravi.svg" alt="Ravi" width="96" height="96">
+  <h1>Ravi's free apps</h1>
+  <p class="tag">Small free apps that fix everyday problems.</p>
+  <ul class="chips">
+    <li><b>1</b> free app</li>
+    <li>No sign-up</li>
+    <li>Nothing uploaded</li>
+  </ul>
+  <div class="btns">
+    <button class="btn pri" id="share" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>
+      Share these apps
+    </button>
+  </div>
+</header>
 
-  <!-- 1. start -->
-  <section id="start">
-    <h1>Why is my current bill so high?</h1>
-    <p class="sub">Snap your Telangana or Andhra Pradesh electricity bill. See your units, your slab, and where the money went.</p>
-    <div class="start">
-      <label class="big" for="cam">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        Take a photo of the bill
-      </label>
-      <input class="file" id="cam" type="file" accept="image/*" capture="environment">
-      <div class="row2">
-        <label class="btn" for="pick">Choose a photo or screenshot</label>
-        <input class="file" id="pick" type="file" accept="image/*">
-        <button class="btn" id="manual" type="button">Type the numbers</button>
-      </div>
-    </div>
-    <div class="how">
-      <b>How it works</b>
-      <ol>
-        <li>Snap the printed bill, or a screenshot of the bill SMS or app.</li>
-        <li>Check the numbers it read.</li>
-        <li>See what each slab cost, why it jumped, and how many units to stay under next month.</li>
-      </ol>
-      <p>For home (domestic) connections in Telangana and Andhra Pradesh. Your photo is read on your phone. Nothing is uploaded.</p>
-    </div>
-  </section>
+<h2>Everyday tools</h2>
+<a class="card" href="bill-check.html">
+  <img class="ic" src="bill-check.svg" alt="" width="52" height="52">
+  <span class="tx"><span class="nm">Bill Check <span class="new">NEW</span></span><span class="ds">Snap your TG or AP electricity bill. See your slab and why it jumped.</span></span>
+  <span class="go">Open</span>
+</a>
 
-  <!-- 2. reading -->
-  <section id="reading" hidden>
-    <div class="scan"><img id="shot" alt="Your bill"><div class="bar"></div><div class="say" id="say">Getting the reader ready…</div></div>
-  </section>
-
-  <!-- 3. confirm -->
-  <section id="confirm" hidden>
-    <div class="msg" id="readmsg" hidden></div>
-    <h2>Check these numbers</h2>
-    <form class="form" id="form" novalidate>
-      <div class="f">
-        <span class="lb">State</span>
-        <div class="seg" role="radiogroup" aria-label="State">
-          <label><input type="radio" name="state" value="tg" checked><span>Telangana</span></label>
-          <label><input type="radio" name="state" value="ap"><span>Andhra Pradesh</span></label>
-        </div>
-      </div>
-      <div class="f">
-        <label for="units">Units this month</label>
-        <small>On the bill as "Units", "Billed units" or "KWH".</small>
-        <input id="units" type="number" inputmode="numeric" min="1" max="5000" step="1" placeholder="e.g. 214">
-        <div class="err" id="uerr" hidden>Enter the units from your bill.</div>
-      </div>
-      <div class="f">
-        <label for="last">Units last month <span style="color:var(--soft);font-weight:600">(optional)</span></label>
-        <small>Add it to see why the bill jumped.</small>
-        <input id="last" type="number" inputmode="numeric" min="0" max="5000" step="1" placeholder="e.g. 170">
-      </div>
-      <div class="f">
-        <label for="amount">Bill amount ₹ <span style="color:var(--soft);font-weight:600">(optional)</span></label>
-        <small>The total you have to pay.</small>
-        <input id="amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 1290">
-      </div>
-      <div class="f">
-        <label for="load">Contracted load (kW)</label>
-        <small>On the bill as "Load" or "CL". Not sure? Leave it at 1.</small>
-        <input id="load" type="number" inputmode="decimal" min="0.5" max="50" step="0.5" value="1">
-      </div>
-      <div class="f" id="gjrow">
-        <label class="chk"><input id="gj" type="checkbox"> I get Gruha Jyothi (free power up to 200 units)</label>
-      </div>
-    </form>
-    <button class="big go" id="show" type="button">Show my bill</button>
-  </section>
-
-  <!-- 4. result -->
-  <section id="result" hidden>
-    <div class="head" id="head"><div class="k" id="hk"></div><b id="hb"></b><span id="hs"></span><div class="pill" id="hp"></div></div>
-
-    <h2>Where your money went</h2>
-    <div class="rows" id="rows"></div>
-
-    <div id="jumpbox" hidden>
-      <h2>Why it changed</h2>
-      <div class="tips" id="jump"></div>
-    </div>
-
-    <h2>Next month</h2>
-    <div class="tips" id="next"></div>
-
-    <h2>What if I use…</h2>
-    <div class="whatif">
-      <label for="slide" style="font-weight:700;font-size:15px">Drag to try a number of units</label>
-      <input id="slide" type="range" min="0" max="400" step="1" value="200">
-      <div class="out"><span id="wu">200 units</span><b id="wa">₹0</b></div>
-      <small id="wg"></small>
-    </div>
-
-    <div class="again">
-      <button class="big dark" id="again" type="button">Check another bill</button>
-      <div class="row2">
-        <button class="btn" id="edit" type="button">Change the numbers</button>
-        <button class="btn" id="share" type="button">Send to a friend</button>
-      </div>
-    </div>
-  </section>
-
-  <p class="note" id="note">Rates: Telangana TGERC tariff for FY 2026-27 (FY 2025-26 domestic rates kept the same). Andhra Pradesh APERC tariff for FY 2026-27. This is an estimate of energy and fixed charges. Customer charge, electricity duty, surcharges and old dues vary, so your printed bill is the final word.</p>
-  <a class="more" href="../">More free apps →</a>
+<footer>
+  <div class="how"><b>Got a problem an app could fix?</b>Comment it on my latest reel. I might build it next.</div>
+  <p class="by">Made by Ravi · built with Claude<br>Everything runs on your phone or laptop.</p>
+</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
-'use strict';
-const $ = id => document.getElementById(id);
-const show = id => { for (const s of ['start', 'reading', 'confirm', 'result']) $(s).hidden = s !== id; window.scrollTo(0, 0); };
-const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
-const rs2 = n => '₹' + n.toFixed(2);
-const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-
-/* ---------- Tariffs (domestic / LT-I) ---------- */
-// Telangana: the group is picked by the month's total units, then billed telescopically inside that group.
-// So going from 100 to 101, or 200 to 201, re-rates every unit.
-const TARIFF = {
-  tg: {
-    name: 'Telangana',
-    group(u) {
-      if (u <= 100) return { label: 'Up to 100 units group', slabs: [[50, 1.95], [50, 3.10]] };
-      if (u <= 200) return { label: '101 to 200 units group', slabs: [[100, 3.40], [100, 4.80]] };
-      return { label: 'Above 200 units group', slabs: [[200, 5.10], [100, 7.70], [100, 9.00], [400, 9.50], [Infinity, 10.00]] };
-    },
-    fixed: u => (u > 800 ? 50 : 10),
-    cliffs: [100, 200]
-  },
-  ap: {
-    name: 'Andhra Pradesh',
-    group() { return { label: 'Telescopic slabs', slabs: [[30, 1.90], [45, 3.00], [50, 4.50], [100, 6.00], [175, 8.75], [Infinity, 9.75]] }; },
-    fixed: () => 10,
-    cliffs: []
-  }
+document.getElementById('share').onclick = async () => {
+  const url = location.href.split('#')[0];
+  try { if (navigator.share) { await navigator.share({ title: "Ravi's free apps", text: 'Free apps for everyday problems. No sign-up.', url }); return; } } catch (e) { return; }
+  const t = document.getElementById('toast');
+  try { await navigator.clipboard.writeText(url); t.textContent = 'Link copied'; } catch (e) { t.textContent = url; }
+  t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800);
 };
-
-function calc(state, u, load) {
-  const T = TARIFF[state], g = T.group(u);
-  let left = u, from = 0, energy = 0;
-  const rows = [];
-  for (const [size, rate] of g.slabs) {
-    if (left <= 0) break;
-    const n = Math.min(left, size);
-    rows.push({ from: from + 1, to: from + n, n, rate, amt: n * rate });
-    energy += n * rate; left -= n; from += n;
-  }
-  const fixedRate = T.fixed(u);
-  return { g, rows, energy, fixedRate, fixed: load * fixedRate, marginal: rows.length ? rows[rows.length - 1].rate : g.slabs[0][1] };
-}
-const E = (state, u) => calc(state, u, 0).energy;
-
-/* ---------- Reading the photo (on the phone) ---------- */
-let worker = null;
-function loadScript(src) {
-  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('script')); document.head.appendChild(s); });
-}
-function loadImg(url) {
-  return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-}
-async function prep(url) {
-  const img = await loadImg(url);
-  const long = Math.max(img.naturalWidth, img.naturalHeight);
-  const k = long > 2200 ? 2200 / long : long < 1000 ? 1000 / long : 1;
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-  const x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(img, 0, 0, c.width, c.height);
-  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-  let lo = 255, hi = 0;
-  for (let i = 0; i < p.length; i += 4) { const g = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000; p[i] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
-  const span = Math.max(1, hi - lo);
-  for (let i = 0; i < p.length; i += 4) { const g = (p[i] - lo) * 255 / span; p[i] = p[i + 1] = p[i + 2] = g; }
-  x.putImageData(d, 0, 0);
-  return c;
-}
-async function readBill(file) {
-  const url = URL.createObjectURL(file);
-  $('shot').src = url; $('say').textContent = 'Getting the reader ready…';
-  show('reading');
-  try {
-    const canvas = await prep(url);
-    if (!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-    if (!worker) {
-      worker = await Tesseract.createWorker('eng', 1, {
-        logger: m => { if (m.status === 'recognizing text') $('say').textContent = 'Reading your bill… ' + Math.round(m.progress * 100) + '%'; }
-      });
-    }
-    $('say').textContent = 'Reading your bill…';
-    const { data } = await worker.recognize(canvas);
-    const got = parseBill(data.text || '');
-    fill(got);
-    if (got.units) note(true, 'Read ' + plural(got.units, 'unit') + (got.amount ? ' and a bill of ' + rs(got.amount) : '') + '. Check them against your bill.');
-    else note(false, "Couldn't read the units clearly. Type them from your bill.");
-  } catch (e) {
-    fill({});
-    note(false, navigator.onLine ? "Couldn't read this photo. Type the numbers from your bill." : 'The reader needs internet the first time. Type the numbers from your bill.');
-  }
-  show('confirm');
-  if (!$('units').value) $('units').focus();
-}
-
-function parseBill(raw) {
-  const t = raw.replace(/(\d),(?=\d{3}\b)/g, '$1');
-  const lines = t.split(/\n/).map(s => s.trim()).filter(Boolean);
-  const out = {};
-  if (/T[GS]\s*[SN]\s*PDCL|TELANGANA|TELENGANA/i.test(t)) out.state = 'tg';
-  else if (/AP\s*[SEC]\s*PDCL|ANDHRA/i.test(t)) out.state = 'ap';
-  const ints = s => (s.match(/\d+(?:\.\d+)?/g) || []).map(Number).filter(n => Number.isInteger(n) && n > 0 && n < 5000);
-
-  for (const L of lines) {
-    if (/rate|per\s*unit|free|read|rdg|slab|avg|average/i.test(L)) continue;
-    const m = L.match(/\b(\d{1,4})\s*(?:units?|kwh)\b/i) || L.match(/(?:units?|kwh|consumption|consumed)\b\s*(?:\([^)]*\))?\s*[:=\-]?\s*(\d{1,4})\b/i);
-    if (m && ints(m[1]).length) { out.units = +m[1]; break; }
-  }
-  if (!out.units) {
-    const pr = t.match(/(?:present|current|closing|curr|pres)\.?\s*(?:reading|rdg|read)[^\d\n]{0,15}(\d{1,7})/i);
-    const pv = t.match(/(?:previous|prev|opening)\.?\s*(?:reading|rdg|read)[^\d\n]{0,15}(\d{1,7})/i);
-    if (pr && pv) { const d = +pr[1] - +pv[1]; if (d > 0 && d < 5000) out.units = d; }
-  }
-  const amtPats = [/net\s*amount/, /amount\s*payable/, /net\s*payable/, /total\s*amount\s*(?:due|payable)?/, /bill\s*amount/, /amount\s*due/, /total\s*(?:due|bill)/, /payable/, /(?:rs\.?|₹|inr)\s*/];
-  for (const p of amtPats) {
-    const m = t.match(new RegExp(p.source + '[^\\d\\n]{0,20}(\\d{1,6}(?:\\.\\d{1,2})?)', 'i'));
-    if (m && +m[1] > 0) { out.amount = +m[1]; break; }
-  }
-  const ld = t.match(/(?:contracted|connected|sanctioned|load|\bc\.?l\.?\b)[^\d\n]{0,15}(\d+(?:\.\d+)?)\s*(?:kw|k\.w|kva)/i);
-  if (ld && +ld[1] > 0 && +ld[1] <= 50) out.load = +ld[1];
-  return out;
-}
-
-/* ---------- Confirm screen ---------- */
-function note(ok, text) { const m = $('readmsg'); m.hidden = false; m.className = 'msg' + (ok ? ' ok' : ''); m.textContent = text; }
-function fill(g) {
-  if (g.state) document.querySelector('input[name=state][value=' + g.state + ']').checked = true;
-  $('units').value = g.units || '';
-  $('amount').value = g.amount || '';
-  $('load').value = g.load || 1;
-  $('last').value = '';
-  syncState();
-}
-function state() { return document.querySelector('input[name=state]:checked').value; }
-function syncState() { $('gjrow').hidden = state() !== 'tg'; }
-document.querySelectorAll('input[name=state]').forEach(r => r.addEventListener('change', syncState));
-
-for (const id of ['cam', 'pick']) {
-  $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) readBill(f); });
-}
-$('manual').onclick = () => { fill({}); $('readmsg').hidden = true; show('confirm'); $('units').focus(); };
-$('units').addEventListener('input', () => { $('uerr').hidden = true; });
-$('form').addEventListener('submit', e => { e.preventDefault(); $('show').click(); });
-$('show').onclick = () => {
-  const u = Math.round(+$('units').value);
-  if (!u || u < 1 || u > 5000) { $('uerr').hidden = false; $('units').focus(); return; }
-  render({
-    state: state(), u,
-    last: Math.round(+$('last').value) || 0,
-    amount: +$('amount').value || 0,
-    load: Math.min(50, Math.max(0.5, +$('load').value || 1)),
-    gj: state() === 'tg' && $('gj').checked
-  });
-};
-$('again').onclick = () => show('start');
-$('edit').onclick = () => show('confirm');
-$('share').onclick = async () => {
-  const data = { title: 'Bill Check', text: 'Snap your electricity bill and see why it is so high. Free, nothing uploaded.', url: location.href.split('#')[0] };
-  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
-  try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (e) { toast(data.url); }
-};
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
-
-/* ---------- The answer ---------- */
-function tip(cls, html) { const d = document.createElement('div'); d.className = 'tip ' + cls; d.innerHTML = html; return d; }
-function row(cls, label, sub, amt) {
-  const d = document.createElement('div'); d.className = 'r ' + cls;
-  d.innerHTML = '<div class="l"></div><div class="a"></div>';
-  d.firstChild.textContent = label;
-  if (sub) { const s = document.createElement('small'); s.textContent = sub; d.firstChild.appendChild(s); }
-  d.lastChild.textContent = amt;
-  return d;
-}
-
-function render(d) {
-  const { state: st, u, last, amount, load, gj } = d;
-  const c = calc(st, u, load);
-  const covered = gj && u <= 200;
-  const T = TARIFF[st];
-
-  // headline
-  const head = $('head');
-  let cls = '', k, b, s;
-  const cliff = T.cliffs.filter(x => x < u && u - x <= 100).pop();
-  if (covered) {
-    cls = 'good'; k = 'Gruha Jyothi covers this month'; b = '₹0';
-    s = 'You used ' + plural(u, 'unit') + '. Stay at 200 or under and your power stays free.';
-  } else if (gj && u > 200) {
-    cls = 'hot'; k = 'You crossed 200 units by ' + (u - 200); b = rs(c.energy);
-    s = 'Gruha Jyothi only covers months up to 200 units, so this month you pay the full energy charge.';
-  } else if (cliff) {
-    const extra = c.energy - E(st, cliff), n = u - cliff;
-    cls = 'hot'; k = 'The last ' + plural(n, 'unit') + ' cost you'; b = rs(extra);
-    s = "That's " + rs2(extra / n) + ' a unit. Going over ' + cliff + ' units moved every unit to a higher rate.';
-  } else {
-    k = 'Energy charge for ' + plural(u, 'unit'); b = rs(c.energy);
-    s = 'Average ' + rs2(c.energy / u) + ' a unit. Each extra unit now costs ' + rs2(c.marginal) + '.';
-  }
-  head.className = 'head ' + cls; $('hk').textContent = k; $('hb').textContent = b; $('hs').textContent = s;
-  $('hp').textContent = T.name + ' · ' + c.g.label;
-
-  // breakdown
-  const rows = $('rows'); rows.innerHTML = '';
-  for (const r of c.rows) {
-    const label = r.from === 1 ? 'First ' + plural(r.n, 'unit') : 'Units ' + r.from + ' to ' + r.to;
-    rows.appendChild(row(r.rate === c.marginal && c.rows.length > 1 ? 'hot' : '', label, r.n + ' × ' + rs2(r.rate), rs(r.amt)));
-  }
-  if (covered) rows.appendChild(row('', 'Gruha Jyothi subsidy', 'Paid by the government', '− ' + rs(c.energy)));
-  rows.appendChild(row('mut', 'Fixed charge', load + ' kW × ₹' + c.fixedRate, rs(c.fixed)));
-  const ours = (covered ? 0 : c.energy) + c.fixed;
-  let other = null;
-  if (amount && !covered) {
-    other = amount - ours;
-    if (other >= 0) rows.appendChild(row('mut', 'Customer charge, duty and other', 'Everything else on your bill', rs(other)));
-    rows.appendChild(row('total', 'Your bill', '', rs(amount)));
-  } else {
-    rows.appendChild(row('total', covered ? 'Energy + fixed after subsidy' : 'Energy + fixed charge', 'Before customer charge and duty', rs(ours)));
-  }
-
-  // why it changed
-  const jump = $('jump'); jump.innerHTML = '';
-  if (last > 0) {
-    const El = E(st, last), dE = c.energy - El, du = u - last;
-    if (covered && last <= 200) {
-      jump.appendChild(tip('good', 'Both months were under 200 units, so Gruha Jyothi covered both. If you got a bill, look for arrears or ACD on it.'));
-    } else if (gj && last <= 200 && u > 200) {
-      jump.appendChild(tip('hot', 'Last month (' + plural(last, 'unit') + ') Gruha Jyothi covered you. This month you went over 200, so you pay <b>all ' + rs(c.energy) + '</b> of the energy charge.'));
-    } else if (du > 0) {
-      const unitsPart = du * (El / last), ratePart = dE - unitsPart;
-      jump.appendChild(tip('', 'You used <b>' + du + ' more units</b> than last month (' + last + ' → ' + u + ', up ' + Math.round(du / last * 100) + '%). Those extra units add about <b>' + rs(unitsPart) + '</b>.'));
-      if (ratePart > Math.max(20, 0.1 * dE)) jump.appendChild(tip('hot', 'A higher slab adds <b>' + rs(ratePart) + '</b> more. Your average rate went from ' + rs2(El / last) + ' to ' + rs2(c.energy / u) + ' a unit.'));
-    } else if (du < 0) {
-      jump.appendChild(tip('good', 'You used <b>' + -du + ' fewer units</b> than last month, so energy charges went down by ' + rs(-dE) + '. If the bill still went up, look for arrears, ACD (security deposit) or a longer reading period.'));
-    } else {
-      jump.appendChild(tip('', 'Same units as last month. If the bill changed, the difference is in arrears, ACD or other charges, not your usage.'));
-    }
-  }
-  if (other !== null && other > 150 && other > 0.25 * amount) {
-    jump.appendChild(tip('hot', '<b>' + rs(other) + '</b> of this bill is not for this month\'s power. Look on the bill for "Arrears" (old dues) or "ACD" (security deposit top-up).'));
-  } else if (other !== null && other < -50) {
-    jump.appendChild(tip('', 'Your bill is ' + rs(-other) + ' less than this estimate. You may have a subsidy, a credit, or a non-domestic connection.'));
-  }
-  $('jumpbox').hidden = !jump.children.length;
-
-  // next month
-  const next = $('next'); next.innerHTML = '';
-  let target = null;
-  if (st === 'tg') { if (u > 200) target = 200; else if (u > 100 && u <= 130) target = 100; }
-  else { target = [30, 75, 125, 225, 400].filter(x => x < u && u - x <= 60).pop() || null; }
-  const perDay = x => (x / 30).toFixed(1);
-  if (target) {
-    const save = c.energy - E(st, target) + (gj && target === 200 ? E(st, 200) : 0);
-    next.appendChild(tip('good', 'Get to <b>' + target + ' units</b> and save about <b>' + rs(save) + '</b>' + (gj && target === 200 ? ' (Gruha Jyothi makes it free)' : '') + '. That\'s ' + perDay(target) + ' units a day. You\'re at ' + perDay(u) + '.'));
-  } else if (st === 'tg' && u <= 200 && 200 - u <= 40) {
-    const jumpCost = E(st, 201) - E(st, 200);
-    next.appendChild(tip('hot', 'You\'re <b>' + plural(200 - u, 'unit') + ' under 200</b>. Going over it costs about ' + rs(jumpCost) + ' more for just one extra unit' + (gj ? ', and you lose Gruha Jyothi for the month' : '') + '. Keep it under ' + perDay(200) + ' units a day.'));
-  } else if (st === 'tg' && u <= 100 && 100 - u <= 20) {
-    next.appendChild(tip('hot', 'You\'re <b>' + plural(100 - u, 'unit') + ' under 100</b>. One unit over and every unit moves to a higher rate: about ' + rs(E(st, 101) - E(st, 100)) + ' more.'));
-  } else {
-    next.appendChild(tip('', 'Each unit you save takes <b>' + rs2(c.marginal) + '</b> off the bill.'));
-  }
-  next.appendChild(tip('', 'A 1.5-ton AC uses about <b>1.2 units an hour</b>. One hour less a day saves about 35 units a month.'));
-  next.appendChild(tip('', 'A geyser uses about <b>2 units an hour</b>. 15 minutes less a day saves about 15 units a month.'));
-
-  // what if
-  const sl = $('slide');
-  sl.max = Math.max(400, Math.ceil(u * 1.6 / 10) * 10); sl.value = u;
-  sl.oninput = () => {
-    const n = +sl.value, w = calc(st, n, load);
-    const free = gj && n <= 200;
-    $('wu').textContent = plural(n, 'unit');
-    $('wa').textContent = rs((free ? 0 : w.energy) + w.fixed);
-    $('wg').textContent = (free ? 'Free with Gruha Jyothi · ' : '') + w.g.label + ' · energy + fixed charge';
-  };
-  sl.oninput();
-  show('result');
-}
 </script>
 </body>
 </html>
