@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="life-score.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root { --bg: #F4F2EA; --card: #FFFFFF; --ink: #14203A; --soft: #626B7A; --line: #E2DED2; --gold: #C8901A; --gold2: #FFC21A; --goldbg: #FBF0D9;
   --shadow: 0 1px 2px rgba(20,32,58,.06), 0 10px 28px rgba(20,32,58,.08); }
@@ -119,7 +119,9 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
 .how strong { display: block; font-size: 15.5px; }
 .how div.you { border: 2px solid var(--gold); background: var(--goldbg); }
 .how em { font-style: normal; display: inline-block; margin-left: 6px; background: var(--gold); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; vertical-align: 2px; }
-.cardimg { display: block; width: 72%; max-width: 300px; margin: 14px auto 0; border-radius: 18px; box-shadow: 0 16px 40px rgba(20,32,58,.3); aspect-ratio: 9 / 16; background: #14203A; }
+.g60 .te { margin: 12px auto 2px; display: inline-block; background: var(--gold2); color: var(--ink); font: 800 18px/1.4 'Noto Sans Telugu', sans-serif; padding: 8px 16px; border-radius: 12px; }
+.btn.ghost { border: 0; background: none; color: var(--soft); min-height: 40px; }
+.cardimg { display: block; width: 100%; max-width: 380px; margin: 0 auto; border-radius: 18px; box-shadow: 0 16px 40px rgba(20,32,58,.3); aspect-ratio: 9 / 16; background: #14203A; }
 .sharebox { margin-top: 14px; background: var(--goldbg); border-radius: 22px; padding: 16px; }
 .sharebox p { margin: 0 0 4px; font-weight: 800; font-size: 17px; }
 .sharebox small { display: block; color: #7A5206; font-weight: 600; font-size: 13.5px; }
@@ -154,11 +156,11 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
       <span>The Family Anchor</span><span>The Smart Saver</span><span>The Energy Champion</span><span>The Calm Mind</span><span>The Joy Maker</span><span>The Career Climber</span><span>The Friendship Magnet</span><span>The Growth Seeker</span>
     </div>
     <form class="form" id="who" novalidate>
-      <div class="f"><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="name" placeholder="e.g. Ravi Kumar"><div class="err" id="nerr" hidden>Please type your name.</div></div>
+      <div class="f"><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="name" placeholder="Type your name"><div class="err" id="nerr" hidden>Please type your name.</div></div>
       <div class="f"><label for="phone">WhatsApp number</label><div class="phone"><span>+91</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number"></div><div class="err" id="perr" hidden>Please type a 10-digit mobile number.</div></div>
     </form>
     <div class="stack"><button class="big" id="go" type="button">Start my Life Circle</button></div>
-    <p class="fine">We use your number only to share Golden 60 details with you on WhatsApp. No spam, and we never share it.</p>
+    <p class="fine">We use your number only to share Golden 60 details with you on WhatsApp.</p>
   </section>
 
   <!-- 2. questions -->
@@ -189,37 +191,30 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
     <div class="panel">
       <div class="k">Your 2026 life circle</div>
       <div class="wheel" id="rwheel"></div>
-      <div class="miss" id="rmiss"></div>
+      <div class="private">Each piece shows your score out of 10</div>
     </div>
 
     <div class="g60" id="g60">
       <div class="top">
-        <img src="golden60.png" alt="Golden 60" width="72" height="72">
+        <img src="golden60.png" alt="Golden 60" width="84" height="84">
         <h3>Complete your circle with <em>Golden 60</em></h3>
-        <div class="mini" id="mini"></div>
-        <div class="stage" id="stage">Your circle now</div>
+        <div class="te" lang="te">గోల్డెన్ 60 డిసెంబర్ 7 నుంచి మొదలవుతుంది</div>
       </div>
       <div class="body">
-        <p>Remember the goals you started 2026 with?</p>
-        <div class="goals" id="goals"></div>
+        <p><b>What is Golden 60?</b> A free 21-day program with experts. One hour a day on your health, family and money, the pieces that hold your whole circle together.</p>
         <p id="g60p"></p>
-        <h4 class="howh">How Golden 60 completes your circle</h4>
-        <div class="how" id="how"></div>
         <div class="facts"><div><b>21</b>days</div><div><b>1 hr</b>a day</div><div><b>Free</b>with experts</div></div>
         <button class="big gold" id="enrol" type="button">Enrol in Golden 60 · free</button>
       </div>
     </div>
 
-    <div class="sharebox">
-      <p>Your picture to share</p>
-      <small>Put it on your WhatsApp status or Instagram story. It shows your title and score, nothing else.</small>
-      <img class="cardimg" id="cardimg" alt="Your Life Circle picture">
-      <div class="stack">
-        <button class="big gold" id="sharecard" type="button">Share this picture</button>
-        <button class="btn" id="savecard" type="button">Save to my phone</button>
-      </div>
+    <h2>Your share picture</h2>
+    <img class="cardimg" id="cardimg" alt="The picture you will share">
+    <div class="stack">
+      <button class="big gold" id="sharecard" type="button">Share this picture</button>
+      <button class="btn" id="savecard" type="button">Save to my phone</button>
+      <button class="btn ghost" id="again" type="button">Take it again</button>
     </div>
-    <div class="stack"><button class="btn" id="again" type="button">Take it again</button></div>
   </section>
 
   <p class="note">Life Circle is a quick self-check, not a test.</p>
@@ -235,11 +230,11 @@ input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 
         <div class="f"><label for="ename">Name</label><input id="ename" maxlength="40" autocomplete="name"></div>
         <div class="f"><label for="ephone">WhatsApp number</label><div class="phone"><span>+91</span><input id="ephone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
         <div class="f"><label for="epiece">The piece I want to complete</label><select id="epiece"></select></div>
-        <div class="f"><label for="enote">Anything you want help with? <span style="color:var(--soft);font-weight:600">(optional)</span></label><textarea id="enote" maxlength="300" placeholder="e.g. lose 5 kg, save every month, more time with my kids"></textarea></div>
+        <div class="f"><label for="enote">Anything you want help with? <span style="color:var(--soft);font-weight:600">(optional)</span></label><textarea id="enote" maxlength="300" placeholder="Lose 5 kg, save every month, more time with my kids"></textarea></div>
       </div>
       <div class="err" id="eerr" hidden></div>
       <div class="stack"><button class="big gold" id="esend" type="submit">Enrol me · free</button></div>
-      <p class="fine">We'll WhatsApp you the Golden 60 joining details. No spam.</p>
+      <p class="fine">We'll WhatsApp you the Golden 60 joining details.</p>
     </form>
     <div class="ok" id="eok" hidden>
       <img src="golden60.png" alt="" width="84" height="84">
@@ -361,14 +356,14 @@ const k = s => 0.16 + 0.84 * s / 10;
 function weakestOf(sc) { const min = Math.min(...sc); const t = sc.map((s, i) => s === min ? i : -1).filter(i => i >= 0); return t.find(i => G60.includes(i)) ?? t[0]; }
 function strongest(sc) { return sc.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[1]); }
 function wheelSVG(sc, opt = {}) {
-  const weak = weakestOf(sc), id = opt.id || 'w';
+  const weak = opt.plain ? -1 : weakestOf(sc), id = opt.id || 'w';
   let s = `<svg viewBox="-205 -200 410 400" role="img" aria-label="Life circle"><defs><pattern id="${id}h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFF8E6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#F1CF7C" stroke-width="3"/></pattern></defs>`;
   sc.forEach((v, i) => {
     const mid = -90 + i * 45 + 22.5, [ox, oy] = P(weak === i ? (opt.offset ?? 18) : 0, mid);
     s += `<g class="pc" data-i="${i}" style="transform:translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px);transition:transform .8s cubic-bezier(.2,.8,.2,1)">`;
     s += weak === i ? `<path d="${wedge(i)}" fill="url(#${id}h)" stroke="#C8901A" stroke-width="2.5" stroke-dasharray="7 6"/>` : `<path d="${wedge(i)}" fill="#EEE9DC"/>`;
     s += `<path class="fill" d="${wedge(i)}" fill="${AREAS[i].c}" style="transform:scale(${opt.animate ? 0.01 : k(v)});transform-origin:0 0;transition:transform .8s cubic-bezier(.2,.8,.2,1) ${i * 70}ms"/></g>`;
-    if (!opt.noLabels) { const [lx, ly] = P(R + 26 + (weak === i ? 16 : 0), mid); s += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="15" fill="${weak === i ? '#B47A10' : '#14203A'}">${AREAS[i].name}${weak === i ? ' ?' : ''}</text>`; }
+    if (!opt.noLabels) { const [lx, ly] = P(R + 26 + (weak === i ? 16 : 0), mid); s += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="15" fill="${weak === i ? '#B47A10' : '#14203A'}">${AREAS[i].name}${opt.plain ? ' ' + v : (weak === i ? ' ?' : '')}</text>`; }
   });
   const total = sc.reduce((a, b) => a + b, 0);
   return s + `<circle r="44" fill="#fff" stroke="#E2DED2" stroke-width="2"/><text y="8" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="32" fill="#14203A">${total}</text><text y="28" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="11" fill="#626B7A">of 80</text></svg>`;
@@ -440,7 +435,6 @@ $('next').onclick = () => { if (qi < 7) { qi++; ask(); window.scrollTo(0, 0); } 
 $('qback').onclick = () => { if (qi > 0) { qi--; ask(); } };
 
 /* ====== result ====== */
-let goldTimer = null;
 function result() {
   const t = scores.reduce((a, b) => a + b, 0), w = weakestOf(scores), top = strongest(scores), best = top[0];
   $('ryou').textContent = `${first(name)}, in 2026 you are`;
@@ -448,36 +442,13 @@ function result() {
   $('rtitle').textContent = AREAS[best].title;
   $('rwhy').textContent = `${AREAS[best].why} · Top 3: ${top.slice(0, 3).map(i => AREAS[i].name).join(', ')}`;
   $('rtot').textContent = t + '/80'; $('rtier').textContent = tier(t);
-  $('rwheel').innerHTML = wheelSVG(scores, { id: 'rw', animate: true }); grow($('rwheel'), scores);
-  // Golden 60 section
-  $('mini').innerHTML = wheelSVG(scores, { id: 'mw', noLabels: true, offset: 22 });
-  $('stage').textContent = 'Your circle now';
-  const goals = ['Get fitter', 'More time with family', 'Save more money'];
-  $('goals').innerHTML = goals.map((g, i) => `<div class="${scores[G60[i]] >= 8 ? 'done' : ''}"><i></i>${g}</div>`).join('');
-  const a = AREAS[w];
-  $('g60p').innerHTML = `The year is almost over, and some of those are still waiting. For you, the missing piece is <b>${a.name}</b>. ` +
-    (G60.includes(w) ? `Golden 60 is 21 days with experts on health, family and money, built to complete exactly that piece, so you end 2026 with your circle whole.`
-      : `Golden 60 is 21 days with experts on health, family and money, the base that gives pieces like ${a.name} room to grow. End 2026 with your circle whole.`);
-  $('rmiss').textContent = `Missing piece: ${a.name} (${scores[w]}/10)`;
-  const HOW = [[0, 'Health', 'Build energy and habits that last beyond the 21 days.'], [1, 'Family', 'Make real time for the people who matter most.'], [2, 'Money', 'Save and plan with a simple system that works.'], [-1, 'Your 2027 plan', 'Walk into the new year with your circle complete.']];
-  $('how').innerHTML = HOW.map(([i, h, t], n) => `<div class="${i === w ? 'you' : ''}"><b>${n + 1}</b><span><strong>${h}${i === w ? '<em>your missing piece</em>' : ''}</strong>${t}</span></div>`).join('');
+  $('rwheel').innerHTML = wheelSVG(scores, { id: 'rw', animate: true, plain: true }); grow($('rwheel'), scores);
+  $('g60p').innerHTML = `Your lowest piece this year is <b>${AREAS[w].name}</b> (${scores[w]}/10). In 21 days, Golden 60 helps you lift it and end 2026 with your circle complete.`;
   show('result');
   makePreview();
-  save({ type: 'score', at: new Date().toISOString(), name, phone, total: t, title: AREAS[best].title, missing: a.name,
+  save({ type: 'score', at: new Date().toISOString(), name, phone, total: t, title: AREAS[best].title, missing: AREAS[w].name,
     health: scores[0], family: scores[1], money: scores[2], work: scores[3], friends: scores[4], peace: scores[5], fun: scores[6], growth: scores[7],
     challengedBy: VS ? VSN : '' });
-  // the missing piece slides home and fills gold when the Golden 60 card comes into view
-  clearTimeout(goldTimer);
-  const io = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-    goldTimer = setTimeout(() => {
-      const g = $('mini').querySelector(`.pc[data-i="${w}"]`); if (!g) return;
-      g.style.transform = 'translate(0px,0px)';
-      const f = g.querySelector('.fill'); f.setAttribute('fill', '#D9A62E'); f.style.transform = 'scale(1)';
-      $('stage').textContent = 'Your circle after Golden 60';
-    }, 900);
-  }, { threshold: .5 });
-  io.observe($('mini'));
 }
 $('again').onclick = () => show('start');
 
@@ -512,33 +483,63 @@ $('eform').addEventListener('submit', async e => {
 const appUrl = () => location.origin + location.pathname;
 function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
 function wrapText(x, text, maxW) { const words = text.split(' '), lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
+function star4(x, cx, cy, r, col) { x.fillStyle = col; x.beginPath(); for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .28 : r, a = -Math.PI / 2 + i * Math.PI / 4; x.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a)); } x.closePath(); x.fill(); }
 async function card() {
   await document.fonts.ready;
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const t = scores.reduce((a, b) => a + b, 0), best = strongest(scores)[0];
-  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#22325C'); g.addColorStop(1, '#0D1530');
+  const t = scores.reduce((a, b) => a + b, 0), best = strongest(scores)[0], col = AREAS[best].c, MX = W / 2, MY = 760;
+  // night sky with a warm glow behind the medal
+  const g = x.createRadialGradient(MX, MY, 40, MX, MY, 1250); g.addColorStop(0, '#3A4F8C'); g.addColorStop(.45, '#1A2650'); g.addColorStop(1, '#0A1027');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  x.textAlign = 'center';
-  x.fillStyle = '#FFC21A'; x.font = '800 40px Sora'; x.fillText('MY 2026 LIFE CIRCLE', W / 2, 210);
-  x.fillStyle = '#fff'; x.font = '800 64px Sora'; x.fillText(first(name), W / 2, 300);
-  // medal inside a complete circle of 8 colours
-  x.save(); x.translate(W / 2, 700);
-  for (let i = 0; i < 8; i++) { const a0 = (-90 + i * 45 + 1.5) * Math.PI / 180, a1 = (-90 + (i + 1) * 45 - 1.5) * Math.PI / 180; x.beginPath(); x.arc(0, 0, 260, a0, a1); x.arc(0, 0, 215, a1, a0, true); x.closePath(); x.fillStyle = AREAS[i].c; x.fill(); }
-  x.beginPath(); x.arc(0, 0, 182, 0, Math.PI * 2); x.fillStyle = '#FFC21A'; x.fill();
-  x.beginPath(); x.arc(0, 0, 156, 0, Math.PI * 2); x.fillStyle = AREAS[best].c; x.fill();
-  x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 42 : 96, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(r * Math.cos(a), r * Math.sin(a) - 6); } x.closePath(); x.fill();
+  // sunburst rays
+  x.save(); x.translate(MX, MY);
+  for (let i = 0; i < 36; i++) { if (i % 2) continue; const a0 = i * Math.PI / 18, a1 = a0 + Math.PI / 18; x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 1400, a0, a1); x.closePath(); x.fillStyle = 'rgba(255,194,26,.045)'; x.fill(); }
   x.restore();
-  x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '700 44px Sora'; x.fillText('In 2026 I am', W / 2, 1100);
-  x.fillStyle = '#FFC21A'; x.font = '800 96px Sora';
-  const lines = wrapText(x, AREAS[best].title, 960); lines.forEach((ln, i) => x.fillText(ln, W / 2, 1210 + i * 104));
-  const sy = 1270 + lines.length * 104;
-  x.fillStyle = '#fff'; x.font = '700 50px Sora'; x.fillText(`Life Score ${t}/80`, W / 2, sy);
-  // the one line that makes friends tap
-  const cy = 1610;
-  x.fillStyle = '#FFC21A'; x.beginPath(); x.roundRect(80, cy, 920, 220, 40); x.fill();
-  x.textAlign = 'center'; x.fillStyle = '#14203A'; x.font = '800 54px Sora'; x.fillText("What's YOUR 2026 title?", W / 2, cy + 98);
-  x.font = '700 34px Sora'; x.fillText((location.host + location.pathname).replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, ''), W / 2, cy + 162);
+  // sparkles
+  [[150, 470, 22, '#FFC21A'], [930, 420, 18, '#fff'], [880, 1010, 14, '#FFC21A'], [190, 1040, 16, '#fff'], [110, 760, 10, '#FFC21A'], [980, 700, 12, '#FFC21A'], [300, 300, 9, '#fff'], [790, 260, 11, '#FFC21A'], [70, 1300, 9, '#FFC21A'], [1010, 1330, 10, '#fff']]
+    .forEach(([sx, sy, r, cl]) => star4(x, sx, sy, r, cl));
+  // award ribbon
+  x.fillStyle = '#B47A10'; x.beginPath(); x.moveTo(200, 128); x.lineTo(260, 128); x.lineTo(260, 208); x.lineTo(200, 208); x.lineTo(222, 168); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(880, 128); x.lineTo(820, 128); x.lineTo(820, 208); x.lineTo(880, 208); x.lineTo(858, 168); x.closePath(); x.fill();
+  const rg = x.createLinearGradient(0, 110, 0, 200); rg.addColorStop(0, '#FFD45C'); rg.addColorStop(1, '#E0A92B');
+  x.fillStyle = rg; x.beginPath(); x.roundRect(240, 110, 600, 84, 14); x.fill();
+  x.textAlign = 'center'; x.fillStyle = '#14203A'; x.font = '800 38px Sora'; x.fillText('LIFE CIRCLE AWARDS 2026', MX, 166);
+  x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '700 34px Sora'; x.fillText('Awarded to', MX, 268);
+  x.fillStyle = '#fff'; x.font = '800 72px Sora'; x.fillText(first(name), MX, 348);
+  // laurel wreath
+  x.save(); x.translate(MX, MY);
+  for (const side of [-1, 1]) for (let j = 0; j < 11; j++) {
+    const deg = side < 0 ? 118 + j * 12.5 : 62 - j * 12.5, a = deg * Math.PI / 180, r = 272;
+    x.save(); x.translate(r * Math.cos(a), r * Math.sin(a)); x.rotate(a + side * Math.PI / 2 + side * .45);
+    x.fillStyle = j % 2 ? '#E8B53A' : '#C8901A'; x.beginPath(); x.ellipse(0, 0, 30, 12, 0, 0, Math.PI * 2); x.fill(); x.restore();
+  }
+  // ribbon tails
+  x.fillStyle = col; x.globalAlpha = .9;
+  x.beginPath(); x.moveTo(-100, 120); x.lineTo(-30, 150); x.lineTo(-60, 360); x.lineTo(-92, 325); x.lineTo(-128, 352); x.closePath(); x.fill();
+  x.beginPath(); x.moveTo(100, 120); x.lineTo(30, 150); x.lineTo(60, 360); x.lineTo(92, 325); x.lineTo(128, 352); x.closePath(); x.fill();
+  x.globalAlpha = 1;
+  // the complete circle of 8 colours, then the medal
+  for (let i = 0; i < 8; i++) { const a0 = (-90 + i * 45 + 1.5) * Math.PI / 180, a1 = (-90 + (i + 1) * 45 - 1.5) * Math.PI / 180; x.beginPath(); x.arc(0, 0, 236, a0, a1); x.arc(0, 0, 200, a1, a0, true); x.closePath(); x.fillStyle = AREAS[i].c; x.fill(); }
+  const mg = x.createLinearGradient(-180, -180, 180, 180); mg.addColorStop(0, '#FFE08A'); mg.addColorStop(.5, '#FFC21A'); mg.addColorStop(1, '#C8901A');
+  x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 30; x.beginPath(); x.arc(0, 0, 180, 0, Math.PI * 2); x.fillStyle = mg; x.fill(); x.shadowBlur = 0;
+  x.beginPath(); x.arc(0, 0, 152, 0, Math.PI * 2); x.fillStyle = col; x.fill();
+  x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(0, 0, 140, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 40 : 92, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(r * Math.cos(a), r * Math.sin(a) - 4); } x.closePath(); x.fill();
+  x.restore();
+  // the title
+  x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '700 44px Sora'; x.fillText('In 2026 I am', MX, 1190);
+  x.font = '800 100px Sora'; x.shadowColor = 'rgba(255,194,26,.55)'; x.shadowBlur = 36; x.fillStyle = '#FFC21A';
+  const lines = wrapText(x, AREAS[best].title, 980); lines.forEach((ln, i) => x.fillText(ln, MX, 1300 + i * 108)); x.shadowBlur = 0;
+  // stars and score
+  const tierStars = t >= 64 ? 5 : t >= 48 ? 4 : 3, sy = 1300 + lines.length * 108 + 10;
+  for (let i = 0; i < 5; i++) star4(x, MX - 120 + i * 60, sy, 26, i < tierStars ? '#FFC21A' : 'rgba(255,255,255,.2)');
+  x.fillStyle = '#fff'; x.font = '700 44px Sora'; x.fillText(`${tier(t)} · Life Score ${t}/80`, MX, sy + 80);
+  // the line that makes friends tap
+  const cy = 1650;
+  x.fillStyle = '#FFC21A'; x.beginPath(); x.roundRect(70, cy, 940, 200, 40); x.fill();
+  x.fillStyle = '#14203A'; x.font = '800 56px Sora'; x.fillText("What's YOUR 2026 title?", MX, cy + 92);
+  x.font = '700 34px Sora'; x.fillText((location.host + location.pathname).replace(/index\.html$/, '').replace(/\.html$/, '').replace(/\/$/, ''), MX, cy + 152);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
 let cardBlob = null, cardUrl = null;
