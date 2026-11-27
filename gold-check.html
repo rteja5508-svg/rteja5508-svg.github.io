@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Check · are the making charges fair?</title>
+<meta name="description" content="Snap or type your jewellery bill. See the gold value, making charges, GST and whether the making charge is fair. Free, nothing uploaded.">
+<meta name="theme-color" content="#F4F2EA">
+<meta property="og:title" content="Gold Check: are the making charges fair?">
+<meta property="og:description" content="See how much of your jewellery bill is gold, and how much is making charges.">
+<link rel="icon" href="gold-check.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="gold-check.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F4F2EA; --card: #FFFFFF; --ink: #14203A; --soft: #626B7A; --line: #E2DED2; --acc: #9A6409; --accbg: #FBF0D9;
+  --hot: #E4610F; --hotbg: #FDEBDD; --good: #1E8E3E; --goodbg: #E6F4EA; --shadow: 0 1px 2px rgba(20,32,58,.06), 0 10px 28px rgba(20,32,58,.08); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button, label.big, label.btn { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 48px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand img { width: 36px; height: 36px; flex: none; }
+.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+h1 { margin: 18px 0 6px; font: 800 34px/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
+.sub { margin: 0; color: var(--soft); font-size: 15.5px; }
+h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; margin-top: 18px; border-radius: 16px; border: 0; background: var(--acc); color: #fff; font: 800 18px/1 'Sora', sans-serif; }
+.big svg { width: 22px; height: 22px; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.or { margin: 10px 0 0; text-align: center; color: var(--soft); font-size: 13.5px; font-weight: 600; }
+.scan { margin-top: 14px; position: relative; border-radius: 18px; overflow: hidden; background: #111; box-shadow: var(--shadow); min-height: 160px; }
+.scan img { display: block; width: 100%; max-height: 50vh; object-fit: contain; opacity: .9; }
+.scan .say { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(20,32,58,.9); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+.form { margin-top: 10px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 6px 16px 10px; }
+.f { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.f:last-child { border-bottom: 0; }
+.f > label, .f > .lb { display: block; font-weight: 700; font-size: 15px; }
+.f small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; margin-top: 1px; }
+.f input[type=number] { margin-top: 6px; width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 18px; font-weight: 800; background: #FAF9F5; font-variant-numeric: tabular-nums; }
+.f input:focus, .f select:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 4px var(--accbg); }
+.pair { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+.pair select { margin-top: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 8px; font-size: 15px; font-weight: 700; background: #FAF9F5; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; }
+.seg span { display: block; text-align: center; padding: 9px 6px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: 14.5px; background: #FAF9F5; cursor: pointer; }
+.seg input:checked + span { border-color: var(--acc); background: var(--accbg); color: var(--acc); }
+.seg input:focus-visible + span { outline: 3px solid #2563EB; outline-offset: 2px; }
+.opt { color: var(--soft); font-weight: 600; }
+.msg { margin-top: 12px; border-radius: 14px; padding: 11px 14px; font-weight: 600; font-size: 14.5px; background: var(--hotbg); color: #7A2E00; }
+.msg.ok { background: var(--goodbg); color: #0E5A26; }
+.head { margin-top: 18px; border-radius: 20px; padding: 18px 18px 16px; background: var(--acc); color: #fff; }
+.head.hot { background: var(--hot); } .head.good { background: var(--good); }
+.head .k { font-size: 14.5px; font-weight: 700; opacity: .92; }
+.head b { display: block; margin-top: 2px; font: 800 46px/1 'Sora', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.head span { display: block; margin-top: 8px; font-size: 15.5px; font-weight: 600; }
+.meter { position: relative; margin-top: 14px; height: 12px; border-radius: 99px; background: linear-gradient(90deg, #7BD88F 0 32%, #F6D55C 32% 56%, #FFB37A 56% 80%, #FF7A59 80%); }
+.meter i { position: absolute; top: -5px; width: 6px; height: 22px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 2px rgba(20,32,58,.5); transform: translateX(-3px); }
+.scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; font-weight: 700; opacity: .9; }
+.rows { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 4px 16px; }
+.r { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.r:last-child { border-bottom: 0; }
+.r .l { font-weight: 600; } .r .l small { display: block; color: var(--soft); font-weight: 600; font-size: 12.5px; margin-top: 1px; }
+.r .a { font-weight: 800; font-variant-numeric: tabular-nums; }
+.r.hot .a { color: var(--hot); } .r.mut .a { color: #4F566B; }
+.r.total { border-top: 2px solid var(--ink); border-bottom: 0; } .r.total .l, .r.total .a { font-weight: 800; }
+.tips { display: grid; gap: 8px; }
+.tip { background: var(--card); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); font-size: 14.5px; border-left: 6px solid var(--acc); }
+.tip.hot { border-left-color: var(--hot); } .tip.good { border-left-color: var(--good); }
+.tip b { font-weight: 800; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; width: 100%; margin-top: 18px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px; }
+.note { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
+.more { display: block; margin-top: 14px; text-align: center; color: var(--acc); font-weight: 800; text-decoration: none; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: .2s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="gold-check.svg" alt="" width="36" height="36"><b>Gold Check</b></a>
+  <h1>Are the making charges fair?</h1>
+  <p class="sub">Put in your jewellery bill or estimate. See how much is gold, how much is making charges, and what you get back if you sell it.</p>
+
+  <label class="big" for="pick">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+    Snap the bill or estimate
+  </label>
+  <input class="file" id="pick" type="file" accept="image/*">
+  <p class="or">or type the numbers below</p>
+
+  <div class="scan" id="scan" hidden><img id="shot" alt="Your bill"><div class="say" id="say">Reading…</div></div>
+  <div class="msg" id="readmsg" hidden></div>
+
+  <div class="form">
+    <div class="f">
+      <span class="lb">Purity</span>
+      <div class="seg" role="radiogroup" aria-label="Purity">
+        <label><input type="radio" name="kt" value="22" checked><span>22K</span></label>
+        <label><input type="radio" name="kt" value="18"><span>18K</span></label>
+        <label><input type="radio" name="kt" value="24"><span>24K</span></label>
+      </div>
+    </div>
+    <div class="f">
+      <label for="wt">Net gold weight (grams)</label>
+      <small>Gold only, without stones. On the bill as "Net Wt".</small>
+      <input id="wt" type="number" inputmode="decimal" min="0" step="0.001" placeholder="e.g. 10.250">
+    </div>
+    <div class="f">
+      <label for="rate">Gold rate on the bill (₹ per gram)</label>
+      <input id="rate" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 7200">
+    </div>
+    <div class="f">
+      <label for="mk">Making charges</label>
+      <small>Also called VA, wastage or labour.</small>
+      <div class="pair">
+        <input id="mk" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 12">
+        <select id="mku" aria-label="Making charge unit">
+          <option value="pct">% of gold</option>
+          <option value="rs">₹ total</option>
+          <option value="pg">₹ per gram</option>
+        </select>
+      </div>
+    </div>
+    <div class="f">
+      <label for="stone">Stones and other charges ₹ <span class="opt">(optional)</span></label>
+      <input id="stone" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+    </div>
+    <div class="f">
+      <label for="total">Total on the bill ₹ <span class="opt">(optional)</span></label>
+      <small>Add it to check the bill adds up.</small>
+      <input id="total" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 85000">
+    </div>
+    <div class="f">
+      <label for="mkt">Today's market rate ₹ per gram <span class="opt">(optional)</span></label>
+      <small>From the newspaper or a gold-rate site, for the same purity.</small>
+      <input id="mkt" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 7150">
+    </div>
+  </div>
+
+  <section id="result" hidden>
+    <div class="head" id="head"><div class="k">Making charges</div><b id="hb"></b><span id="hs"></span>
+      <div class="meter"><i id="needle"></i></div>
+      <div class="scale"><span>0%</span><span>8%</span><span>14%</span><span>20%</span><span>25%+</span></div>
+    </div>
+    <h2>Where your money goes</h2>
+    <div class="rows" id="rows"></div>
+    <h2>Good to know</h2>
+    <div class="tips" id="tips"></div>
+    <button class="btn" id="share" type="button">Send to someone buying gold</button>
+  </section>
+
+  <p class="note">Rough guide for making charges in India: plain chains, coins and bangles 3–12%, everyday jewellery 8–16%, antique and temple work 15–25%. GST on jewellery is 3% of gold plus making. Your photo is read on your phone. Nothing is uploaded.</p>
+  <a class="more" href="./">More free apps →</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const num = id => { const v = parseFloat($(id).value); return isFinite(v) ? v : 0; };
+const KT = { 22: 'about 91.6% gold', 18: '75% gold', 24: '99.9% gold' };
+
+function calc() {
+  const w = num('wt'), rate = num('rate'), mk = num('mk'), u = $('mku').value, stones = num('stone'), total = num('total'), mkt = num('mkt');
+  const kt = document.querySelector('input[name=kt]:checked').value;
+  if (!(w > 0 && rate > 0)) { $('result').hidden = true; return; }
+  const gold = w * rate;
+  const making = u === 'pct' ? gold * mk / 100 : u === 'pg' ? w * mk : mk;
+  const mp = making / gold * 100;
+  const gst = 0.03 * (gold + making + stones);
+  const est = gold + making + stones + gst;
+
+  let cls, verdict;
+  if (mp <= 8) { cls = 'good'; verdict = 'Low. A good deal for most jewellery.'; }
+  else if (mp <= 14) { cls = ''; verdict = 'Fair for everyday jewellery. High for a plain chain or coin.'; }
+  else if (mp <= 20) { cls = 'hot'; verdict = 'High. Fine for detailed work, but ask for less on simple designs.'; }
+  else { cls = 'hot'; verdict = 'Very high. Ask for a lower rate or compare at another shop.'; }
+  $('head').className = 'head ' + cls;
+  $('hb').textContent = (Math.round(mp * 10) / 10) + '%';
+  $('hs').textContent = rs(making) + ' on ' + rs(gold) + ' of gold. ' + verdict;
+  $('needle').style.left = Math.min(100, mp / 25 * 100) + '%';
+
+  const R = $('rows'); R.innerHTML = '';
+  const add = (cls, l, s, a) => {
+    const d = document.createElement('div'); d.className = 'r ' + cls;
+    d.innerHTML = '<div class="l"></div><div class="a"></div>'; d.firstChild.textContent = l;
+    if (s) { const sm = document.createElement('small'); sm.textContent = s; d.firstChild.appendChild(sm); }
+    d.lastChild.textContent = a; R.appendChild(d);
+  };
+  add('', 'Gold value', w + ' g × ' + rs(rate) + ' (' + kt + 'K, ' + KT[kt] + ')', rs(gold));
+  add('hot', 'Making charges', (Math.round(mp * 10) / 10) + '% of gold' + (u !== 'pg' ? ' · ' + rs(making / w) + ' a gram' : ''), rs(making));
+  if (stones) add('mut', 'Stones and other', '', rs(stones));
+  add('mut', 'GST', '3% of the above', rs(gst));
+  add('total', total ? 'Should come to' : 'You pay', '', rs(est));
+  if (total) add(Math.abs(total - est) > Math.max(100, est * 0.005) ? 'hot' : '', 'Your bill says', total > est ? rs(total - est) + ' more than it should' : total < est ? rs(est - total) + ' less: maybe a discount' : 'Adds up', rs(total));
+
+  const T = $('tips'); T.innerHTML = '';
+  const tip = (cls, h) => { const d = document.createElement('div'); d.className = 'tip ' + cls; d.innerHTML = h; T.appendChild(d); };
+  if (total && total - est > Math.max(100, est * 0.005)) tip('hot', 'The bill is <b>' + rs(total - est) + ' more</b> than gold + making + stones + GST. Ask what that amount is for.');
+  if (mkt > 0 && rate > mkt * 1.005) tip('hot', 'The bill\'s gold rate is ' + rs(rate - mkt) + ' a gram above today\'s rate. That is <b>' + rs((rate - mkt) * w) + ' extra</b> on this piece.');
+  else if (mkt > 0) tip('good', 'The bill\'s gold rate matches today\'s market rate.');
+  const back = gold * 0.97 * (mkt > 0 ? mkt / rate : 1);
+  tip('', 'Selling it back later? You get roughly the gold value at that day\'s rate, minus 2–3%: about <b>' + rs(back) + '</b> today. The <b>' + rs(making + gst) + '</b> of making and GST does not come back.');
+  tip('', 'Check the piece has the BIS hallmark with a 6-digit HUID code, and that gold is weighed without the stones.');
+  $('result').hidden = false;
+}
+
+/* reading a photo */
+let worker = null;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('script')); document.head.appendChild(s); }); }
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+async function prep(url) {
+  const img = await loadImg(url);
+  const long = Math.max(img.naturalWidth, img.naturalHeight);
+  const k = long > 2200 ? 2200 / long : long < 1000 ? 1000 / long : 1;
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  let lo = 255, hi = 0;
+  for (let i = 0; i < p.length; i += 4) { const g = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000; p[i] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
+  const span = Math.max(1, hi - lo);
+  for (let i = 0; i < p.length; i += 4) { const g = (p[i] - lo) * 255 / span; p[i] = p[i + 1] = p[i + 2] = g; }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+function parseGold(raw) {
+  const t = raw.replace(/(\d),(?=\d{2,3}\b)/g, '$1');
+  const out = {};
+  const g = (re) => { const m = t.match(re); return m ? parseFloat(m[1]) : NaN; };
+  out.kt = /\b18\s*k|\b18\s*kt|\b750\b/i.test(t) ? '18' : /\b24\s*k|\b999\b/i.test(t) ? '24' : /\b22\s*k|\b916\b/i.test(t) ? '22' : null;
+  out.wt = g(/(?:net\s*w(?:eigh)?t|n\.?\s*wt|net\s*gold)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
+  if (!(out.wt > 0)) out.wt = g(/(?:gross\s*w(?:eigh)?t|g\.?\s*wt|weight|wt)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
+  out.rate = g(/(?:gold\s*rate|rate\s*(?:per|\/)\s*g(?:ra)?m?|rate)[^\d\n]{0,20}(\d{4,5}(?:\.\d{1,2})?)/i);
+  const mp = t.match(/(?:making|m\.?\s*c\b|labou?r|v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
+  if (mp) { out.mk = parseFloat(mp[1]); out.mku = 'pct'; }
+  else { const mr = g(/(?:making|m\.?\s*c\b|labou?r)\s*(?:charges?)?[^\d\n]{0,15}(\d{2,6}(?:\.\d{1,2})?)/i); if (mr > 0) { out.mk = mr; out.mku = 'rs'; } }
+  out.total = g(/(?:net\s*amount|grand\s*total|net\s*payable|amount\s*payable|total\s*amount|invoice\s*total|bill\s*amount)[^\d\n]{0,20}(\d{3,8}(?:\.\d{1,2})?)/i);
+  return out;
+}
+$('pick').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  $('shot').src = url; $('scan').hidden = false; $('readmsg').hidden = true; $('say').textContent = 'Getting the reader ready…';
+  try {
+    const c = await prep(url);
+    if (!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    if (!worker) worker = await Tesseract.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') $('say').textContent = 'Reading your bill… ' + Math.round(m.progress * 100) + '%'; } });
+    const { data } = await worker.recognize(c);
+    const o = parseGold(data.text || '');
+    let found = 0;
+    if (o.kt) document.querySelector('input[name=kt][value="' + o.kt + '"]').checked = true;
+    for (const k of ['wt', 'rate', 'mk', 'total']) if (o[k] > 0) { $(k).value = o[k]; found++; }
+    if (o.mku) $('mku').value = o.mku;
+    msg(found >= 2, found ? 'Filled in ' + found + ' numbers from the photo. Check each one against the bill and fill the rest.' : "Couldn't read this clearly. Type the numbers from the bill.");
+  } catch (err) {
+    msg(false, navigator.onLine ? "Couldn't read this photo. Type the numbers from the bill." : 'The reader needs internet the first time. Type the numbers from the bill.');
+  }
+  $('scan').hidden = true;
+  calc();
+});
+function msg(ok, t) { const m = $('readmsg'); m.hidden = false; m.className = 'msg' + (ok ? ' ok' : ''); m.textContent = t; }
+
+document.querySelectorAll('input, select').forEach(el => { if (el.id !== 'pick') el.addEventListener('input', calc); });
+$('share').onclick = async () => {
+  const data = { title: 'Gold Check', text: 'Check the making charges on your jewellery bill before you pay.', url: location.href.split('#')[0] };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(data.url); toast('Link copied'); } catch (e) { toast(data.url); }
+};
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+</script>
+</body>
+</html>

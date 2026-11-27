@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passport Photo · passport size photo from a selfie</title>
+<meta name="description" content="Take a selfie and get a passport size photo with a white background, in the exact size, plus a print sheet. Free, and your photo never leaves your phone.">
+<meta name="theme-color" content="#F4F2EA">
+<meta property="og:title" content="Passport Photo: from a selfie, free">
+<meta property="og:description" content="Exact-size passport photos with a white background, plus a print sheet.">
+<link rel="icon" href="passport-photo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="passport-photo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F4F2EA; --card: #FFFFFF; --ink: #14203A; --soft: #626B7A; --line: #E2DED2; --acc: #0E8A7E; --accbg: #DDF3F0;
+  --hot: #E4610F; --hotbg: #FDEBDD; --good: #1E8E3E; --goodbg: #E6F4EA; --shadow: 0 1px 2px rgba(20,32,58,.06), 0 10px 28px rgba(20,32,58,.08); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button, label.big, label.btn { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 48px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand img { width: 36px; height: 36px; flex: none; }
+.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+h1 { margin: 18px 0 6px; font: 800 34px/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
+.sub { margin: 0; color: var(--soft); font-size: 15.5px; }
+h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sizes label { position: relative; }
+.sizes input { position: absolute; opacity: 0; }
+.sizes span { display: block; height: 100%; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); cursor: pointer; }
+.sizes span b { display: block; font-size: 15px; }
+.sizes span small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; line-height: 1.3; margin-top: 2px; }
+.sizes input:checked + span { border-color: var(--acc); background: var(--accbg); }
+.sizes input:focus-visible + span { outline: 3px solid #2563EB; outline-offset: 2px; }
+.start { display: grid; gap: 10px; margin-top: 16px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; border-radius: 16px; border: 0; background: var(--acc); color: #fff; font: 800 18px/1 'Sora', sans-serif; text-align: center; }
+.big.dark { background: var(--ink); }
+.big:disabled { opacity: .55; cursor: default; }
+.big svg { width: 22px; height: 22px; flex: none; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 10px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 14.5px; line-height: 1.15; }
+.btn:disabled { opacity: .55; cursor: default; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.how { margin-top: 16px; background: var(--card); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); font-size: 14.5px; }
+.how ul { margin: 4px 0 0; padding-left: 20px; } .how li { margin: 3px 0; }
+.how p { margin: 8px 0 0; color: var(--soft); font-size: 13.5px; }
+.busy { margin-top: 18px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 28px 18px; text-align: center; font-weight: 700; }
+.spin { width: 36px; height: 36px; margin: 0 auto 12px; border-radius: 50%; border: 4px solid var(--accbg); border-top-color: var(--acc); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.busy small { display: block; margin-top: 6px; color: var(--soft); font-weight: 600; font-size: 13px; }
+.msg { margin-top: 14px; border-radius: 14px; padding: 11px 14px; font-weight: 600; font-size: 14.5px; background: var(--goodbg); color: #0E5A26; }
+.msg.bad { background: var(--hotbg); color: #7A2E00; }
+.stage { margin-top: 14px; display: flex; justify-content: center; background: #E7E4DA; border-radius: 18px; padding: 18px; }
+.frame { position: relative; box-shadow: 0 6px 22px rgba(20,32,58,.2); background: #fff; }
+.frame canvas { display: block; width: 100%; height: 100%; }
+.frame #guide { position: absolute; inset: 0; pointer-events: none; }
+.ctl { margin-top: 12px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 8px 16px 12px; }
+.ctl .s { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; padding: 6px 0; }
+.ctl .s label { font-weight: 700; font-size: 14.5px; }
+.ctl input[type=range] { width: 100%; accent-color: var(--acc); }
+.bgs { display: flex; gap: 8px; align-items: center; padding: 6px 0; flex-wrap: wrap; }
+.bgs > span { font-weight: 700; font-size: 14.5px; width: 92px; }
+.bgs button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); padding: 0; }
+.bgs button.on { box-shadow: 0 0 0 3px var(--acc); }
+.bgs button.orig { width: auto; border-radius: 99px; padding: 0 12px; font-size: 13px; font-weight: 700; background: #FAF9F5; }
+.chk { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 14px; padding: 6px 0 0; }
+.chk input { width: 18px; height: 18px; accent-color: var(--acc); }
+.dls { display: grid; gap: 8px; margin-top: 14px; }
+.note { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
+.more { display: block; margin-top: 14px; text-align: center; color: var(--acc); font-weight: 800; text-decoration: none; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: .2s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="passport-photo.svg" alt="" width="36" height="36"><b>Passport Photo</b></a>
+  <h1>Passport photos from a selfie</h1>
+  <p class="sub">White background, exact size, and a sheet ready to print for ₹10. No studio.</p>
+
+  <h2>Pick the size</h2>
+  <div class="sizes" role="radiogroup" aria-label="Photo size">
+    <label><input type="radio" name="size" value="35x45" checked><span><b>3.5 × 4.5 cm</b><small>Passport size for most Indian forms, UK, Schengen, Australia</small></span></label>
+    <label><input type="radio" name="size" value="2x2"><span><b>2 × 2 inch</b><small>US visa, OCI, Indian visa</small></span></label>
+    <label><input type="radio" name="size" value="25x35"><span><b>2.5 × 3.5 cm</b><small>PAN card, some ID forms</small></span></label>
+    <label><input type="radio" name="size" value="20x25"><span><b>2 × 2.5 cm</b><small>Stamp size</small></span></label>
+  </div>
+
+  <section id="start">
+    <div class="start">
+      <label class="big" for="cam">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        Take a photo
+      </label>
+      <input class="file" id="cam" type="file" accept="image/*" capture="user">
+      <label class="btn" for="pick">Choose a photo from the gallery</label>
+      <input class="file" id="pick" type="file" accept="image/*">
+    </div>
+    <div class="how">
+      <b>For a photo that gets accepted</b>
+      <ul>
+        <li>Stand in front of a plain wall, facing a window for even light.</li>
+        <li>Ask someone to hold the phone at your eye level, about 1 metre away.</li>
+        <li>Look straight at the camera. Mouth closed, no glasses, ears and both shoulders in the photo.</li>
+      </ul>
+      <p>Your photo is processed on your phone. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <section id="busy" hidden>
+    <div class="busy"><div class="spin"></div><span id="busyt">Finding your face…</span><small>The first time takes a little longer.</small></div>
+  </section>
+
+  <section id="edit" hidden>
+    <div class="msg" id="msg"></div>
+    <div class="stage"><div class="frame" id="frame"><canvas id="out"></canvas><canvas id="guide"></canvas></div></div>
+    <div class="ctl">
+      <div class="s"><label for="zoom">Size</label><input id="zoom" type="range" min="70" max="140" value="100"></div>
+      <div class="s"><label for="up">Up / down</label><input id="up" type="range" min="-30" max="30" value="0"></div>
+      <div class="s"><label for="lr">Left / right</label><input id="lr" type="range" min="-30" max="30" value="0"></div>
+      <div class="bgs" id="bgs"><span>Background</span>
+        <button type="button" data-bg="#FFFFFF" style="background:#fff" aria-label="White" class="on"></button>
+        <button type="button" data-bg="#DDEBF7" style="background:#DDEBF7" aria-label="Light blue"></button>
+        <button type="button" data-bg="#EDEDED" style="background:#EDEDED" aria-label="Light grey"></button>
+        <button type="button" data-bg="orig" class="orig">Original</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="showguide" checked> Show the face outline (not printed)</label>
+    </div>
+    <div class="dls">
+      <button class="big" id="dlsheet" type="button">Download print sheet (4 × 6 inch)</button>
+      <div class="row2">
+        <button class="btn" id="dlone" type="button">One photo (JPG)</button>
+        <button class="btn" id="dlsmall" type="button">For online forms (under 50 KB)</button>
+      </div>
+      <button class="btn" id="again" type="button">Use a different photo</button>
+    </div>
+    <p class="note" id="sheetnote"></p>
+  </section>
+
+  <p class="note">Print the sheet as a 4 × 6 inch (4R) photo at any photo shop or kiosk, at "actual size" with no borders. Rules differ by office. Check the exact size on your form before you print.</p>
+  <a class="more" href="./">More free apps →</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const showSec = id => { for (const s of ['start', 'busy', 'edit']) $(s).hidden = s !== id; };
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+
+// w, h in mm; head = crown to chin in mm; top = space above the head in mm
+const SIZES = {
+  '35x45': { w: 35, h: 45, head: 33, top: 4.5, name: '3.5 × 4.5 cm' },
+  '2x2': { w: 50.8, h: 50.8, head: 30, top: 7, name: '2 × 2 inch' },
+  '25x35': { w: 25, h: 35, head: 24, top: 3.5, name: '2.5 × 3.5 cm' },
+  '20x25': { w: 20, h: 25, head: 17, top: 2.5, name: '2 × 2.5 cm' }
+};
+const DPI = 300, px = mm => Math.round(mm / 25.4 * DPI);
+const size = () => SIZES[document.querySelector('input[name=size]:checked').value];
+
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+let vision = null, faceDet = null, segm = null;
+async function models() {
+  if (!vision) {
+    vision = await import(MP + '/vision_bundle.mjs');
+  }
+  const files = await vision.FilesetResolver.forVisionTasks(MP + '/wasm');
+  if (!faceDet && faceDet !== false) faceDet = await vision.FaceDetector.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/latest/blaze_face_short_range.tflite', delegate: 'CPU' }, runningMode: 'IMAGE' });
+  if (!segm && segm !== false) {
+    $('busyt').textContent = 'Getting the background remover ready…';
+    try {
+      segm = await vision.ImageSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite', delegate: 'CPU' }, runningMode: 'IMAGE', outputCategoryMask: false, outputConfidenceMasks: true });
+    } catch (e) { console.warn('background remover unavailable', e); segm = false; }
+  }
+}
+// Person mask as a canvas the size of the source (alpha = person). Null if this phone can't do it.
+function personMask() {
+  if (!segm) return null;
+  try {
+    const res = segm.segment(src);
+    const m = res.confidenceMasks[0], mw = m.width, mh = m.height, bgp = m.getAsFloat32Array();
+    const ac = document.createElement('canvas'); ac.width = mw; ac.height = mh;
+    const ax = ac.getContext('2d'), id = ax.createImageData(mw, mh);
+    for (let i = 0; i < bgp.length; i++) { const a = Math.max(0, Math.min(1, ((1 - bgp[i]) - 0.25) / 0.5)); id.data[i * 4 + 3] = Math.round(a * 255); }
+    ax.putImageData(id, 0, 0);
+    res.confidenceMasks.forEach(x => x.close && x.close());
+    const out = document.createElement('canvas'); out.width = src.width; out.height = src.height;
+    const fx = out.getContext('2d', { willReadFrequently: true }); fx.filter = 'blur(' + Math.max(1, src.width / 800) + 'px)'; fx.drawImage(ac, 0, 0, src.width, src.height);
+    return out;
+  } catch (e) { console.warn('background removal failed', e); return null; }
+}
+
+let src = null, alpha = null, face = null, bg = '#FFFFFF';
+
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+
+async function start(file) {
+  showSec('busy'); $('busyt').textContent = 'Finding your face…';
+  try {
+    const img = await loadImg(URL.createObjectURL(file));
+    const long = Math.max(img.naturalWidth, img.naturalHeight), k = Math.min(1, 1600 / long);
+    src = document.createElement('canvas'); src.width = Math.round(img.naturalWidth * k); src.height = Math.round(img.naturalHeight * k);
+    src.getContext('2d').drawImage(img, 0, 0, src.width, src.height);
+    try { await models(); } catch (e) { console.warn('models unavailable', e); if (!faceDet) faceDet = false; if (!segm) segm = false; }
+    $('busyt').textContent = 'Removing the background…';
+    await new Promise(r => setTimeout(r, 30));
+    alpha = personMask();
+    setBgButtons();
+    // face
+    let det = [];
+    try { if (faceDet) det = faceDet.detect(src).detections; } catch (e) { console.warn('face finder unavailable', e); }
+    face = null;
+    if (det.length) {
+      const d = det.sort((a, b) => b.boundingBox.width * b.boundingBox.height - a.boundingBox.width * a.boundingBox.height)[0];
+      const b = d.boundingBox, kp = d.keypoints || [];
+      const eyeX = kp.length >= 2 ? (kp[0].x + kp[1].x) / 2 * src.width : b.originX + b.width / 2;
+      const chin = b.originY + b.height * 1.02;
+      // crown: the top of the person mask above the face (hair), else an estimate
+      let crown = b.originY - b.height * 0.42;
+      if (alpha) {
+        const cw = Math.max(1, Math.round(b.width * 0.5));
+        const md = alpha.getContext('2d', { willReadFrequently: true }).getImageData(Math.max(0, Math.round(b.originX + b.width * 0.25)), 0, cw, Math.max(1, Math.round(b.originY))).data;
+        for (let y = 0; y < md.length / 4 / cw; y++) {
+          let hits = 0; for (let x = 0; x < cw; x++) if (md[(y * cw + x) * 4 + 3] > 140) hits++;
+          if (hits > cw * 0.25) { crown = Math.max(crown - b.height * 0.25, Math.min(y, b.originY)); break; }
+        }
+      }
+      face = { eyeX, crown, chin };
+      msg(true, alpha ? 'Done. Check that your whole head sits inside the outline. Use the sliders if it doesn\'t.'
+        : 'Done, but this phone can\'t remove the background, so the photo keeps the original one. Stand against a plain white or light wall.');
+    } else {
+      face = { eyeX: src.width / 2, crown: src.height * 0.12, chin: src.height * 0.62 };
+      msg(false, "Couldn't find a face. Use the sliders to fit your head inside the outline, or try a brighter photo facing the camera." + (alpha ? '' : " This phone also can't remove the background, so stand against a plain white wall."));
+    }
+    for (const id of ['zoom', 'up', 'lr']) $(id).value = id === 'zoom' ? 100 : 0;
+    showSec('edit'); layout(); draw();
+  } catch (e) {
+    console.error(e);
+    showSec('start');
+    toast(navigator.onLine ? 'Could not process this photo. Try another one.' : 'Needs internet the first time.');
+  }
+}
+function setBgButtons() {
+  document.querySelectorAll('#bgs button').forEach(b => {
+    const isOrig = b.dataset.bg === 'orig';
+    b.disabled = !alpha && !isOrig;
+    b.style.opacity = b.disabled ? .35 : 1;
+    if (!alpha) b.classList.toggle('on', isOrig);
+  });
+  if (!alpha) bg = 'orig';
+  else if (bg === 'orig' && !document.querySelector('#bgs button.on[data-bg="orig"]')) bg = '#FFFFFF';
+}
+function msg(ok, t) { const m = $('msg'); m.className = 'msg' + (ok ? '' : ' bad'); m.textContent = t; }
+
+function render(S, withBg = bg) {
+  const W = px(S.w), H = px(S.h);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const zoom = +$('zoom').value / 100, up = +$('up').value / 100, lr = +$('lr').value / 100;
+  const s = (px(S.head) / (face.chin - face.crown)) * zoom;
+  const headTop = px(S.top) - (zoom - 1) * px(S.head) * 0.5 - up * H;
+  const tx = W / 2 - face.eyeX * s + lr * W, ty = headTop - face.crown * s;
+  if (withBg === 'orig' || !alpha) {
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.setTransform(s, 0, 0, s, tx, ty); x.drawImage(src, 0, 0);
+  } else {
+    const t = document.createElement('canvas'); t.width = W; t.height = H;
+    const tc = t.getContext('2d');
+    tc.setTransform(s, 0, 0, s, tx, ty); tc.drawImage(src, 0, 0);
+    tc.globalCompositeOperation = 'destination-in'; tc.drawImage(alpha, 0, 0);
+    x.fillStyle = withBg; x.fillRect(0, 0, W, H); x.drawImage(t, 0, 0);
+  }
+  return c;
+}
+function layout() {
+  const S = size(), f = $('frame');
+  const maxW = Math.min(300, $('edit').clientWidth - 60), maxH = 340;
+  const k = Math.min(maxW / S.w, maxH / S.h);
+  f.style.width = Math.round(S.w * k) + 'px'; f.style.height = Math.round(S.h * k) + 'px';
+}
+function draw() {
+  if (!src) return;
+  const S = size(), c = render(S), out = $('out');
+  out.width = c.width; out.height = c.height; out.getContext('2d').drawImage(c, 0, 0);
+  const g = $('guide'); g.width = c.width; g.height = c.height;
+  const gx = g.getContext('2d'); gx.clearRect(0, 0, g.width, g.height);
+  if ($('showguide').checked) {
+    const hh = px(S.head), cy = px(S.top) + hh / 2;
+    gx.setLineDash([px(1.2), px(0.9)]); gx.lineWidth = Math.max(2, px(0.25)); gx.strokeStyle = 'rgba(14,138,126,.9)';
+    gx.beginPath(); gx.ellipse(g.width / 2, cy, hh * 0.37, hh / 2, 0, 0, Math.PI * 2); gx.stroke();
+  }
+  const per = sheetLayout(S);
+  $('sheetnote').textContent = 'The print sheet has ' + per.n + ' photos of ' + S.name + '.';
+}
+function sheetLayout(S) {
+  const W = 1800, H = 1200, w = px(S.w), h = px(S.h);
+  const opts = [[W, H], [H, W]].map(([sw, sh]) => ({ sw, sh, cols: Math.floor(sw / w), rows: Math.floor(sh / h) }));
+  const best = opts.sort((a, b) => b.cols * b.rows - a.cols * a.rows)[0];
+  return { ...best, n: best.cols * best.rows, w, h };
+}
+
+function save(canvas, name, q = 0.95) {
+  return new Promise(res => canvas.toBlob(b => { dl(b, name); res(b); }, 'image/jpeg', q));
+}
+function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+const fname = (S, extra) => 'passport-photo-' + S.name.replace(/[^\dx.a-z]+/gi, '') + (extra || '') + '.jpg';
+
+$('dlone').onclick = () => { const S = size(); save(render(S), fname(S)); };
+$('dlsheet').onclick = () => {
+  const S = size(), L = sheetLayout(S), one = render(S);
+  const c = document.createElement('canvas'); c.width = L.sw; c.height = L.sh;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  const gx = (L.sw - L.cols * L.w) / (L.cols + 1), gy = (L.sh - L.rows * L.h) / (L.rows + 1);
+  x.strokeStyle = '#BBBBBB'; x.lineWidth = 2;
+  for (let r = 0; r < L.rows; r++) for (let k = 0; k < L.cols; k++) {
+    const X = Math.round(gx + k * (L.w + gx)), Y = Math.round(gy + r * (L.h + gy));
+    x.drawImage(one, X, Y); x.strokeRect(X - 1, Y - 1, L.w + 2, L.h + 2);
+  }
+  save(c, fname(S, '-print-sheet-4x6'));
+};
+$('dlsmall').onclick = async () => {
+  const S = size(); let c = render(S), q = 0.92, blob;
+  for (let i = 0; i < 30; i++) {
+    blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+    if (blob.size <= 50 * 1024) break;
+    if (q > 0.5) q -= 0.08; else { const d = document.createElement('canvas'); d.width = Math.round(c.width * 0.85); d.height = Math.round(c.height * 0.85); d.getContext('2d').drawImage(c, 0, 0, d.width, d.height); c = d; q = 0.85; }
+  }
+  dl(blob, fname(S, '-under-50kb'));
+  toast('Saved: ' + Math.round(blob.size / 1024) + ' KB');
+};
+$('again').onclick = () => { showSec('start'); };
+for (const id of ['zoom', 'up', 'lr']) $(id).addEventListener('input', draw);
+$('showguide').addEventListener('change', draw);
+document.querySelectorAll('input[name=size]').forEach(r => r.addEventListener('change', () => { if (src && !$('edit').hidden) { layout(); draw(); } }));
+document.querySelectorAll('#bgs button').forEach(b => b.onclick = () => { bg = b.dataset.bg; document.querySelectorAll('#bgs button').forEach(o => o.classList.toggle('on', o === b)); draw(); });
+for (const id of ['cam', 'pick']) $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) start(f); });
+window.addEventListener('resize', () => { if (!$('edit').hidden) layout(); });
+</script>
+</body>
+</html>

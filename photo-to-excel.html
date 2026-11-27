@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photo to Excel · turn a photo of a table into a spreadsheet</title>
+<meta name="description" content="Snap a printed table, price list or register. Get an Excel file you can edit. Free, and the photo never leaves your phone.">
+<meta name="theme-color" content="#F4F2EA">
+<meta property="og:title" content="Photo to Excel">
+<meta property="og:description" content="Snap a table, get an Excel file. Free, nothing uploaded.">
+<link rel="icon" href="photo-to-excel.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="photo-to-excel.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F4F2EA; --card: #FFFFFF; --ink: #14203A; --soft: #626B7A; --line: #E2DED2; --acc: #1D7A46; --accbg: #E1F3E8;
+  --hot: #E4610F; --hotbg: #FDEBDD; --good: #1E8E3E; --goodbg: #E6F4EA; --shadow: 0 1px 2px rgba(20,32,58,.06), 0 10px 28px rgba(20,32,58,.08); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; color: inherit; }
+button, label.big, label.btn { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 48px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand img { width: 36px; height: 36px; flex: none; }
+.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+h1 { margin: 18px 0 6px; font: 800 34px/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
+.sub { margin: 0; color: var(--soft); font-size: 15.5px; }
+h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.start { display: grid; gap: 10px; margin-top: 18px; }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; border-radius: 16px; border: 0; background: var(--acc); color: #fff; font: 800 18px/1 'Sora', sans-serif; }
+.big.dark { background: var(--ink); }
+.big svg { width: 22px; height: 22px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 10px; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 14.5px; line-height: 1.15; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.how { margin-top: 16px; background: var(--card); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow); font-size: 14.5px; }
+.how ol { margin: 4px 0 0; padding-left: 20px; } .how li { margin: 3px 0; }
+.how p { margin: 8px 0 0; color: var(--soft); font-size: 13.5px; }
+.scan { margin-top: 18px; position: relative; border-radius: 18px; overflow: hidden; background: #111; box-shadow: var(--shadow); min-height: 200px; }
+.scan img { display: block; width: 100%; max-height: 62vh; object-fit: contain; opacity: .9; }
+.scan .bar { position: absolute; left: 0; right: 0; height: 80px; top: 0; background: linear-gradient(transparent, rgba(29,122,70,.32) 85%, #4FD18B); border-bottom: 3px solid #4FD18B; animation: sweep 1.5s ease-in-out infinite alternate; }
+@keyframes sweep { from { transform: translateY(-80px); } to { transform: translateY(calc(62vh - 10px)); } }
+@media (prefers-reduced-motion: reduce) { .scan .bar { animation: none; opacity: .5; } }
+.scan .say { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(20,32,58,.9); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+.msg { margin-top: 14px; border-radius: 14px; padding: 11px 14px; font-weight: 600; font-size: 14.5px; background: var(--goodbg); color: #0E5A26; }
+.msg.bad { background: var(--hotbg); color: #7A2E00; }
+.gridwrap { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: auto; max-height: 60vh; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+th { position: sticky; top: 0; background: #F3F1EA; color: var(--soft); font-size: 12px; font-weight: 800; padding: 4px 6px; border-bottom: 1px solid var(--line); z-index: 1; }
+th:first-child, td:first-child { position: sticky; left: 0; background: #F3F1EA; color: var(--soft); font-size: 12px; font-weight: 800; text-align: center; width: 32px; z-index: 2; }
+td { border: 1px solid var(--line); padding: 6px 8px; min-width: 80px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td[contenteditable]:focus { outline: 2px solid var(--acc); outline-offset: -2px; background: var(--accbg); }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tools button { border: 1.5px solid var(--line); background: var(--card); border-radius: 99px; padding: 6px 12px; font-weight: 700; font-size: 13.5px; }
+.hint { margin: 8px 2px 0; color: var(--soft); font-size: 13px; font-weight: 600; }
+.again { margin-top: 16px; display: grid; gap: 8px; }
+.note { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
+.more { display: block; margin-top: 14px; text-align: center; color: var(--acc); font-weight: 800; text-decoration: none; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: .2s; pointer-events: none; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="photo-to-excel.svg" alt="" width="36" height="36"><b>Photo to Excel</b></a>
+
+  <section id="start">
+    <h1>Snap a table. Get Excel.</h1>
+    <p class="sub">Price lists, stock registers, marks sheets, bank statements on paper. Turn the photo into a spreadsheet you can edit.</p>
+    <div class="start">
+      <label class="big" for="cam">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        Take a photo of the table
+      </label>
+      <input class="file" id="cam" type="file" accept="image/*" capture="environment">
+      <label class="btn" for="pick">Choose a photo or screenshot</label>
+      <input class="file" id="pick" type="file" accept="image/*">
+    </div>
+    <div class="how">
+      <b>For the best result</b>
+      <ol>
+        <li>Hold the phone straight above the page, in good light.</li>
+        <li>Fit just the table in the photo.</li>
+        <li>Check the cells, fix any mistakes, then download.</li>
+      </ol>
+      <p>Works best with printed or typed tables. Neat handwriting works sometimes; messy handwriting usually doesn't. Your photo is read on your phone. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <section id="reading" hidden>
+    <div class="scan"><img id="shot" alt="Your photo"><div class="bar"></div><div class="say" id="say">Getting the reader ready…</div></div>
+  </section>
+
+  <section id="result" hidden>
+    <div class="msg" id="msg"></div>
+    <h2>Check and fix</h2>
+    <div class="gridwrap"><table id="grid"></table></div>
+    <p class="hint">Tap any cell to fix it.</p>
+    <div class="tools">
+      <button type="button" id="addrow">+ Row</button>
+      <button type="button" id="addcol">+ Column</button>
+      <button type="button" id="delrow">− Last row</button>
+      <button type="button" id="delcol">− Last column</button>
+    </div>
+    <div class="again">
+      <button class="big" id="xlsx" type="button">Download Excel file</button>
+      <div class="row2">
+        <button class="btn" id="copy" type="button">Copy for Google Sheets</button>
+        <button class="btn" id="again" type="button">Scan another</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Numbers like 1,250.50 are saved as real numbers, so you can add them up in Excel.</p>
+  <a class="more" href="./">More free apps →</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const show = id => { for (const s of ['start', 'reading', 'result']) $(s).hidden = s !== id; window.scrollTo(0, 0); };
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1800); }
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('script')); document.head.appendChild(s); }); }
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+
+async function prep(url) {
+  const img = await loadImg(url);
+  const long = Math.max(img.naturalWidth, img.naturalHeight);
+  const k = long > 2400 ? 2400 / long : long < 1200 ? 1200 / long : 1;
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
+  let lo = 255, hi = 0;
+  for (let i = 0; i < p.length; i += 4) { const g = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000; p[i] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
+  const span = Math.max(1, hi - lo);
+  for (let i = 0; i < p.length; i += 4) { const g = (p[i] - lo) * 255 / span; p[i] = p[i + 1] = p[i + 2] = g; }
+  x.putImageData(d, 0, 0);
+  return c;
+}
+
+// Turn OCR lines (with word boxes) into rows and columns.
+function toTable(lines) {
+  const rows = [];
+  const allWords = lines.flatMap(l => l.words.filter(w => w.text.trim()));
+  if (!allWords.length) return [];
+  const cw = allWords.map(w => (w.bbox.x1 - w.bbox.x0) / Math.max(1, w.text.length)).sort((a, b) => a - b);
+  const charW = cw[Math.floor(cw.length / 2)] || 10;
+  for (const l of lines) {
+    const ws = l.words.filter(w => w.text.trim() && !/^[|¦]+$/.test(w.text)).sort((a, b) => a.bbox.x0 - b.bbox.x0);
+    if (!ws.length) continue;
+    const cells = [];
+    for (const w of ws) {
+      const last = cells[cells.length - 1];
+      if (last && w.bbox.x0 - last.x1 < charW * 1.6) { last.text += ' ' + w.text; last.x1 = w.bbox.x1; }
+      else cells.push({ text: w.text, x0: w.bbox.x0, x1: w.bbox.x1 });
+    }
+    cells.forEach(c => { c.text = c.text.replace(/[|¦]/g, '').trim(); });
+    rows.push(cells.filter(c => c.text));
+  }
+  // columns: merge cells whose horizontal spans overlap
+  let cols = [];
+  for (const c of rows.flat().sort((a, b) => a.x0 - b.x0)) {
+    const hit = cols.find(k => c.x0 < k.x1 + charW * 0.5 && c.x1 > k.x0 - charW * 0.5);
+    if (hit) { hit.x0 = Math.min(hit.x0, c.x0); hit.x1 = Math.max(hit.x1, c.x1); }
+    else cols.push({ x0: c.x0, x1: c.x1 });
+  }
+  let merged = true;
+  while (merged) {
+    merged = false; cols.sort((a, b) => a.x0 - b.x0);
+    for (let i = 0; i < cols.length - 1; i++) if (cols[i + 1].x0 < cols[i].x1) { cols[i].x1 = Math.max(cols[i].x1, cols[i + 1].x1); cols.splice(i + 1, 1); merged = true; break; }
+  }
+  return rows.filter(r => r.length).map(r => {
+    const out = Array(cols.length).fill('');
+    for (const c of r) {
+      const mid = (c.x0 + c.x1) / 2;
+      let j = cols.findIndex(k => mid >= k.x0 && mid <= k.x1);
+      if (j < 0) j = cols.reduce((b, k, i) => Math.abs((k.x0 + k.x1) / 2 - mid) < Math.abs((cols[b].x0 + cols[b].x1) / 2 - mid) ? i : b, 0);
+      out[j] = out[j] ? out[j] + ' ' + c.text : c.text;
+    }
+    return out;
+  });
+}
+
+let worker = null;
+async function read(file) {
+  const url = URL.createObjectURL(file);
+  $('shot').src = url; $('say').textContent = 'Getting the reader ready…';
+  show('reading');
+  let table = [];
+  try {
+    const c = await prep(url);
+    if (!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    if (!worker) {
+      worker = await Tesseract.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') $('say').textContent = 'Reading the table… ' + Math.round(m.progress * 100) + '%'; } });
+      await worker.setParameters({ tessedit_pageseg_mode: '6', preserve_interword_spaces: '1' });
+    }
+    const { data } = await worker.recognize(c);
+    table = toTable(data.lines || []);
+    const nc = table[0] ? table[0].length : 0;
+    msgSet(!!table.length, table.length ? 'Found ' + table.length + ' rows and ' + nc + ' columns. Check them against the photo.' : "Couldn't find a table in this photo. Try a straighter, brighter photo, or type it in below.");
+  } catch (e) {
+    msgSet(false, navigator.onLine ? "Couldn't read this photo. Try again with a clearer photo." : 'The reader needs internet the first time. Connect and try again.');
+  }
+  if (!table.length) table = [['', '', ''], ['', '', ''], ['', '', '']];
+  draw(table);
+  show('result');
+}
+function msgSet(ok, t) { const m = $('msg'); m.className = 'msg' + (ok ? '' : ' bad'); m.textContent = t; }
+
+const colName = i => { let s = ''; i++; while (i) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; };
+function draw(t) {
+  const G = $('grid'); G.innerHTML = '';
+  const nc = Math.max(1, ...t.map(r => r.length));
+  const hr = G.insertRow(); hr.appendChild(document.createElement('th'));
+  for (let j = 0; j < nc; j++) { const th = document.createElement('th'); th.textContent = colName(j); hr.appendChild(th); }
+  t.forEach((r, i) => {
+    const tr = G.insertRow(); const n = document.createElement('td'); n.textContent = i + 1; tr.appendChild(n);
+    for (let j = 0; j < nc; j++) { const td = tr.insertCell(); td.contentEditable = 'true'; td.textContent = r[j] || ''; }
+  });
+}
+function data() { return [...$('grid').rows].slice(1).map(tr => [...tr.cells].slice(1).map(td => td.textContent.trim())); }
+const asNum = s => { const t = s.replace(/[₹,\s]/g, '').replace(/^Rs\.?/i, ''); return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : null; };
+
+$('addrow').onclick = () => { const d = data(); d.push(Array(d[0] ? d[0].length : 3).fill('')); draw(d); };
+$('addcol').onclick = () => { draw(data().map(r => r.concat(''))); };
+$('delrow').onclick = () => { const d = data(); if (d.length > 1) { d.pop(); draw(d); } };
+$('delcol').onclick = () => { const d = data(); if (d[0] && d[0].length > 1) draw(d.map(r => r.slice(0, -1))); };
+$('again').onclick = () => show('start');
+$('copy').onclick = async () => {
+  const tsv = data().map(r => r.join('\t')).join('\n');
+  try { await navigator.clipboard.writeText(tsv); toast('Copied. Paste into Google Sheets or Excel.'); } catch (e) { toast('Could not copy on this phone. Use Download instead.'); }
+};
+$('xlsx').onclick = async () => {
+  const b = $('xlsx'); b.disabled = true; b.textContent = 'Making your file…';
+  try {
+    if (!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+    const rows = data().map(r => r.map(c => { const n = asNum(c); return n === null ? c : n; }));
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = (rows[0] || []).map((_, j) => ({ wch: Math.min(40, Math.max(8, ...rows.map(r => String(r[j] ?? '').length + 2))) }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+    const d = new Date();
+    XLSX.writeFile(wb, 'Photo to Excel ' + d.getDate() + '-' + (d.getMonth() + 1) + '-' + d.getFullYear() + '.xlsx');
+  } catch (e) { toast(navigator.onLine ? 'Could not make the file. Try again.' : 'Needs internet the first time.'); }
+  b.disabled = false; b.textContent = 'Download Excel file';
+};
+for (const id of ['cam', 'pick']) $(id).addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) read(f); });
+</script>
+</body>
+</html>

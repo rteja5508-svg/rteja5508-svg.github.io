@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rent Receipts · HRA rent receipts as one PDF</title>
+<meta name="description" content="Make monthly rent receipts for your HRA claim in 30 seconds. One PDF, with the landlord's signature and PAN. Free, nothing uploaded.">
+<meta name="theme-color" content="#F4F2EA">
+<meta property="og:title" content="Rent Receipts: HRA rent receipts as one PDF">
+<meta property="og:description" content="Monthly rent receipts for your HRA claim, ready in 30 seconds.">
+<link rel="icon" href="rent-receipts.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="rent-receipts.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #F4F2EA; --card: #FFFFFF; --ink: #14203A; --soft: #626B7A; --line: #E2DED2; --acc: #C2492B; --accbg: #FBE6E0;
+  --hot: #E4610F; --hotbg: #FDEBDD; --good: #1E8E3E; --goodbg: #E6F4EA; --shadow: 0 1px 2px rgba(20,32,58,.06), 0 10px 28px rgba(20,32,58,.08); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 48px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand img { width: 36px; height: 36px; flex: none; }
+.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+h1 { margin: 18px 0 6px; font: 800 34px/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
+.sub { margin: 0; color: var(--soft); font-size: 15.5px; }
+h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.form { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 6px 16px 10px; }
+.f { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.f:last-child { border-bottom: 0; }
+.f > label, .f > .lb { display: block; font-weight: 700; font-size: 15px; }
+.f small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; margin-top: 1px; }
+.f input:not([type=radio]), .f select, .f textarea { margin-top: 6px; width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 16px; font-weight: 700; background: #FAF9F5; }
+.f textarea { resize: vertical; min-height: 70px; font-weight: 600; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 4px var(--accbg); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.two > div { min-width: 0; }
+.f input, .f select { min-width: 0; max-width: 100%; }
+.two label { font-weight: 700; font-size: 13px; color: var(--soft); display: block; }
+.opt { color: var(--soft); font-weight: 600; }
+.pad { margin-top: 6px; position: relative; border: 1.5px dashed var(--line); border-radius: 12px; background: #FAF9F5; height: 140px; touch-action: none; }
+.pad canvas { width: 100%; height: 100%; display: block; border-radius: 12px; }
+.pad span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #A3A7AF; font-weight: 700; pointer-events: none; }
+.clear { margin-top: 6px; border: 0; background: none; color: var(--acc); font-weight: 800; font-size: 14px; padding: 4px 0; }
+.warn { margin-top: 8px; border-radius: 12px; padding: 9px 12px; font-weight: 600; font-size: 13.5px; background: var(--hotbg); color: #7A2E00; }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; margin-top: 16px; border-radius: 16px; border: 0; background: var(--acc); color: #fff; font: 800 18px/1 'Sora', sans-serif; }
+.big:disabled { opacity: .5; cursor: default; }
+.err { margin-top: 10px; color: #B3261E; font-size: 14px; font-weight: 700; }
+.paper { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; font-family: Georgia, 'Times New Roman', serif; font-size: 14.5px; line-height: 1.55; }
+.paper .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: 'Sora', sans-serif; }
+.paper .top b { font-size: 16px; letter-spacing: .06em; }
+.paper .top span { color: var(--soft); font-size: 12.5px; font-weight: 600; }
+.paper p { margin: 10px 0; }
+.paper .bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 8px; font-size: 13px; }
+.paper .sig { text-align: center; min-width: 120px; }
+.paper .sig img { display: block; height: 44px; margin: 0 auto; }
+.paper .sig div { border-top: 1px solid var(--ink); padding-top: 2px; }
+.paper .stamp { border: 1px dashed var(--soft); color: var(--soft); font-size: 10.5px; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.count { margin-top: 8px; color: var(--soft); font-size: 13.5px; font-weight: 600; text-align: center; }
+.note { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
+.more { display: block; margin-top: 14px; text-align: center; color: var(--acc); font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="rent-receipts.svg" alt="" width="36" height="36"><b>Rent Receipts</b></a>
+  <h1>HR needs rent receipts?</h1>
+  <p class="sub">Fill this once. Get every month's receipt in one PDF, ready for your HRA claim.</p>
+
+  <h2>Rent details</h2>
+  <form class="form" id="form" novalidate>
+    <div class="f"><label for="tenant">Your name (tenant)</label><input id="tenant" autocomplete="name" placeholder="e.g. Ravi Kumar"></div>
+    <div class="f"><label for="landlord">Landlord's name</label><input id="landlord" placeholder="e.g. S. Lakshmi"></div>
+    <div class="f"><label for="addr">House address</label><textarea id="addr" rows="2" placeholder="Flat no, building, area, city, PIN"></textarea></div>
+    <div class="f"><label for="rent">Monthly rent ₹</label><input id="rent" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 18000"></div>
+    <div class="f">
+      <span class="lb">Months</span>
+      <div class="two">
+        <div><label for="from">From</label><input id="from" type="month"></div>
+        <div><label for="to">To</label><input id="to" type="month"></div>
+      </div>
+    </div>
+    <div class="f">
+      <div class="two">
+        <div><label for="mode">Paid by</label><select id="mode"><option>UPI</option><option>Bank transfer</option><option>Cash</option><option>Cheque</option></select></div>
+        <div><label for="day">Paid on day</label><input id="day" type="number" inputmode="numeric" min="1" max="31" step="1" value="5"></div>
+      </div>
+    </div>
+    <div class="f">
+      <label for="pan">Landlord's PAN <span class="opt" id="panopt">(optional)</span></label>
+      <small>Needed if your rent is more than ₹1,00,000 a year.</small>
+      <input id="pan" maxlength="10" autocapitalize="characters" spellcheck="false" placeholder="ABCDE1234F">
+      <div class="warn" id="panwarn" hidden></div>
+    </div>
+    <div class="f">
+      <span class="lb">Landlord's signature <span class="opt">(optional)</span></span>
+      <small>Let your landlord sign here with a finger, or leave it blank and sign the printout.</small>
+      <div class="pad"><canvas id="sig" aria-label="Signature pad"></canvas><span id="sighint">Sign here</span></div>
+      <button class="clear" id="sigclear" type="button">Clear signature</button>
+    </div>
+  </form>
+
+  <h2>Preview</h2>
+  <div class="paper" id="paper"></div>
+  <p class="count" id="count"></p>
+  <button class="big" id="dl" type="button">Download PDF</button>
+  <div class="err" id="err" hidden></div>
+
+  <p class="note">Each receipt says the rent was received, for which month, how it was paid, and is signed by the landlord. For cash rent above ₹5,000 a month, the receipt shows a box for a revenue stamp. Your details stay on this phone. Nothing is uploaded.</p>
+  <a class="more" href="./">More free apps →</a>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const inr = n => Math.round(n).toLocaleString('en-IN');
+
+function words(n) {
+  const a = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+  const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+  const two = x => x < 20 ? a[x] : b[Math.floor(x / 10)] + (x % 10 ? ' ' + a[x % 10] : '');
+  const three = x => (x >= 100 ? a[Math.floor(x / 100)] + ' Hundred' + (x % 100 ? ' ' : '') : '') + (x % 100 ? two(x % 100) : '');
+  n = Math.round(n);
+  if (n === 0) return 'Zero';
+  const parts = [];
+  const cr = Math.floor(n / 1e7); n %= 1e7;
+  const lk = Math.floor(n / 1e5); n %= 1e5;
+  const th = Math.floor(n / 1e3); n %= 1e3;
+  if (cr) parts.push(three(cr) + ' Crore');
+  if (lk) parts.push(two(lk) + ' Lakh');
+  if (th) parts.push(two(th) + ' Thousand');
+  if (n) parts.push(three(n));
+  return parts.join(' ');
+}
+
+const FIELDS = ['tenant', 'landlord', 'addr', 'rent', 'from', 'to', 'mode', 'day', 'pan'];
+function v() {
+  const o = {}; for (const k of FIELDS) o[k] = $(k).value.trim();
+  o.rent = Math.round(+o.rent) || 0; o.day = Math.min(31, Math.max(1, Math.round(+o.day) || 1)); o.pan = o.pan.toUpperCase();
+  return o;
+}
+function months(from, to) {
+  if (!from || !to) return [];
+  let [y, m] = from.split('-').map(Number); const [ty, tm] = to.split('-').map(Number);
+  const out = [];
+  while ((y < ty || (y === ty && m <= tm)) && out.length < 36) { out.push([y, m]); m++; if (m > 12) { m = 1; y++; } }
+  return out;
+}
+function dateFor(y, m, day) { const last = new Date(y, m, 0).getDate(); return String(Math.min(day, last)).padStart(2, '0') + '/' + String(m).padStart(2, '0') + '/' + y; }
+function text(o, y, m) {
+  return 'Received with thanks from ' + (o.tenant || '[your name]') + ' a sum of Rs. ' + inr(o.rent) + ' (Rupees ' + words(o.rent) + ' Only) towards rent of the house at ' + (o.addr.replace(/\s*\n\s*/g, ', ') || '[address]') + ' for the month of ' + MONTHS[m - 1] + ' ' + y + '. Paid by ' + o.mode + '.';
+}
+const needStamp = o => o.mode === 'Cash' && o.rent > 5000;
+
+/* signature pad */
+const cv = $('sig'), cx = cv.getContext('2d');
+let signed = false, drawing = false;
+function sizePad() {
+  const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  const keep = signed ? cv.toDataURL() : null;
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  cx.setTransform(d, 0, 0, d, 0, 0); cx.lineWidth = 2.4; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.strokeStyle = '#0B1F5C';
+  if (keep) { const i = new Image(); i.onload = () => { cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(i, 0, 0, cv.width, cv.height); cx.setTransform(d, 0, 0, d, 0, 0); }; i.src = keep; }
+}
+const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+cv.addEventListener('pointerdown', e => { drawing = true; cv.setPointerCapture(e.pointerId); const [x, y] = pt(e); cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + .1, y + .1); cx.stroke(); signed = true; $('sighint').hidden = true; });
+cv.addEventListener('pointermove', e => { if (!drawing) return; const [x, y] = pt(e); cx.lineTo(x, y); cx.stroke(); });
+const end = () => { if (drawing) { drawing = false; render(); } };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+$('sigclear').onclick = () => { cx.clearRect(0, 0, cv.width, cv.height); signed = false; $('sighint').hidden = false; render(); };
+function sigImage() {
+  if (!signed) return null;
+  // crop to the ink so it sits nicely on the receipt
+  const d = cx.getImageData(0, 0, cv.width, cv.height).data;
+  let x0 = cv.width, y0 = cv.height, x1 = 0, y1 = 0;
+  for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) if (d[(y * cv.width + x) * 4 + 3] > 20) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 <= x0 || y1 <= y0) return null;
+  const pad = 6, w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  g.drawImage(cv, x0 - pad, y0 - pad, w, h, 0, 0, w, h);
+  return { url: c.toDataURL('image/png'), ratio: w / h };
+}
+
+/* preview */
+function render() {
+  const o = v(), ms = months(o.from, o.to);
+  try { const s = {}; for (const k of FIELDS) s[k] = $(k).value; localStorage.setItem('rent-receipts', JSON.stringify(s)); } catch (e) {}
+  const big = o.rent * 12 > 100000;
+  $('panopt').textContent = big ? '(needed)' : '(optional)';
+  const panBad = o.pan && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(o.pan);
+  $('panwarn').hidden = !(big && !o.pan) && !panBad;
+  $('panwarn').textContent = panBad ? 'This doesn\'t look like a PAN. It has 5 letters, 4 numbers, then 1 letter.' : 'Your rent is ' + '₹' + inr(o.rent * 12) + ' a year. Your employer needs the landlord\'s PAN for HRA above ₹1,00,000.';
+  const [y, m] = ms[0] || [new Date().getFullYear(), new Date().getMonth() + 1];
+  const P = $('paper'); P.innerHTML = '';
+  const top = document.createElement('div'); top.className = 'top';
+  top.innerHTML = '<b>RENT RECEIPT</b><span></span>'; top.lastChild.textContent = 'No. 1 · ' + dateFor(y, m, o.day); P.appendChild(top);
+  const p = document.createElement('p'); p.textContent = text(o, y, m); P.appendChild(p);
+  const bot = document.createElement('div'); bot.className = 'bot';
+  const left = document.createElement('div'); left.textContent = 'Landlord: ' + (o.landlord || '[landlord name]');
+  if (o.pan) { left.appendChild(document.createElement('br')); left.appendChild(document.createTextNode('PAN: ' + o.pan)); }
+  bot.appendChild(left);
+  if (needStamp(o)) { const st = document.createElement('div'); st.className = 'stamp'; st.textContent = 'Revenue stamp'; bot.appendChild(st); }
+  const sg = document.createElement('div'); sg.className = 'sig';
+  const si = sigImage();
+  if (si) { const im = document.createElement('img'); im.src = si.url; im.alt = 'Signature'; sg.appendChild(im); } else { sg.appendChild(document.createElement('br')); sg.appendChild(document.createElement('br')); }
+  const lab = document.createElement('div'); lab.textContent = 'Landlord\'s signature'; sg.appendChild(lab);
+  bot.appendChild(sg); P.appendChild(bot);
+  $('count').textContent = ms.length ? ms.length + ' receipt' + (ms.length > 1 ? 's' : '') + ', ' + MONTHS[ms[0][1] - 1].slice(0, 3) + ' ' + ms[0][0] + ' to ' + MONTHS[ms[ms.length - 1][1] - 1].slice(0, 3) + ' ' + ms[ms.length - 1][0] + ' · total ₹' + inr(o.rent * ms.length) : 'Pick the months above.';
+}
+
+/* PDF */
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('script')); document.head.appendChild(s); }); }
+$('dl').onclick = async () => {
+  const o = v(), ms = months(o.from, o.to), E = $('err');
+  const missing = [];
+  if (!o.tenant) missing.push('your name'); if (!o.landlord) missing.push("landlord's name"); if (!o.addr) missing.push('address'); if (!o.rent) missing.push('rent'); if (!ms.length) missing.push('months');
+  if (missing.length) { E.hidden = false; E.textContent = 'Fill in ' + missing.join(', ') + '.'; return; }
+  E.hidden = true; $('dl').disabled = true; $('dl').textContent = 'Making your PDF…';
+  try {
+    if (!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const si = sigImage();
+    const H = 92, X = 14, W = 182;
+    ms.forEach(([y, m], i) => {
+      const slot = i % 3;
+      if (i && !slot) doc.addPage();
+      const top = 10 + slot * (H + 4);
+      doc.setDrawColor(150); doc.setLineWidth(0.3); doc.roundedRect(X, top, W, H, 2, 2);
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(14); doc.setTextColor(20, 32, 58);
+      doc.text('RENT RECEIPT', X + 8, top + 12);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90);
+      doc.text('Receipt no. ' + (i + 1) + '     Date: ' + dateFor(y, m, o.day), X + W - 8, top + 12, { align: 'right' });
+      doc.setFontSize(11.5); doc.setTextColor(20, 32, 58);
+      const lines = doc.splitTextToSize(text(o, y, m), W - 16);
+      doc.text(lines, X + 8, top + 24, { lineHeightFactor: 1.5 });
+      const by = top + H - 10;
+      doc.setFontSize(10.5);
+      doc.text('Landlord: ' + o.landlord, X + 8, by - (o.pan ? 5 : 0));
+      if (o.pan) doc.text('PAN: ' + o.pan, X + 8, by);
+      if (needStamp(o)) { doc.setLineDashPattern([1, 1], 0); doc.rect(X + W - 92, by - 20, 20, 20); doc.setLineDashPattern([], 0); doc.setFontSize(7); doc.setTextColor(120); doc.text(['Revenue', 'stamp'], X + W - 82, by - 11, { align: 'center' }); doc.setTextColor(20, 32, 58); doc.setFontSize(10.5); }
+      const sx = X + W - 62, sw = 54;
+      if (si) { const h = Math.min(16, sw / si.ratio), w = h * si.ratio; doc.addImage(si.url, 'PNG', sx + (sw - w) / 2, by - 5 - h, w, h); }
+      doc.setDrawColor(20, 32, 58); doc.line(sx, by - 4, sx + sw, by - 4);
+      doc.text("Landlord's signature", sx + sw / 2, by, { align: 'center' });
+    });
+    const f = ms[0], l = ms[ms.length - 1];
+    doc.save('Rent receipts ' + MONTHS[f[1] - 1].slice(0, 3) + ' ' + f[0] + ' - ' + MONTHS[l[1] - 1].slice(0, 3) + ' ' + l[0] + '.pdf');
+  } catch (e) {
+    E.hidden = false; E.textContent = navigator.onLine ? 'Could not make the PDF. Try again.' : 'Making the PDF needs internet the first time. Connect and try again.';
+  }
+  $('dl').disabled = false; $('dl').textContent = 'Download PDF';
+};
+
+/* start */
+(function init() {
+  let s = null; try { s = JSON.parse(localStorage.getItem('rent-receipts') || 'null'); } catch (e) {}
+  if (s) for (const k of FIELDS) if (s[k] != null && $(k)) $(k).value = s[k];
+  if (!$('from').value || !$('to').value) {
+    const d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1, fy = m >= 4 ? y : y - 1;
+    $('from').value = fy + '-04'; $('to').value = y + '-' + String(m).padStart(2, '0');
+  }
+  for (const k of FIELDS) $(k).addEventListener('input', render);
+  $('pan').addEventListener('input', () => { const p = $('pan'); const c = p.selectionStart; p.value = p.value.toUpperCase(); p.setSelectionRange(c, c); });
+  sizePad(); window.addEventListener('resize', sizePad);
+  render();
+})();
+</script>
+</body>
+</html>
