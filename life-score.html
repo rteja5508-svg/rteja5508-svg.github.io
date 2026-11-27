@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Life Score · rate your 2026 in 30 seconds</title>
-<meta name="description" content="Rate 8 parts of your life and see your 2026 life circle. Find your missing piece, share your score, compare with a friend. Free, nothing uploaded.">
+<title>Life Circle · what's your 2026 title?</title>
+<meta name="description" content="Rate 8 parts of your 2026 in 30 seconds. Get your Life Score and your 2026 title. Challenge a friend.">
 <meta name="theme-color" content="#14203A">
-<meta property="og:title" content="My 2026 Life Score: what's yours?">
-<meta property="og:description" content="Rate 8 parts of your 2026 in 30 seconds. Find your missing piece.">
+<meta property="og:title" content="What's your 2026 title?">
+<meta property="og:description" content="Rate your 2026 in 30 seconds. Get your Life Score and your 2026 title.">
 <link rel="icon" href="life-score.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="life-score.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; color-scheme: light; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-button, input { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
@@ -30,81 +30,103 @@ button { cursor: pointer; }
 h1 { margin: 18px 0 6px; font: 800 34px/1.05 'Sora', sans-serif; letter-spacing: -.035em; }
 h1 em { font-style: normal; color: var(--gold); }
 .sub { margin: 0; color: var(--soft); font-size: 15.5px; }
-h2 { margin: 24px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
-.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; border-radius: 16px; border: 0; background: var(--ink); color: #fff; font: 800 18px/1 'Sora', sans-serif; }
-.big.gold { background: linear-gradient(135deg, #E0A92B, #B47A10); color: #fff; box-shadow: 0 10px 24px rgba(180,122,16,.35); }
+h2 { margin: 26px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; width: 100%; border-radius: 16px; border: 0; background: var(--ink); color: #fff; font: 800 18px/1 'Sora', sans-serif; text-align: center; }
+.big.gold { background: linear-gradient(135deg, #E0A92B, #B47A10); box-shadow: 0 10px 24px rgba(180,122,16,.35); }
+.big:disabled { opacity: .5; cursor: default; }
 .btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; width: 100%; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 15px; }
 .stack { display: grid; gap: 8px; margin-top: 16px; }
-.field { margin-top: 18px; background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 16px 14px; }
-.field label { display: block; font-weight: 700; font-size: 15px; }
-.field small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; }
-.field input { margin-top: 8px; width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 17px; font-weight: 700; background: #FAF9F5; }
-.field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px var(--goldbg); }
+.form { margin-top: 16px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 6px 16px 12px; }
+.f { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.f:last-child { border-bottom: 0; }
+.f label { display: block; font-weight: 700; font-size: 15px; }
+.f input, .f select, .f textarea { margin-top: 6px; width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; font-size: 17px; font-weight: 700; background: #FAF9F5; }
+.f textarea { font-weight: 600; font-size: 15px; min-height: 70px; resize: vertical; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px var(--goldbg); }
+.phone { display: flex; gap: 8px; align-items: stretch; }
+.phone span { margin-top: 6px; display: flex; align-items: center; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #F0EDE4; font-weight: 800; }
+.err { color: #B3261E; font-size: 13px; font-weight: 700; margin-top: 6px; }
+.fine { color: var(--soft); font-size: 12.5px; font-weight: 600; margin-top: 8px; }
 .vsnote { margin-top: 16px; border-radius: 16px; padding: 14px 16px; background: var(--ink); color: #fff; font-weight: 700; }
 .vsnote b { color: var(--gold2); }
-.preview { display: flex; justify-content: center; margin-top: 18px; }
-.preview svg { width: 220px; height: 220px; }
-/* questions */
+.titles { display: flex; gap: 6px; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 4px; scrollbar-width: none; }
+.titles::-webkit-scrollbar { display: none; }
+.titles span { flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+/* question */
 .qtop { display: flex; align-items: center; justify-content: space-between; margin-top: 18px; }
 .dots { display: flex; gap: 6px; }
 .dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--line); }
 .dots i.on { background: var(--ink); }
 .back { border: 0; background: none; font-weight: 700; color: var(--soft); padding: 6px 0; }
-.qcard { margin-top: 18px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 22px 18px 18px; text-align: center; }
-.qarea { display: inline-flex; align-items: center; gap: 8px; font: 800 14px/1 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; color: #fff; }
-.qtext { margin: 14px 0 4px; font: 800 24px/1.2 'Sora', sans-serif; letter-spacing: -.02em; }
-.qhint { color: var(--soft); font-size: 13px; font-weight: 600; }
-.nums { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; }
-.nums button { height: 56px; border-radius: 14px; border: 1.5px solid var(--line); background: #FAF9F5; font: 800 20px/1 'Sora', sans-serif; }
-.nums button.on { color: #fff; border-color: transparent; }
-.scale { display: flex; justify-content: space-between; margin-top: 8px; color: var(--soft); font-size: 12px; font-weight: 700; }
+.qcard { margin-top: 14px; background: var(--card); border-radius: 24px; box-shadow: var(--shadow); padding: 18px 18px 18px; text-align: center; }
+.qarea { display: inline-block; font: 800 13px/1 'Sora', sans-serif; letter-spacing: .12em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; color: #fff; }
+.qtext { margin: 12px 0 0; font: 800 23px/1.22 'Sora', sans-serif; letter-spacing: -.02em; }
+.art { margin: 8px auto 0; width: 100%; max-width: 330px; aspect-ratio: 300 / 190; }
+.art svg { width: 100%; height: 100%; display: block; }
+.lab { font: 800 24px/1.1 'Sora', sans-serif; letter-spacing: -.02em; min-height: 28px; }
+.val { margin-top: 4px; font-weight: 700; color: var(--soft); font-size: 14px; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; border-radius: 7px; margin: 18px 0 6px; background: linear-gradient(90deg, var(--c) var(--p), #EEE9DC var(--p)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 5px solid var(--c); box-shadow: 0 4px 12px rgba(20,32,58,.25); }
+input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 5px solid var(--c); }
+.ends { display: flex; justify-content: space-between; color: var(--soft); font-size: 12px; font-weight: 700; }
 /* result */
-.res { margin-top: 18px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 18px 14px 16px; text-align: center; }
-.res .k { font: 800 13px/1 'Sora', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
-.res .tot { margin-top: 6px; font: 800 52px/1 'Sora', sans-serif; letter-spacing: -.03em; }
-.res .tot span { font-size: 24px; color: var(--soft); }
-.res .verdict { margin-top: 6px; font-weight: 700; font-size: 15.5px; }
+.hero { margin-top: 18px; border-radius: 24px; padding: 22px 18px 20px; text-align: center; color: #fff; background: radial-gradient(circle at 50% 0%, #2A3A66 0, #14203A 70%); position: relative; overflow: hidden; }
+.hero .you { font-weight: 700; opacity: .85; }
+.hero .medal { display: block; margin: 10px auto 6px; width: 110px; height: 110px; }
+.hero .title { font: 800 34px/1.08 'Sora', sans-serif; letter-spacing: -.03em; color: var(--gold2); }
+.hero .why { margin-top: 6px; font-size: 14.5px; font-weight: 600; opacity: .85; }
+.hero .score { display: inline-flex; align-items: baseline; gap: 10px; margin-top: 14px; background: rgba(255,255,255,.1); border-radius: 99px; padding: 8px 16px; font-weight: 800; }
+.hero .score b { font-size: 26px; }
+.hero .tier { color: var(--gold2); }
+.panel { margin-top: 14px; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 14px; text-align: center; }
+.panel .k { font: 800 13px/1 'Sora', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
 .wheel { display: flex; justify-content: center; margin-top: 4px; }
-.wheel svg { width: min(340px, 92vw); height: auto; overflow: visible; }
-.miss { margin-top: 8px; display: inline-flex; align-items: center; gap: 8px; background: var(--goldbg); color: #7A5206; font-weight: 800; font-size: 14.5px; padding: 8px 14px; border-radius: 99px; }
+.wheel svg { width: min(330px, 90vw); height: auto; overflow: visible; }
+.private { margin-top: 2px; font-size: 12.5px; color: var(--soft); font-weight: 600; }
+.g60 { margin-top: 14px; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+.g60 .top { background: radial-gradient(circle at 50% 0%, #2A3A66 0, #14203A 75%); color: #fff; text-align: center; padding: 20px 18px 14px; }
+.g60 .top img { width: 72px; height: 72px; }
+.g60 .top h3 { margin: 6px 0 0; font: 800 25px/1.15 'Sora', sans-serif; letter-spacing: -.02em; }
+.g60 .top h3 em { font-style: normal; color: var(--gold2); }
+.g60 .mini { display: flex; justify-content: center; margin-top: 6px; }
+.g60 .mini svg { width: 170px; height: 170px; overflow: visible; }
+.g60 .stage { font: 800 12px/1 'Sora', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold2); min-height: 14px; }
+.g60 .body { padding: 16px 18px 20px; }
+.g60 p { margin: 0 0 10px; font-size: 15.5px; }
+.goals { display: grid; gap: 6px; margin: 4px 0 12px; }
+.goals div { display: flex; align-items: center; gap: 10px; background: #FAF9F5; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 14.5px; }
+.goals i { width: 22px; height: 22px; flex: none; border-radius: 6px; border: 2.5px solid #C9C3B3; }
+.goals div.done i { background: #2E9E6A; border-color: #2E9E6A; }
+.goals div.done { color: var(--soft); text-decoration: line-through; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
+.facts div { background: var(--goldbg); border-radius: 14px; padding: 10px 6px; text-align: center; font-weight: 700; font-size: 12.5px; color: #7A5206; }
+.facts b { display: block; font: 800 22px/1.1 'Sora', sans-serif; color: var(--ink); }
 .rows { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 6px 16px; }
-.row { display: grid; grid-template-columns: 112px 1fr 44px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--line); font-weight: 700; font-size: 14.5px; }
+.row { display: grid; grid-template-columns: 96px 1fr 44px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px dashed var(--line); font-weight: 700; font-size: 14.5px; }
 .row:last-child { border-bottom: 0; }
 .row .bar { height: 10px; border-radius: 5px; background: #EEE9DC; overflow: hidden; }
 .row .bar i { display: block; height: 100%; border-radius: 5px; }
 .row .n { text-align: right; font-variant-numeric: tabular-nums; }
-.row.weak .nm::after { content: ' · missing'; color: var(--gold); font-size: 12px; }
-.cmp .row { grid-template-columns: 112px 1fr 1fr; }
+.cmp .row { grid-template-columns: 96px 1fr 1fr; }
 .cmp .row .n { text-align: center; }
 .cmp .hd { color: var(--soft); font-size: 12.5px; }
 .win { color: #15803D; }
+.sharebox { margin-top: 14px; background: var(--goldbg); border-radius: 22px; padding: 16px; }
+.sharebox p { margin: 0 0 4px; font-weight: 800; font-size: 17px; }
+.sharebox small { display: block; color: #7A5206; font-weight: 600; font-size: 13.5px; }
 .note { margin-top: 18px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
 .more { display: block; margin-top: 14px; text-align: center; color: var(--gold); font-weight: 800; text-decoration: none; }
-/* golden 60 popup */
+/* enrol form */
 .veil { position: fixed; inset: 0; background: rgba(10,16,32,.62); display: flex; align-items: flex-end; justify-content: center; z-index: 50; opacity: 0; transition: opacity .25s; }
 .veil.on { opacity: 1; }
-.sheet { width: 100%; max-width: 560px; max-height: 94vh; overflow: auto; background: #fff; border-radius: 26px 26px 0 0; transform: translateY(40px); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.sheet { width: 100%; max-width: 560px; max-height: 94vh; overflow: auto; background: var(--bg); border-radius: 26px 26px 0 0; transform: translateY(40px); transition: transform .35s cubic-bezier(.2,.8,.2,1); padding: 18px 16px 24px; }
 .veil.on .sheet { transform: none; }
-.sh-top { position: relative; background: radial-gradient(circle at 50% 0%, #2A3A66 0, #14203A 70%); color: #fff; text-align: center; padding: 22px 18px 18px; border-radius: 26px 26px 0 0; }
-.sh-top .x { position: absolute; right: 12px; top: 10px; border: 0; background: rgba(255,255,255,.12); color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; line-height: 1; }
-.sh-top img { width: 74px; height: 74px; }
-.sh-top h3 { margin: 8px 0 0; font: 800 25px/1.15 'Sora', sans-serif; letter-spacing: -.02em; }
-.sh-top h3 em { font-style: normal; color: var(--gold2); }
-.mini { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; }
-.mini svg { width: 170px; height: 170px; overflow: visible; }
-.stage { font: 800 12px/1 'Sora', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold2); margin-top: 2px; min-height: 14px; }
-.sh-body { padding: 16px 18px 22px; }
-.sh-body p { margin: 0 0 10px; font-size: 15.5px; }
-.sh-body p b { font-weight: 800; }
-.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
-.facts div { background: var(--goldbg); border-radius: 14px; padding: 10px 6px; text-align: center; font-weight: 700; font-size: 12.5px; color: #7A5206; }
-.facts b { display: block; font: 800 22px/1.1 'Sora', sans-serif; color: var(--ink); }
-.days { display: flex; align-items: center; gap: 12px; background: var(--ink); color: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
-.days .ring { flex: none; width: 58px; height: 58px; }
-.days div { font-size: 14.5px; font-weight: 600; }
-.days div b { color: var(--gold2); }
-.howjoin { margin-top: 10px; background: var(--goldbg); border-radius: 14px; padding: 12px 14px; font-weight: 700; color: #5C3E05; text-align: center; }
-.howjoin b { font-size: 22px; letter-spacing: .06em; color: var(--ink); }
+.sheet .hd { display: flex; align-items: center; gap: 12px; }
+.sheet .hd img { width: 54px; height: 54px; }
+.sheet .hd b { font: 800 22px/1.1 'Sora', sans-serif; flex: 1; }
+.sheet .x { border: 0; background: #E8E4DA; width: 36px; height: 36px; border-radius: 50%; font-size: 20px; line-height: 1; }
+.ok { text-align: center; padding: 20px 6px 6px; }
+.ok b { display: block; font: 800 26px/1.15 'Sora', sans-serif; margin: 10px 0 6px; }
 .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: .2s; pointer-events: none; z-index: 60; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .veil, .sheet { transition: none; } }
@@ -112,21 +134,22 @@ h2 { margin: 24px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
 </head>
 <body>
 <div class="wrap">
-  <a class="brand" href="./"><img src="life-score.svg" alt="" width="36" height="36"><b>Life Score</b></a>
+  <a class="brand" href="./"><img src="life-score.svg" alt="" width="36" height="36"><b>Life Circle</b></a>
 
   <!-- 1. start -->
   <section id="start">
-    <h1>How did your <em>2026</em> really go?</h1>
-    <p class="sub">Rate 8 parts of your life. In 30 seconds you see your life circle, and the piece that's missing.</p>
+    <h1>What's your <em>2026 title?</em></h1>
+    <p class="sub">Rate 8 parts of your year. Get your Life Score, your life circle, and the title you earned in 2026.</p>
     <div class="vsnote" id="vsnote" hidden></div>
-    <div class="preview" id="preview"></div>
-    <div class="field">
-      <label for="name">Your first name</label>
-      <small>Goes on your score card. Optional.</small>
-      <input id="name" maxlength="18" autocomplete="given-name" placeholder="e.g. Ravi">
+    <div class="titles" aria-label="Some of the titles">
+      <span>The Family Anchor</span><span>The Smart Saver</span><span>The Energy Champion</span><span>The Calm Mind</span><span>The Joy Maker</span><span>The Career Climber</span><span>The Friendship Magnet</span><span>The Growth Seeker</span>
     </div>
-    <div class="stack"><button class="big" id="go" type="button">Rate my 2026</button></div>
-    <p class="note">Your answers stay on your phone. Nothing is uploaded.</p>
+    <form class="form" id="who" novalidate>
+      <div class="f"><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="name" placeholder="e.g. Ravi Kumar"><div class="err" id="nerr" hidden>Please type your name.</div></div>
+      <div class="f"><label for="phone">WhatsApp number</label><div class="phone"><span>+91</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit number"></div><div class="err" id="perr" hidden>Please type a 10-digit mobile number.</div></div>
+    </form>
+    <div class="stack"><button class="big" id="go" type="button">Start my Life Circle</button></div>
+    <p class="fine">We use your number only to share Golden 60 details with you on WhatsApp. No spam, and we never share it.</p>
   </section>
 
   <!-- 2. questions -->
@@ -135,57 +158,90 @@ h2 { margin: 24px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
     <div class="qcard">
       <span class="qarea" id="qarea"></span>
       <div class="qtext" id="qtext"></div>
-      <div class="qhint">1 = not at all · 10 = best ever</div>
-      <div class="nums" id="nums"></div>
+      <div class="art" id="art"></div>
+      <div class="lab" id="lab"></div>
+      <div class="val" id="val"></div>
+      <input type="range" id="slide" min="1" max="10" step="1" value="5" aria-label="Your rating from 1 to 10">
+      <div class="ends"><span id="lo"></span><span id="hi"></span></div>
     </div>
+    <div class="stack"><button class="big" id="next" type="button">Next</button></div>
   </section>
 
   <!-- 3. result -->
   <section id="result" hidden>
-    <div class="res">
-      <div class="k" id="rk">Your 2026 Life Score</div>
-      <div class="tot" id="rtot"></div>
-      <div class="verdict" id="rverdict"></div>
-      <div class="wheel" id="rwheel"></div>
-      <div class="miss" id="rmiss"></div>
+    <div class="hero">
+      <div class="you" id="ryou"></div>
+      <svg class="medal" id="medal" viewBox="0 0 110 110"></svg>
+      <div class="title" id="rtitle"></div>
+      <div class="why" id="rwhy"></div>
+      <div class="score">Life Score <b id="rtot"></b><span class="tier" id="rtier"></span></div>
     </div>
-    <div class="stack">
-      <button class="big gold" id="g60" type="button">Complete my circle in 21 days</button>
-      <button class="big" id="sharecard" type="button">Share my score card</button>
-      <button class="btn" id="compare" type="button">Challenge a friend to compare</button>
+
+    <div class="sharebox">
+      <p>Show off your 2026 title</p>
+      <small>Your card shows your title, your score and your top strengths. Never your low points.</small>
+      <div class="stack">
+        <button class="big gold" id="sharecard" type="button">Share my title card</button>
+        <button class="btn" id="compare" type="button">Challenge a friend: who had the better 2026?</button>
+      </div>
     </div>
+
     <div id="cmpbox" hidden>
       <h2 id="cmph"></h2>
       <div class="rows cmp" id="cmprows"></div>
     </div>
+
+    <div class="panel">
+      <div class="k">Your life circle</div>
+      <div class="wheel" id="rwheel"></div>
+      <div class="private">Only you see this. It's not on your share card.</div>
+    </div>
+
+    <div class="g60" id="g60">
+      <div class="top">
+        <img src="golden60.png" alt="Golden 60" width="72" height="72">
+        <h3>Finish 2026 on a <em>good note</em></h3>
+        <div class="mini" id="mini"></div>
+        <div class="stage" id="stage">Your circle now</div>
+      </div>
+      <div class="body">
+        <p>Remember the goals you started 2026 with?</p>
+        <div class="goals" id="goals"></div>
+        <p id="g60p"></p>
+        <div class="facts"><div><b>21</b>days</div><div><b>1 hr</b>a day</div><div><b>Free</b>with experts</div></div>
+        <button class="big gold" id="enrol" type="button">Enrol in Golden 60 · free</button>
+      </div>
+    </div>
+
     <h2>Every piece</h2>
     <div class="rows" id="rrows"></div>
     <div class="stack"><button class="btn" id="again" type="button">Take it again</button></div>
   </section>
 
-  <p class="note">Life Score is a quick self-check, not a test. A low number is a starting point, not a verdict.</p>
+  <p class="note">Life Circle is a quick self-check, not a test.</p>
   <a class="more" href="./">More free apps →</a>
 </div>
 
-<!-- Golden 60 pop-up -->
+<!-- enrolment form (opens only when they tap Enrol) -->
 <div class="veil" id="veil" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="g60title">
-    <div class="sh-top">
-      <button class="x" id="g60x" type="button" aria-label="Close">×</button>
-      <img src="golden60.png" alt="Golden 60" width="74" height="74">
-      <h3 id="g60title">Your 2026 circle has a <em>missing piece</em></h3>
-      <div class="mini" id="mini"></div>
-      <div class="stage" id="stage">Your circle today</div>
-    </div>
-    <div class="sh-body">
-      <p id="g60p1"></p>
-      <div class="days" id="days"></div>
-      <p>That's what <b>Golden 60</b> is for. 21 days, 1 hour a day, with experts, on the three pieces that hold a year together:</p>
-      <div class="facts"><div><b>Health</b>body & energy</div><div><b>Family</b>time & bonds</div><div><b>Money</b>savings & plan</div></div>
-      <p id="g60p2"></p>
-      <button class="big gold" id="join" type="button">Join Golden 60 · it's free</button>
-      <div class="howjoin" id="howjoin" hidden>Comment <b>G60</b> on my latest Instagram reel.<br>I'll send you the joining link.</div>
-      <div class="stack"><button class="btn" id="g60later" type="button">See my full score first</button></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="etitle">
+    <div class="hd"><img src="golden60.png" alt=""><b id="etitle">Join Golden 60</b><button class="x" id="ex" type="button" aria-label="Close">×</button></div>
+    <form id="eform" novalidate>
+      <div class="form">
+        <div class="f"><label for="ename">Name</label><input id="ename" maxlength="40" autocomplete="name"></div>
+        <div class="f"><label for="ephone">WhatsApp number</label><div class="phone"><span>+91</span><input id="ephone" type="tel" inputmode="tel" autocomplete="tel"></div></div>
+        <div class="f"><label for="epiece">The piece I want to complete</label><select id="epiece"></select></div>
+        <div class="f"><label for="enote">Anything you want help with? <span style="color:var(--soft);font-weight:600">(optional)</span></label><textarea id="enote" maxlength="300" placeholder="e.g. lose 5 kg, save every month, more time with my kids"></textarea></div>
+      </div>
+      <div class="err" id="eerr" hidden></div>
+      <div class="stack"><button class="big gold" id="esend" type="submit">Enrol me · free</button></div>
+      <p class="fine">We'll WhatsApp you the Golden 60 joining details. No spam.</p>
+    </form>
+    <div class="ok" id="eok" hidden>
+      <img src="golden60.png" alt="" width="84" height="84">
+      <b id="eokt">You're in!</b>
+      <p id="eokp">We'll WhatsApp you the Golden 60 joining details soon.</p>
+      <div class="stack"><button class="btn" id="eclose" type="button">Back to my Life Circle</button></div>
     </div>
   </div>
 </div>
@@ -193,256 +249,331 @@ h2 { margin: 24px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
 
 <script>
 'use strict';
-// Where "Join Golden 60" goes. Empty = show "Comment G60 on my latest reel".
-// Put a WhatsApp link (https://wa.me/91XXXXXXXXXX?text=G60) or a form link here.
-const JOIN_URL = '';
+/* ====== SETTINGS: fill these in ======
+   DATA_URL   : your Google Apps Script web-app link. Every score and every enrolment is saved to your Google Sheet.
+   ENROL_URL  : optional. Your own enrolment form link (Google Form etc.). If set, "Enrol" opens it instead of the form below. */
+const DATA_URL = '';
+const ENROL_URL = '';
 
 const AREAS = [
-  { name: 'Health', q: 'How fit and full of energy did you feel this year?', c: '#E4572E' },
-  { name: 'Family', q: 'How much good time did you spend with family?', c: '#E8A33D' },
-  { name: 'Money', q: 'How happy are you with your savings and money habits?', c: '#2E9E6A' },
-  { name: 'Work', q: 'How satisfied are you with your work or career?', c: '#2F6FDB' },
-  { name: 'Friends', q: 'How connected did you feel to your friends?', c: '#7B4FD6' },
-  { name: 'Peace', q: 'How calm and stress-free were most of your days?', c: '#1E9CB8' },
-  { name: 'Fun', q: 'How much did you enjoy life and do things you love?', c: '#D9467C' },
-  { name: 'Growth', q: 'How much did you learn or grow as a person?', c: '#9A7417' }
+  { name: 'Health', c: '#E4572E', q: 'How charged was your body this year?', title: 'The Energy Champion', why: 'Strongest in health and energy',
+    labels: ['Running on empty', 'Always tired', 'Low most days', 'Up and down', 'Okay-ish', 'Decent energy', 'Mostly fresh', 'Feeling strong', 'Super fit', 'Fully charged'], lo: 'Empty', hi: 'Fully charged' },
+  { name: 'Family', c: '#E8A33D', q: 'How full is your family heart this year?', title: 'The Family Anchor', why: 'The one who held the family close',
+    labels: ['Barely met', 'Rare calls', 'Busy and distant', 'Now and then', 'Some good days', 'Regular time', 'Close and warm', 'Lots of memories', 'Together every week', 'Heart full'], lo: 'Distant', hi: 'Heart full' },
+  { name: 'Money', c: '#2E9E6A', q: "How full is your savings stack?", title: 'The Smart Saver', why: 'Strongest with money this year',
+    labels: ['Empty pocket', 'Struggled', 'Spent it all', 'Just managing', 'Small savings', 'Saving a bit', 'Good savings', 'Growing nicely', 'Strong savings', 'Overflowing'], lo: 'Empty', hi: 'Overflowing' },
+  { name: 'Work', c: '#2F6FDB', q: 'How far did your career climb this year?', title: 'The Career Climber', why: 'Climbed the most at work',
+    labels: ['Stuck', 'Frustrated', 'Going nowhere', 'Slow steps', 'Steady', 'Some progress', 'Good growth', 'Big wins', 'Levelled up', 'Dream year'], lo: 'Stuck', hi: 'Dream year' },
+  { name: 'Friends', c: '#7B4FD6', q: 'How many of your people were really there?', title: 'The Friendship Magnet', why: 'Surrounded by good people',
+    labels: ['All alone', 'Lost touch', 'Few calls', 'Rare meetups', 'Some good times', 'Regular hangouts', 'Close gang', 'Always there', 'Best year together', 'Tribe for life'], lo: 'Alone', hi: 'Tribe for life' },
+  { name: 'Peace', c: '#1E9CB8', q: "What was your mind's weather this year?", title: 'The Calm Mind', why: 'Kept calm through the year',
+    labels: ['Constant storm', 'Heavy clouds', 'Stressful', 'Mostly cloudy', 'Mixed weather', 'Clearing up', 'Sunny spells', 'Calm days', 'Peaceful', 'Clear blue sky'], lo: 'Storm', hi: 'Clear sky' },
+  { name: 'Fun', c: '#D9467C', q: 'How much did you smile this year?', title: 'The Joy Maker', why: 'Brought the most fun to 2026',
+    labels: ['No fun at all', 'Mostly bored', 'Rare smiles', 'Some fun', 'Okay', 'Good times', 'Lots of laughs', 'Loved it', 'So much joy', 'Best year ever'], lo: 'Bored', hi: 'Pure joy' },
+  { name: 'Growth', c: '#9A7417', q: 'How much did you grow as a person?', title: 'The Growth Seeker', why: 'Grew the most as a person',
+    labels: ['Just a seed', 'Barely sprouted', 'Tiny sprout', 'Small plant', 'Growing', 'Getting taller', 'Strong stem', 'First flower', 'Blooming', 'In full bloom'], lo: 'Seed', hi: 'Full bloom' }
 ];
-const G60 = [0, 1, 2];   // the pillars Golden 60 works on
+const G60 = [0, 1, 2];
 const $ = id => document.getElementById(id);
 const show = id => { for (const s of ['start', 'quiz', 'result']) $(s).hidden = s !== id; window.scrollTo(0, 0); };
-function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// keeps the 10-digit Indian number from anything typed or pasted: spaces, dashes, +91, 0
+const cleanPhone = v => { let d = String(v).replace(/\D/g, ''); if (d.length > 10 && d.startsWith('91')) d = d.slice(2); if (d.length > 10 && d.startsWith('0')) d = d.slice(1); return d.slice(0, 10); };
+const first = n => (n || '').trim().split(/\s+/)[0] || '';
 
-/* ---------- dates ---------- */
-const today = new Date(); today.setHours(0, 0, 0, 0);
-const YEAR = today.getFullYear();
-const DAYS_LEFT = Math.round((new Date(YEAR, 11, 31) - today) / 864e5);
-const fmtDay = d => d.getDate() + ' ' + d.toLocaleString('en-IN', { month: 'short' });
-const FINISH = new Date(today.getTime() + 20 * 864e5);
+/* ====== the 8 illustrations (each redraws with the slider) ====== */
+const lerp = (a, b, t) => a + (b - a) * t;
+const ART = [
+  // Health: a battery
+  v => { const col = v <= 3 ? '#E4572E' : v <= 6 ? '#E8A33D' : '#2E9E6A';
+    return `<rect x="45" y="48" width="196" height="96" rx="18" fill="#fff" stroke="#14203A" stroke-width="7"/><rect x="245" y="78" width="18" height="36" rx="5" fill="#14203A"/>
+    <rect x="59" y="62" width="${(168 * v / 10).toFixed(1)}" height="68" rx="9" fill="${col}"/>
+    ${v >= 8 ? '<path d="M150 66 128 100h20l-8 28 26-38h-20l8-24z" fill="#fff"/>' : ''}${v <= 2 ? '<text x="150" y="108" text-anchor="middle" font-size="34" font-weight="800" fill="#E4572E" font-family="Sora">!</text>' : ''}`; },
+  // Family: a heart that fills
+  v => { const y = 168 - 136 * v / 10;
+    return `<defs><clipPath id="hc"><path d="M150 170C70 120 46 76 70 46c22-26 60-18 80 12 20-30 58-38 80-12 24 30 0 74-80 124z"/></clipPath></defs>
+    <path d="M150 170C70 120 46 76 70 46c22-26 60-18 80 12 20-30 58-38 80-12 24 30 0 74-80 124z" fill="#FBEBD3"/>
+    <rect x="40" y="${y.toFixed(1)}" width="220" height="200" fill="#E8A33D" clip-path="url(#hc)"/>
+    <path d="M150 170C70 120 46 76 70 46c22-26 60-18 80 12 20-30 58-38 80-12 24 30 0 74-80 124z" fill="none" stroke="#14203A" stroke-width="6"/>
+    ${v >= 9 ? '<path d="M110 70c-8-8-20-4-20 6 0 8 12 16 20 22 8-6 20-14 20-22 0-10-12-14-20-6z" fill="#fff" opacity=".85"/>' : ''}`; },
+  // Money: coin stacks
+  v => { let s = '<line x1="30" y1="172" x2="270" y2="172" stroke="#14203A" stroke-width="5" stroke-linecap="round"/>'; const total = v * 4;
+    for (let st = 0; st < 5; st++) { const n = Math.max(0, Math.min(8, total - st * 8)); const x = 62 + st * 44;
+      for (let c = 0; c < n; c++) { const y = 160 - c * 13; s += `<ellipse cx="${x}" cy="${y + 4}" rx="20" ry="7" fill="#1E7A52"/><ellipse cx="${x}" cy="${y}" rx="20" ry="7" fill="#2E9E6A" stroke="#1E7A52" stroke-width="1.5"/>`; }
+      if (n && n === 8) s += `<text x="${x}" y="${160 - 7 * 13 + 5}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Sora">₹</text>`; }
+    return s + (v === 10 ? '<text x="150" y="28" text-anchor="middle" font-size="22" font-weight="800" fill="#2E9E6A" font-family="Sora">₹ ₹ ₹</text>' : ''); },
+  // Work: a staircase and you on it
+  v => { let s = ''; for (let i = 0; i < 10; i++) { const x = 30 + i * 24, y = 170 - (i + 1) * 14; s += `<rect x="${x}" y="${y}" width="24" height="${(i + 1) * 14}" fill="${i < v ? '#2F6FDB' : '#E7E3D8'}"/>`; }
+    const px = 30 + (v - 1) * 24 + 12, py = 170 - v * 14;
+    s += `<circle cx="${px}" cy="${py - 30}" r="8" fill="#14203A"/><path d="M${px} ${py - 22}v14M${px} ${py - 8}l-6 8M${px} ${py - 8}l6 8M${px - 8} ${py - 18}h16" stroke="#14203A" stroke-width="4" stroke-linecap="round"/>`;
+    if (v >= 9) s += `<path d="M${px + 12} ${py - 46}l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#FFC21A"/>`;
+    return s; },
+  // Friends: your circle of people
+  v => { let s = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, x = 150 + 74 * Math.cos(a), y = 95 + 70 * Math.sin(a), on = i < v;
+      if (on) s += `<line x1="150" y1="95" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#B9A3EC" stroke-width="3"/>`;
+      s += `<circle cx="${x.toFixed(1)}" cy="${(y - 5).toFixed(1)}" r="7" fill="${on ? '#7B4FD6' : '#D8D3C6'}"/><path d="M${(x - 10).toFixed(1)} ${(y + 12).toFixed(1)}a10 9 0 0 1 20 0z" fill="${on ? '#7B4FD6' : '#D8D3C6'}"/>`; }
+    return s + `<circle cx="150" cy="95" r="22" fill="#14203A"/><text x="150" y="101" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Sora">You</text>`; },
+  // Peace: the weather of your mind
+  v => { const sky = v <= 3 ? '#5B6B82' : v <= 6 ? '#A9BCCB' : '#8FD3F4';
+    let s = `<rect x="20" y="10" width="260" height="170" rx="24" fill="${sky}"/>`;
+    if (v >= 4) { const r = lerp(18, 40, (v - 4) / 6), cx = v >= 7 ? 150 : 115, cy = v >= 7 ? 85 : 70;
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<line x1="${(cx + (r + 8) * Math.cos(a)).toFixed(1)}" y1="${(cy + (r + 8) * Math.sin(a)).toFixed(1)}" x2="${(cx + (r + 20) * Math.cos(a)).toFixed(1)}" y2="${(cy + (r + 20) * Math.sin(a)).toFixed(1)}" stroke="#FFC21A" stroke-width="5" stroke-linecap="round"/>`; }
+      s += `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="#FFC21A"/>`; }
+    const cloud = (x, y, k, col) => `<g transform="translate(${x} ${y}) scale(${k})" fill="${col}"><circle cx="0" cy="0" r="26"/><circle cx="30" cy="-10" r="32"/><circle cx="62" cy="2" r="24"/><rect x="-26" y="0" width="112" height="26" rx="13"/></g>`;
+    if (v <= 3) { s += cloud(80, 70, 1.3, '#3B4659'); for (let i = 0; i < 7; i++) s += `<line x1="${95 + i * 18}" y1="125" x2="${88 + i * 18}" y2="150" stroke="#BFD3E6" stroke-width="4" stroke-linecap="round"/>`;
+      if (v <= 2) s += '<path d="M170 110l-16 30h14l-8 26 26-36h-14l10-20z" fill="#FFC21A"/>'; }
+    else if (v <= 6) s += cloud(135, 95, 1.15, '#fff');
+    else if (v <= 8) s += cloud(195, 130, .7, '#fff');
+    if (v === 10) s += '<path d="M40 175a110 110 0 0 1 220 0" fill="none" stroke="#E4572E" stroke-width="6" opacity=".7"/><path d="M50 175a100 100 0 0 1 200 0" fill="none" stroke="#FFC21A" stroke-width="6" opacity=".7"/><path d="M60 175a90 90 0 0 1 180 0" fill="none" stroke="#2E9E6A" stroke-width="6" opacity=".7"/>';
+    return s; },
+  // Fun: a face from frown to big grin
+  v => { const m = (v - 5.5) * 7, open = v >= 8;
+    let s = `<circle cx="150" cy="95" r="76" fill="#FFD25C" stroke="#14203A" stroke-width="6"/>`;
+    if (v >= 9) s += `<path d="M110 82l5-12 5 12 12 1-9 8 3 12-11-7-11 7 3-12-9-8z" fill="#D9467C"/><path d="M180 82l5-12 5 12 12 1-9 8 3 12-11-7-11 7 3-12-9-8z" fill="#D9467C"/>`;
+    else s += `<circle cx="122" cy="80" r="9" fill="#14203A"/><circle cx="178" cy="80" r="9" fill="#14203A"/>`;
+    if (v >= 7) s += `<circle cx="102" cy="112" r="11" fill="#F59BB5" opacity=".7"/><circle cx="198" cy="112" r="11" fill="#F59BB5" opacity=".7"/>`;
+    s += open ? `<path d="M112 ${120 - 4} Q150 ${120 + m + 18} 188 ${120 - 4} Z" fill="#14203A"/><path d="M130 ${126 + m * .4} Q150 ${134 + m * .5} 170 ${126 + m * .4}" fill="#E4572E"/>`
+      : `<path d="M112 ${125 - m * .3} Q150 ${125 + m} 188 ${125 - m * .3}" fill="none" stroke="#14203A" stroke-width="7" stroke-linecap="round"/>`;
+    if (v === 10) s += '<text x="40" y="45" font-size="26" fill="#D9467C">✦</text><text x="240" y="40" font-size="22" fill="#D9467C">✦</text><text x="250" y="150" font-size="18" fill="#D9467C">✦</text>';
+    return s; },
+  // Growth: seed to full bloom
+  v => { const h = 8 + 11 * v, base = 150;
+    let s = `<path d="M110 150h80l-10 32h-60z" fill="#B5652B"/><rect x="104" y="142" width="92" height="12" rx="4" fill="#9A4F1E"/>`;
+    if (v <= 1) return s + `<ellipse cx="150" cy="140" rx="9" ry="6" fill="#7A5206"/>`;
+    s += `<path d="M150 ${base - 8}V${base - 8 - h}" stroke="#2E9E6A" stroke-width="6" stroke-linecap="round"/>`;
+    const leaves = Math.min(5, Math.ceil((v - 1) / 2));
+    for (let i = 0; i < leaves; i++) { const y = base - 20 - i * (h / (leaves + 1)), d = i % 2 ? 1 : -1; s += `<path d="M150 ${y.toFixed(1)}q${d * 26} -14 ${d * 34} 4q${-d * 18} 10 ${-d * 34} -4z" fill="#3FB37A"/>`; }
+    const top = base - 8 - h;
+    if (v >= 8) { const r = v >= 10 ? 15 : v === 9 ? 12 : 9; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; s += `<circle cx="${(150 + r * Math.cos(a)).toFixed(1)}" cy="${(top + r * Math.sin(a)).toFixed(1)}" r="${r * .8}" fill="${v >= 10 ? '#D9467C' : '#F08BB0'}"/>`; } s += `<circle cx="150" cy="${top}" r="${r * .7}" fill="#FFC21A"/>`; }
+    return s; }
+];
 
-/* ---------- the life circle ---------- */
+/* ====== life circle ====== */
 const R = 150, GAP = 1.6;
 const P = (r, a) => [r * Math.cos(a * Math.PI / 180), r * Math.sin(a * Math.PI / 180)];
-function wedge(i, r = R) {
-  const a0 = -90 + i * 45 + GAP / 2, a1 = a0 + 45 - GAP;
-  const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1);
-  return `M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z`;
-}
-const k = s => 0.16 + 0.84 * s / 10;          // how far a piece fills for a score
-function weakestOf(sc) {
-  const min = Math.min(...sc);
-  const ties = sc.map((s, i) => s === min ? i : -1).filter(i => i >= 0);
-  return ties.find(i => G60.includes(i)) ?? ties[0];
-}
+function wedge(i, r = R) { const a0 = -90 + i * 45 + GAP / 2, a1 = a0 + 45 - GAP; const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z`; }
+const k = s => 0.16 + 0.84 * s / 10;
+function weakestOf(sc) { const min = Math.min(...sc); const t = sc.map((s, i) => s === min ? i : -1).filter(i => i >= 0); return t.find(i => G60.includes(i)) ?? t[0]; }
+function strongest(sc) { return sc.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[1]); }
 function wheelSVG(sc, opt = {}) {
-  const weak = opt.noMissing ? -1 : weakestOf(sc), id = opt.id || 'w';
-  let s = `<svg viewBox="-205 -200 410 400" role="img" aria-label="Life circle">`;
-  s += `<defs><pattern id="${id}h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFF8E6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#F1CF7C" stroke-width="3"/></pattern></defs>`;
+  const weak = weakestOf(sc), id = opt.id || 'w';
+  let s = `<svg viewBox="-205 -200 410 400" role="img" aria-label="Life circle"><defs><pattern id="${id}h" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFF8E6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#F1CF7C" stroke-width="3"/></pattern></defs>`;
   sc.forEach((v, i) => {
     const mid = -90 + i * 45 + 22.5, [ox, oy] = P(weak === i ? (opt.offset ?? 18) : 0, mid);
-    s += `<g class="pc" data-i="${i}" style="transform:translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px);transition:transform .7s cubic-bezier(.2,.8,.2,1)">`;
-    if (weak === i) {
-      s += `<path d="${wedge(i)}" fill="url(#${id}h)" stroke="#C8901A" stroke-width="2.5" stroke-dasharray="7 6"/>`;
-      s += `<path class="fill" d="${wedge(i)}" fill="${opt.goldFill ? '#D9A62E' : AREAS[i].c}" opacity="${opt.goldFill ? 1 : .85}" style="transform:scale(${opt.animate ? 0.01 : k(v)});transform-origin:0 0;transition:transform .8s cubic-bezier(.2,.8,.2,1) ${i * 70}ms"/>`;
-    } else {
-      s += `<path d="${wedge(i)}" fill="#EEE9DC"/>`;
-      s += `<path class="fill" d="${wedge(i)}" fill="${AREAS[i].c}" style="transform:scale(${opt.animate ? 0.01 : k(v)});transform-origin:0 0;transition:transform .8s cubic-bezier(.2,.8,.2,1) ${i * 70}ms"/>`;
-    }
-    s += `</g>`;
-    if (!opt.noLabels) {
-      const [lx, ly] = P(R + 26 + (weak === i ? 16 : 0), mid);
-      s += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="15" fill="${weak === i ? '#B47A10' : '#14203A'}">${AREAS[i].name}${weak === i ? ' ?' : ''}</text>`;
-    }
+    s += `<g class="pc" data-i="${i}" style="transform:translate(${ox.toFixed(1)}px,${oy.toFixed(1)}px);transition:transform .8s cubic-bezier(.2,.8,.2,1)">`;
+    s += weak === i ? `<path d="${wedge(i)}" fill="url(#${id}h)" stroke="#C8901A" stroke-width="2.5" stroke-dasharray="7 6"/>` : `<path d="${wedge(i)}" fill="#EEE9DC"/>`;
+    s += `<path class="fill" d="${wedge(i)}" fill="${AREAS[i].c}" style="transform:scale(${opt.animate ? 0.01 : k(v)});transform-origin:0 0;transition:transform .8s cubic-bezier(.2,.8,.2,1) ${i * 70}ms"/></g>`;
+    if (!opt.noLabels) { const [lx, ly] = P(R + 26 + (weak === i ? 16 : 0), mid); s += `<text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="15" fill="${weak === i ? '#B47A10' : '#14203A'}">${AREAS[i].name}${weak === i ? ' ?' : ''}</text>`; }
   });
   const total = sc.reduce((a, b) => a + b, 0);
-  s += `<circle r="44" fill="#fff" stroke="#E2DED2" stroke-width="2"/>`;
-  s += `<text y="8" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="32" fill="#14203A">${opt.center ?? total}</text>`;
-  s += `<text y="28" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="11" fill="#626B7A">${opt.centerSub ?? 'of 80'}</text>`;
-  return s + '</svg>';
+  return s + `<circle r="44" fill="#fff" stroke="#E2DED2" stroke-width="2"/><text y="8" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="32" fill="#14203A">${total}</text><text y="28" text-anchor="middle" font-family="Sora, sans-serif" font-weight="700" font-size="11" fill="#626B7A">of 80</text></svg>`;
 }
-function grow(host, sc) {
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    host.querySelectorAll('.pc').forEach(g => { const f = g.querySelector('.fill'); f.style.transform = `scale(${k(sc[+g.dataset.i])})`; });
-  }));
+function grow(host, sc) { requestAnimationFrame(() => requestAnimationFrame(() => host.querySelectorAll('.pc').forEach(g => { g.querySelector('.fill').style.transform = `scale(${k(sc[+g.dataset.i])})`; }))); }
+function tier(t) { return t >= 64 ? 'Golden year' : t >= 48 ? 'Strong year' : t >= 32 ? 'Rising year' : 'Comeback year'; }
+function medalSVG(i) {
+  const c = AREAS[i].c;
+  return `<circle cx="55" cy="58" r="44" fill="#FFC21A"/><circle cx="55" cy="58" r="36" fill="${c}"/><circle cx="55" cy="58" r="44" fill="none" stroke="#B47A10" stroke-width="3"/>
+    <path d="M55 34l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="#fff"/>`;
 }
 
-/* ---------- compare link ---------- */
+/* ====== data: saved to your Google Sheet ====== */
+function save(row) {
+  try { const all = JSON.parse(localStorage.getItem('lc-sent') || '[]'); all.push(row); localStorage.setItem('lc-sent', JSON.stringify(all.slice(-20))); } catch (e) {}
+  if (!DATA_URL) return Promise.resolve(false);
+  return fetch(DATA_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(row) }).then(() => true).catch(() => false);
+}
+
+/* ====== compare link ====== */
 const enc = sc => sc.map(v => v === 10 ? 'a' : String(v)).join('');
 const dec = s => /^[1-9a]{8}$/.test(s || '') ? s.split('').map(c => c === 'a' ? 10 : +c) : null;
 const qs = new URLSearchParams(location.search);
-const VS = dec(qs.get('vs')), VSN = (qs.get('n') || '').slice(0, 18) || 'Your friend';
+const VS = dec(qs.get('vs')), VSN = (qs.get('n') || '').slice(0, 24) || 'Your friend';
 
-/* ---------- start ---------- */
-let name = '', scores = Array(8).fill(0), qi = 0;
-try { name = localStorage.getItem('ls-name') || ''; } catch (e) {}
-$('name').value = name;
-$('preview').innerHTML = wheelSVG([7, 5, 8, 6, 4, 6, 7, 5], { id: 'pv', noLabels: true, center: '?', centerSub: 'your score' });
+/* ====== start ====== */
+let name = '', phone = '', scores = Array(8).fill(5), qi = 0;
+try { name = localStorage.getItem('lc-name') || ''; phone = localStorage.getItem('lc-phone') || ''; } catch (e) {}
+$('name').value = name; $('phone').value = phone;
 if (VS) {
-  const t = VS.reduce((a, b) => a + b, 0);
+  const t = VS.reduce((a, b) => a + b, 0), top = strongest(VS)[0];
   $('vsnote').hidden = false;
-  $('vsnote').innerHTML = `<b>${esc(VSN)}</b> scored <b>${t}/80</b> on their 2026 and challenged you. Rate yours and see who had the better year.`;
+  $('vsnote').innerHTML = `<b>${esc(VSN)}</b> is <b>${AREAS[top].title}</b> of 2026, with a Life Score of <b>${t}/80</b>. Find your title and see who had the better year.`;
 }
+$('phone').addEventListener('input', () => { $('perr').hidden = true; });
+$('phone').addEventListener('blur', () => { $('phone').value = cleanPhone($('phone').value); });
+$('name').addEventListener('input', () => { $('nerr').hidden = true; });
 $('go').onclick = () => {
-  name = $('name').value.trim().slice(0, 18);
-  try { localStorage.setItem('ls-name', name); } catch (e) {}
-  scores = Array(8).fill(0); qi = 0; ask(); show('quiz');
+  name = $('name').value.trim(); phone = cleanPhone($('phone').value); $('phone').value = phone;
+  let ok = true;
+  if (name.length < 2) { $('nerr').hidden = false; ok = false; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { $('perr').hidden = false; ok = false; }
+  if (!ok) return;
+  try { localStorage.setItem('lc-name', name); localStorage.setItem('lc-phone', phone); } catch (e) {}
+  scores = Array(8).fill(5); qi = 0; ask(); show('quiz');
 };
+$('who').addEventListener('submit', e => { e.preventDefault(); $('go').click(); });
 
-/* ---------- questions ---------- */
+/* ====== questions ====== */
 $('dots').innerHTML = AREAS.map(() => '<i></i>').join('');
-$('nums').innerHTML = Array.from({ length: 10 }, (_, i) => `<button type="button" data-v="${i + 1}">${i + 1}</button>`).join('');
+function paint() {
+  const a = AREAS[qi], v = scores[qi];
+  $('art').innerHTML = `<svg viewBox="0 0 300 190" aria-hidden="true">${ART[qi](v)}</svg>`;
+  $('lab').textContent = a.labels[v - 1]; $('lab').style.color = a.c;
+  $('val').textContent = v + ' / 10';
+  const s = $('slide'); s.value = v; s.style.setProperty('--c', a.c); s.style.setProperty('--p', ((v - 1) / 9 * 100) + '%');
+}
 function ask() {
   const a = AREAS[qi];
   $('qarea').textContent = a.name; $('qarea').style.background = a.c;
-  $('qtext').textContent = a.q;
+  $('qtext').textContent = a.q; $('lo').textContent = a.lo; $('hi').textContent = a.hi;
   [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i <= qi));
-  [...$('nums').children].forEach(b => { const on = +b.dataset.v === scores[qi]; b.classList.toggle('on', on); b.style.background = on ? a.c : ''; });
   $('qback').style.visibility = qi ? 'visible' : 'hidden';
+  $('next').textContent = qi < 7 ? 'Next' : 'Show my 2026 title';
+  paint();
 }
-$('nums').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  scores[qi] = +b.dataset.v; ask();
-  setTimeout(() => { if (qi < 7) { qi++; ask(); } else result(); }, 180);
-});
+$('slide').addEventListener('input', () => { scores[qi] = +$('slide').value; paint(); });
+$('next').onclick = () => { if (qi < 7) { qi++; ask(); window.scrollTo(0, 0); } else result(); };
 $('qback').onclick = () => { if (qi > 0) { qi--; ask(); } };
 
-/* ---------- result ---------- */
-function verdict(t) {
-  if (t >= 64) return 'A strong year. One piece to polish.';
-  if (t >= 48) return 'A good year, with a gap or two.';
-  if (t >= 32) return 'A mixed year. The gaps are fixable.';
-  return 'A tough year. A focused 21 days can turn it.';
-}
-let shownPop = false;
+/* ====== result ====== */
+let goldTimer = null;
 function result() {
-  const t = scores.reduce((a, b) => a + b, 0), w = weakestOf(scores);
-  $('rk').textContent = (name ? name + "'s" : 'Your') + ' 2026 Life Score';
-  $('rtot').innerHTML = `${t}<span>/80</span>`;
-  $('rverdict').textContent = verdict(t);
-  $('rwheel').innerHTML = wheelSVG(scores, { id: 'rw', animate: true });
-  grow($('rwheel'), scores);
-  $('rmiss').textContent = `Missing piece: ${AREAS[w].name} (${scores[w]}/10)`;
-  $('rrows').innerHTML = AREAS.map((a, i) => `<div class="row${i === w ? ' weak' : ''}"><span class="nm">${a.name}</span><span class="bar"><i style="width:${scores[i] * 10}%;background:${a.c}"></i></span><span class="n">${scores[i]}/10</span></div>`).join('');
+  const t = scores.reduce((a, b) => a + b, 0), w = weakestOf(scores), top = strongest(scores), best = top[0];
+  $('ryou').textContent = `${first(name)}, in 2026 you are`;
+  $('medal').innerHTML = medalSVG(best);
+  $('rtitle').textContent = AREAS[best].title;
+  $('rwhy').textContent = `${AREAS[best].why} · Top 3: ${top.slice(0, 3).map(i => AREAS[i].name).join(', ')}`;
+  $('rtot').textContent = t + '/80'; $('rtier').textContent = tier(t);
+  $('rwheel').innerHTML = wheelSVG(scores, { id: 'rw', animate: true }); grow($('rwheel'), scores);
+  // Golden 60 section
+  $('mini').innerHTML = wheelSVG(scores, { id: 'mw', noLabels: true, offset: 22 });
+  $('stage').textContent = 'Your circle now';
+  const goals = ['Get fitter', 'More time with family', 'Save more money'];
+  $('goals').innerHTML = goals.map((g, i) => `<div class="${scores[G60[i]] >= 8 ? 'done' : ''}"><i></i>${g}</div>`).join('');
+  const a = AREAS[w];
+  $('g60p').innerHTML = `The year is almost over, and some of those are still waiting. For you, the missing piece is <b>${a.name}</b>. ` +
+    (G60.includes(w) ? `Golden 60 is 21 days with experts on health, family and money, built to complete exactly that piece, so you end 2026 with your circle whole.`
+      : `Golden 60 is 21 days with experts on health, family and money, the base that gives pieces like ${a.name} room to grow. End 2026 with your circle whole.`);
+  // rows
+  $('rrows').innerHTML = AREAS.map((ar, i) => `<div class="row"><span>${ar.name}</span><span class="bar"><i style="width:${scores[i] * 10}%;background:${ar.c}"></i></span><span class="n">${scores[i]}/10</span></div>`).join('');
   if (VS) {
-    const vt = VS.reduce((a, b) => a + b, 0);
-    $('cmpbox').hidden = false;
-    $('cmph').textContent = `You ${t} · ${VSN} ${vt}`;
+    const vt = VS.reduce((x, y) => x + y, 0);
+    $('cmpbox').hidden = false; $('cmph').textContent = `You ${t} · ${VSN} ${vt}`;
     $('cmprows').innerHTML = `<div class="row hd"><span>Piece</span><span class="n">You</span><span class="n">${esc(VSN)}</span></div>` +
-      AREAS.map((a, i) => `<div class="row"><span>${a.name}</span><span class="n ${scores[i] > VS[i] ? 'win' : ''}">${scores[i]}</span><span class="n ${VS[i] > scores[i] ? 'win' : ''}">${VS[i]}</span></div>`).join('') +
+      AREAS.map((ar, i) => `<div class="row"><span>${ar.name}</span><span class="n ${scores[i] > VS[i] ? 'win' : ''}">${scores[i]}</span><span class="n ${VS[i] > scores[i] ? 'win' : ''}">${VS[i]}</span></div>`).join('') +
       `<div class="row"><span>Total</span><span class="n ${t > vt ? 'win' : ''}">${t}</span><span class="n ${vt > t ? 'win' : ''}">${vt}</span></div>`;
   } else $('cmpbox').hidden = true;
   show('result');
-  shownPop = false;
-  setTimeout(() => { if (!$('result').hidden && !shownPop) openPop(); }, 2300);
+  save({ type: 'score', at: new Date().toISOString(), name, phone, total: t, title: AREAS[best].title, missing: a.name,
+    health: scores[0], family: scores[1], money: scores[2], work: scores[3], friends: scores[4], peace: scores[5], fun: scores[6], growth: scores[7],
+    challengedBy: VS ? VSN : '' });
+  // the missing piece slides home and fills gold when the Golden 60 card comes into view
+  clearTimeout(goldTimer);
+  const io = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+    goldTimer = setTimeout(() => {
+      const g = $('mini').querySelector(`.pc[data-i="${w}"]`); if (!g) return;
+      g.style.transform = 'translate(0px,0px)';
+      const f = g.querySelector('.fill'); f.setAttribute('fill', '#D9A62E'); f.style.transform = 'scale(1)';
+      $('stage').textContent = 'Your circle after Golden 60';
+    }, 900);
+  }, { threshold: .5 });
+  io.observe($('mini'));
 }
 $('again').onclick = () => show('start');
 
-/* ---------- Golden 60 pop-up ---------- */
-function ring(daysLeft) {
-  const f = Math.max(0, Math.min(1, daysLeft / 365)), c = 2 * Math.PI * 24;
-  return `<svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#FFC21A" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="15" fill="#fff">${daysLeft}</text></svg>`;
+/* ====== enrol form ====== */
+function openForm() {
+  if (ENROL_URL) { window.open(ENROL_URL, '_blank', 'noopener'); return; }
+  $('ename').value = name; $('ephone').value = phone;
+  $('epiece').innerHTML = AREAS.map((a, i) => `<option${i === weakestOf(scores) ? ' selected' : ''}>${a.name}</option>`).join('');
+  $('eform').hidden = false; $('eok').hidden = true; $('eerr').hidden = true;
+  const v = $('veil'); v.hidden = false; requestAnimationFrame(() => v.classList.add('on'));
 }
-let popTimers = [];
-function openPop() {
-  shownPop = true;
-  const w = weakestOf(scores), a = AREAS[w], inG60 = G60.includes(w);
-  $('mini').innerHTML = wheelSVG(scores, { id: 'mw', noLabels: true, offset: 22 });
-  $('stage').textContent = 'Your circle today';
-  $('g60p1').innerHTML = `${name ? esc(name) + ', y' : 'Y'}our circle is missing <b>${a.name}</b>: just ${scores[w]}/10 this year. A circle with a missing piece doesn't roll. That's why the year feels stuck.`;
-  $('days').innerHTML = DAYS_LEFT >= 21
-    ? ring(DAYS_LEFT) + `<div><b>${DAYS_LEFT} days</b> are left in ${YEAR}. Golden 60 takes 21. Start today and you finish on <b>${fmtDay(FINISH)}</b>, with ${DAYS_LEFT - 20} days to spare.</div>`
-    : ring(Math.max(DAYS_LEFT, 0)) + `<div>Only <b>${Math.max(DAYS_LEFT, 0)} days</b> left in ${YEAR}. Start Golden 60 now and walk into ${YEAR + 1} with your circle complete.</div>`;
-  $('g60p2').innerHTML = inG60
-    ? `Your missing piece, <b>${a.name}</b>, is one of the three Golden 60 works on. Close it in 21 days, before ${YEAR} ends.`
-    : `When health, family and money are steady, pieces like <b>${a.name}</b> get room to grow. Golden 60 builds that base in 21 days, before ${YEAR} ends.`;
-  $('howjoin').hidden = true;
-  const v = $('veil'); v.hidden = false;
-  requestAnimationFrame(() => v.classList.add('on'));
-  // the missing piece slides home and fills gold: the circle after 21 days
-  popTimers.forEach(clearTimeout);
-  popTimers = [
-    setTimeout(() => {
-      const g = $('mini').querySelector(`.pc[data-i="${w}"]`); if (!g) return;
-      g.style.transform = 'translate(0px,0px)';
-      const f = g.querySelector('.fill'); f.setAttribute('fill', '#D9A62E'); f.setAttribute('opacity', '1'); f.style.transform = 'scale(1)';
-      $('stage').textContent = 'Your circle after 21 days';
-    }, 1500)
-  ];
-}
-function closePop() {
-  const v = $('veil'); v.classList.remove('on'); setTimeout(() => { v.hidden = true; }, 260);
-}
-$('g60').onclick = openPop;
-$('g60x').onclick = closePop; $('g60later').onclick = closePop;
-$('veil').addEventListener('click', e => { if (e.target === $('veil')) closePop(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) closePop(); });
-$('join').onclick = () => {
-  if (JOIN_URL) { window.open(JOIN_URL, '_blank', 'noopener'); return; }
-  $('howjoin').hidden = false;
-  $('howjoin').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-};
+function closeForm() { const v = $('veil'); v.classList.remove('on'); setTimeout(() => { v.hidden = true; }, 260); }
+$('enrol').onclick = openForm;
+$('ex').onclick = closeForm; $('eclose').onclick = closeForm;
+$('veil').addEventListener('click', e => { if (e.target === $('veil')) closeForm(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('veil').hidden) closeForm(); });
+$('ephone').addEventListener('blur', () => { $('ephone').value = cleanPhone($('ephone').value); });
+$('eform').addEventListener('submit', async e => {
+  e.preventDefault();
+  const n = $('ename').value.trim(), p = cleanPhone($('ephone').value);
+  if (n.length < 2 || !/^[6-9]\d{9}$/.test(p)) { $('eerr').hidden = false; $('eerr').textContent = 'Please check your name and 10-digit number.'; return; }
+  $('esend').disabled = true; $('esend').textContent = 'Sending…';
+  const sent = await save({ type: 'enrol', at: new Date().toISOString(), name: n, phone: p, piece: $('epiece').value, note: $('enote').value.trim(),
+    total: scores.reduce((a, b) => a + b, 0), title: AREAS[strongest(scores)[0]].title });
+  $('esend').disabled = false; $('esend').textContent = 'Enrol me · free';
+  $('eform').hidden = true; $('eok').hidden = false;
+  $('eokt').textContent = `You're in, ${first(n)}!`;
+  $('eokp').textContent = sent ? "We'll WhatsApp you the Golden 60 joining details soon." : 'To confirm your seat, comment G60 on my latest Instagram reel. I will send you the joining details.';
+});
 
-/* ---------- share: link + card ---------- */
+/* ====== share: proud title card + challenge link ====== */
 const appUrl = () => location.origin + location.pathname;
 $('compare').onclick = async () => {
-  const t = scores.reduce((a, b) => a + b, 0);
-  const url = appUrl() + '?vs=' + enc(scores) + (name ? '&n=' + encodeURIComponent(name) : '');
-  const text = `I scored ${t}/80 on my 2026 Life Score. Rate yours in 30 seconds and let's compare:`;
-  try { if (navigator.share) { await navigator.share({ title: 'Life Score', text, url }); return; } } catch (e) { return; }
+  const best = strongest(scores)[0];
+  const url = appUrl() + '?vs=' + enc(scores) + '&n=' + encodeURIComponent(first(name));
+  const text = `I'm ${AREAS[best].title} of 2026! What's your 2026 title? Take it in 30 seconds and let's see who had the better year:`;
+  try { if (navigator.share) { await navigator.share({ title: 'Life Circle', text, url }); return; } } catch (e) { return; }
   try { await navigator.clipboard.writeText(text + ' ' + url); toast('Link copied. Send it to a friend.'); } catch (e) { toast(url); }
 };
 function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+function wrapText(x, text, maxW) { const words = text.split(' '), lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
 async function card() {
   await document.fonts.ready;
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const g = x.createRadialGradient(W / 2, 300, 50, W / 2, 900, 1300); g.addColorStop(0, '#2A3A66'); g.addColorStop(1, '#0E1730');
+  const t = scores.reduce((a, b) => a + b, 0), top = strongest(scores), best = top[0];
+  const g = x.createRadialGradient(W / 2, 380, 60, W / 2, 900, 1300); g.addColorStop(0, '#2C3D6B'); g.addColorStop(1, '#0D1530');
   x.fillStyle = g; x.fillRect(0, 0, W, H);
-  const t = scores.reduce((a, b) => a + b, 0), w = weakestOf(scores);
-  x.textAlign = 'center'; x.fillStyle = '#FFC21A'; x.font = '800 40px Sora'; x.fillText('MY 2026 LIFE SCORE', W / 2, 170);
-  x.fillStyle = '#fff'; x.font = '800 64px Sora'; x.fillText(name || 'My year, rated', W / 2, 260);
-  // wheel
-  x.save(); x.translate(W / 2, 830); const S = 2.55; x.scale(S, S);
-  scores.forEach((v, i) => {
-    const mid = -90 + i * 45 + 22.5, [ox, oy] = P(i === w ? 18 : 0, mid);
-    x.save(); x.translate(ox, oy);
-    if (i === w) {
-      x.fillStyle = 'rgba(255,194,26,.12)'; x.fill(new Path2D(wedge(i)));
-      x.setLineDash([7, 6]); x.lineWidth = 2.5; x.strokeStyle = '#FFC21A'; x.stroke(new Path2D(wedge(i))); x.setLineDash([]);
-    } else { x.fillStyle = 'rgba(255,255,255,.09)'; x.fill(new Path2D(wedge(i))); }
-    x.save(); x.scale(k(v), k(v)); x.fillStyle = AREAS[i].c; x.globalAlpha = i === w ? .85 : 1; x.fill(new Path2D(wedge(i))); x.restore();
-    x.restore();
-    const [lx, ly] = P(R + 26 + (i === w ? 16 : 0), mid);
-    x.fillStyle = i === w ? '#FFC21A' : '#fff'; x.font = '800 15px Sora'; x.fillText(AREAS[i].name + (i === w ? ' ?' : ''), lx, ly + 5);
-  });
-  x.beginPath(); x.arc(0, 0, 44, 0, Math.PI * 2); x.fillStyle = '#fff'; x.fill();
-  x.fillStyle = '#14203A'; x.font = '800 32px Sora'; x.fillText(String(t), 0, 8);
-  x.fillStyle = '#626B7A'; x.font = '700 11px Sora'; x.fillText('of 80', 0, 28);
+  // confetti
+  const conf = ['#FFC21A', '#E4572E', '#2E9E6A', '#2F6FDB', '#D9467C', '#7B4FD6'];
+  for (let i = 0; i < 46; i++) { const px = (i * 223) % W, py = 60 + ((i * 397) % 760); x.fillStyle = conf[i % conf.length]; x.globalAlpha = .55; x.save(); x.translate(px, py); x.rotate(i); x.fillRect(-7, -3, 14, 6); x.restore(); }
+  x.globalAlpha = 1; x.textAlign = 'center';
+  x.fillStyle = '#FFC21A'; x.font = '800 40px Sora'; x.fillText('MY 2026 LIFE CIRCLE', W / 2, 160);
+  x.fillStyle = '#fff'; x.font = '800 60px Sora'; x.fillText(first(name), W / 2, 245);
+  // a complete circle of 8 colours around the medal: the brand, not the data
+  x.save(); x.translate(W / 2, 620);
+  for (let i = 0; i < 8; i++) { const a0 = (-90 + i * 45 + 1.5) * Math.PI / 180, a1 = (-90 + (i + 1) * 45 - 1.5) * Math.PI / 180; x.beginPath(); x.arc(0, 0, 250, a0, a1); x.arc(0, 0, 205, a1, a0, true); x.closePath(); x.fillStyle = AREAS[i].c; x.fill(); }
+  x.beginPath(); x.arc(0, 0, 175, 0, Math.PI * 2); x.fillStyle = '#FFC21A'; x.fill();
+  x.beginPath(); x.arc(0, 0, 150, 0, Math.PI * 2); x.fillStyle = AREAS[best].c; x.fill();
+  x.fillStyle = '#fff'; x.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? 40 : 92, a = -Math.PI / 2 + i * Math.PI / 5; x.lineTo(r * Math.cos(a), r * Math.sin(a) - 6); } x.closePath(); x.fill();
   x.restore();
-  // missing piece line
-  x.fillStyle = '#fff'; x.font = '700 46px Sora'; x.fillText('My missing piece:', W / 2, 1340);
-  x.fillStyle = '#FFC21A'; x.font = '800 78px Sora'; x.fillText(AREAS[w].name, W / 2, 1440);
-  // footer
-  x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(90, 1560, 900, 230, 36); x.fill();
-  try { const logo = await loadImg('golden60.png'); x.drawImage(logo, 130, 1600, 150, 150); } catch (e) {}
-  x.textAlign = 'left'; x.fillStyle = '#fff'; x.font = '800 44px Sora'; x.fillText("What's your score?", 310, 1660);
-  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '600 30px Sora'; x.fillText('Rate your 2026 in 30 seconds', 310, 1712);
-  x.fillStyle = '#FFC21A'; x.font = '700 28px Sora'; x.fillText(location.host + location.pathname.replace(/\.html$/, ''), 310, 1758);
+  x.fillStyle = 'rgba(255,255,255,.8)'; x.font = '700 40px Sora'; x.fillText('In 2026 I am', W / 2, 970);
+  x.fillStyle = '#FFC21A'; x.font = '800 92px Sora';
+  wrapText(x, AREAS[best].title, 960).forEach((ln, i) => x.fillText(ln, W / 2, 1070 + i * 100));
+  // score pill
+  const sy = AREAS[best].title.length > 18 ? 1290 : 1200;
+  x.fillStyle = 'rgba(255,255,255,.1)'; x.beginPath(); x.roundRect(110, sy, 860, 96, 48); x.fill();
+  x.fillStyle = '#fff'; x.font = '800 46px Sora'; x.fillText(`Life Score ${t}/80 · ${tier(t)}`, W / 2, sy + 64);
+  // top 3 strengths
+  x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '700 34px Sora'; x.fillText('My top strengths', W / 2, sy + 170);
+  const pills = top.slice(0, 3); let px = W / 2 - 3 * 150 - 15;
+  pills.forEach((i, n) => { const X = W / 2 - 465 + n * 320; x.fillStyle = AREAS[i].c; x.beginPath(); x.roundRect(X, sy + 200, 290, 90, 45); x.fill(); x.fillStyle = '#fff'; x.font = '800 40px Sora'; x.fillText(`${AREAS[i].name} ${scores[i]}`, X + 145, sy + 259); });
+  // CTA
+  const cy = 1610;
+  x.fillStyle = '#FFC21A'; x.beginPath(); x.roundRect(80, cy, 920, 230, 40); x.fill();
+  x.fillStyle = '#14203A'; x.beginPath(); x.arc(183, cy + 115, 82, 0, Math.PI * 2); x.fill();
+  try { const logo = await loadImg('golden60.png'); x.drawImage(logo, 113, cy + 45, 140, 140); } catch (e) {}
+  x.textAlign = 'left'; x.fillStyle = '#14203A'; x.font = '800 50px Sora'; x.fillText("What's YOUR 2026 title?", 285, cy + 92);
+  x.font = '600 32px Sora'; x.fillText('Find out in 30 seconds', 285, cy + 140);
+  x.font = '800 30px Sora'; x.fillText(location.host + location.pathname.replace(/\.html$/, ''), 285, cy + 188);
   return new Promise(res => c.toBlob(res, 'image/png'));
 }
 $('sharecard').onclick = async () => {
   const b = $('sharecard'); b.disabled = true; b.textContent = 'Making your card…';
   try {
-    const blob = await card(), file = new File([blob], 'my-2026-life-score.png', { type: 'image/png' });
-    const t = scores.reduce((a, b) => a + b, 0);
+    const blob = await card(), file = new File([blob], 'my-2026-title.png', { type: 'image/png' });
+    const best = strongest(scores)[0];
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: `My 2026 Life Score: ${t}/80. What's yours? ${appUrl()}` }); } catch (e) {}
+      try { await navigator.share({ files: [file], text: `I'm ${AREAS[best].title} of 2026! What's your 2026 title? ${appUrl()}` }); } catch (e) {}
     } else {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
-      toast('Card saved. Post it on your story.');
+      toast('Card saved. Put it on your status.');
     }
   } catch (e) { toast('Could not make the card. Try again.'); }
-  b.disabled = false; b.textContent = 'Share my score card';
+  b.disabled = false; b.textContent = 'Share my title card';
 };
 </script>
 </body>
