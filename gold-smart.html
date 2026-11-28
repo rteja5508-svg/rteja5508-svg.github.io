@@ -155,6 +155,7 @@ h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: 
         <button class="btn" id="trysample" type="button">Try a sample bill</button>
       </div>
     </div>
+    <p class="note" style="margin-top:8px">For a good reading: lay the bill flat, no folds, in good light, and fill the photo with just the bill.</p>
     <div class="scan" id="scan" hidden><img id="shot" alt="Your bill"><div class="say" id="say">Reading…</div></div>
     <div class="msg" id="readmsg" hidden></div>
     <div class="sample" id="samplenote" hidden>This is a SAMPLE bill with planted problems, to show how the check works. Clear it and type your own.</div>
@@ -308,7 +309,8 @@ function check(q, c) {
     if (gross > net && Math.abs(gb - gross * rate) <= tol(gb)) add('red', 'Gold rate applied to gross weight', `The bill's gold value matches ${gross} g × rate, which includes ${r2(gross - net)} g of stones charged at the gold price.`, r2((gross - net) * rate), 'Please charge the gold rate only on the net gold weight.');
     else if (Math.abs(gb - c.gold) > tol(gb)) add('red', 'Gold value does not match', `Net ${net} g × ${rs(rate)} = ${rs(c.gold)}, but the bill shows ${rs(gb)}.`, r2(gb - c.gold), 'How did you calculate the gold value?');
     else add('green', 'Gold value is correct', `Net ${net} g × ${rs(rate)} = ${rs(c.gold)}, as on the bill.`, null, null);
-  } else if (gross > net) add('orange', 'Check which weight the rate is on', `There are ${r2(gross - net)} g of non-gold material. The gold rate should apply to ${net} g only.`, r2((gross - net) * rate), 'Is the gold rate applied to the net weight or the gross weight?');
+  } else if (gross > net && stoneWt > 0 && Math.abs(gross - stoneWt - net) <= 0.02 && num(q.stonech) > 0) add('green', 'Gold charged on net weight', `Gross ${gross} g = gold ${net} g + stones ${stoneWt} g, and the stones are priced separately (${rs(num(q.stonech))}).`, null, null);
+  else if (gross > net) add('orange', 'Check which weight the rate is on', `There are ${r2(gross - net)} g of non-gold material. The gold rate should apply to ${net} g only.`, r2((gross - net) * rate), 'Is the gold rate applied to the net weight or the gross weight?');
   // stones charged at gold rate without explanation
   if (stoneWt > 0 && num(q.stonech) === 0 && !F.some(f => f.level === 'red' && /gross/.test(f.title)) && !(has(q.goldbill) && Math.abs(gb - c.gold) <= tol(gb)))
     add('orange', 'Stones: how are they charged?', `There are ${stoneWt} g of stones but no separate stone charge. Make sure they are not priced as gold.`, r2(stoneWt * rate), 'How are the stones priced? Are they excluded from the gold weight?');
@@ -316,8 +318,11 @@ function check(q, c) {
   if (num(q.mk) > 0 && num(q.wast) > 0)
     add('orange', 'Making AND wastage both charged', `You pay ${rs(c.making)} making plus ${rs(c.wastage)} wastage. Many shops charge one combined VA. Together they are ${r2(c.mkPct).toFixed(1)}% of the gold value.`, c.wastage, 'Why are making and wastage charged separately? Can you combine them into one?');
   // making level
-  if (c.mkPct > 18) add('orange', 'Making + wastage is high', `${c.mkPct.toFixed(1)}% of the gold value. Plain designs are usually lower; detailed or antique work can be higher.`, null, 'Can you reduce the making charge for this design?');
+  const effPct = c.gold > 0 ? Math.max(0, c.making + c.wastage - c.disc) / c.gold * 100 : 0;
+  if (c.mkPct > 18 && c.disc > 0 && effPct <= 18) add('green', 'Your discount cuts the making charge', `Making / VA is ${c.mkPct.toFixed(1)}% on paper (${rs(c.making + c.wastage)}), ${effPct < 0.5 ? `but your ${rs(c.disc)} discount covers it completely.` : `but your ${rs(c.disc)} discount brings it to about ${effPct.toFixed(1)}% in effect.`}`, null, null);
+  else if (c.mkPct > 18) add('orange', 'Making + wastage is high', `${c.mkPct.toFixed(1)}% of the gold value. Plain designs are usually lower; detailed or antique work can be higher.`, null, 'Can you reduce the making charge for this design?');
   else if (c.mkPct > 0 && !(num(q.mk) > 0 && num(q.wast) > 0)) add('green', 'Making charge looks normal', `${c.mkPct.toFixed(1)}% of the gold value. Still worth asking for a little less.`, null, null);
+  if (c.disc > 0 && c.taxable < 0) add('red', 'Discount looks misread', `A discount of ${rs(c.disc)} is more than the whole bill. Please check the discount number.`, null, null);
   // GST
   if (c.billGst !== null) {
     const cg = num(q.cgst), sg = num(q.sgst), half = r2(c.taxable * GST_RATE / 2);
@@ -369,9 +374,11 @@ function render() {
   $('sumk').textContent = (q.item ? q.item + ': ' : '') + 'you pay';
   $('sumtot').textContent = rs(c.total);
   $('sumpg').textContent = `${rs(c.perGram)} per gram of gold · gold alone is ${rs(c.rate)}/g`;
-  const parts = [c.gold, c.making + c.wastage, c.stones + c.hallmark + c.other - c.disc, c.gst];
+  // the discount comes off making first (that is how shops give it), then off stones and other charges
+  const mw0 = c.making + c.wastage, so0 = c.stones + c.hallmark + c.other, offMw = Math.min(mw0, c.disc), offSo = Math.min(so0, c.disc - offMw);
+  const parts = [c.gold - Math.max(0, c.disc - offMw - offSo), mw0 - offMw, so0 - offSo, c.gst];
   $('donut').innerHTML = donut(parts);
-  $('legend').innerHTML = SEG.map(([n, col], i) => `<div><i style="background:${col}"></i><span>${n}</span><b>${rs(parts[i])}</b></div>`).join('');
+  $('legend').innerHTML = SEG.map(([n, col], i) => `<div><i style="background:${col}"></i><span>${n}${i === 1 && offMw ? ' after discount' : ''}</span><b>${rs(parts[i])}</b></div>`).join('');
   const mw = c.making + c.wastage;
   $('plain').innerHTML = `Out of your <b>${rs(c.total)}</b> bill, <b>${rs(c.gold)}</b> is the gold. You pay <b>${rs(mw)}</b> for making${c.wastage ? ' and wastage' : ''}` +
     (c.stones + c.hallmark + c.other > 0 ? `, <b>${rs(c.stones + c.hallmark + c.other)}</b> for stones and other charges` : '') + ` and <b>${rs(c.gst)}</b> GST.` +
@@ -401,27 +408,61 @@ async function prep(url) {
   x.putImageData(d, 0, 0); return c;
 }
 function parseBill(raw) {
-  const t = raw.replace(/(\d),(?=\d{2,3}\b)/g, '$1'), o = {};
+  // OCR often reads ':' or ',' for '.', and splits thousands with commas
+  const t = raw.replace(/(\d),(?=\d{3}\b)/g, '$1'), o = {};
+  const lines = t.split(/\n/).map(l => l.trim()).filter(Boolean);
   const g = re => { const m = t.match(re); return m ? m[1] : ''; };
-  const lineNum = re => { const L = t.split(/\n/).find(l => re.test(l)); if (!L) return ''; const n = (L.replace(/\d+(?:\.\d+)?\s*%/g, '').match(/\d{1,7}(?:\.\d{1,2})?/g) || []); return n.length ? n[n.length - 1] : ''; };
-  o.kt = /\b18\s*k|\b750\b/i.test(t) ? '18' : /\b24\s*k|\b999\b/i.test(t) ? '24' : /\b14\s*k|\b585\b/i.test(t) ? '14' : /\b22\s*k|\b916\b/i.test(t) ? '22' : '';
+  const nums = L => (L.replace(/\d+(?:\.\d+)?\s*%/g, '').match(/\d{1,7}[.:]\d{1,3}|\d{1,7}/g) || []).map(x => x.replace(':', '.'));
+  const lineNum = re => { const L = lines.find(l => re.test(l)); if (!L) return ''; const n = nums(L); return n.length ? n[n.length - 1] : ''; };
+  const w3 = L => (L.match(/\b\d{1,4}[.:]\d{3}\b/g) || []).map(x => x.replace(':', '.'));
+  const money = L => (L.match(/\d{2,7}\.\d{2}\b/g) || []);
+  o.kt = /\b18\s*k|\b750\b/i.test(t) ? '18' : /\b24\s*k|\b999\b/i.test(t) ? '24' : /\b14\s*k|\b585\b/i.test(t) ? '14' : /\b22\s*k|\b916\b|22\s*karat/i.test(t) ? '22' : '';
+  // labelled weights ("Net Wt: 9.982")
   o.gross = g(/(?:gross\s*w(?:eigh)?t|g\.?\s*wt)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
   o.net = g(/(?:net\s*w(?:eigh)?t|n\.?\s*wt|net\s*gold)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
   o.stonewt = g(/(?:stone\s*w(?:eigh)?t|st\.?\s*wt|less\s*wt)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
-  o.rate = g(/(?:gold\s*rate|rate\s*(?:per|\/)\s*g(?:ra)?m?|rate)[^\d\n]{0,20}(\d{4,5}(?:\.\d{1,2})?)/i);
-  const vg = t.match(/(?:v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,3}\.\d{1,3})\s*[^\w\n%]{0,2}\s*(?:g|gm|gms|grams?)\b/i);
-  const mp = t.match(/(?:making|m\.?\s*c\b|labou?r)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
-  const wp = t.match(/(?:wastage|v\.?\s*a\b|value\s*add\w*)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
-  if (mp) { o.mk = mp[1]; o.mku = 'pct'; if (wp) o.wast = wp[1]; }
-  else if (vg) { o.mk = vg[1]; o.mku = 'vag'; }
-  else if (wp) { o.mk = wp[1]; o.mku = 'pct'; }
+  // gold rate: the number on the "gold rate" line, never a "rate diff" line
+  const rl = lines.find(l => /gold\s*rate|rate\s*(?:per|\/)\s*g/i.test(l) && !/diff/i.test(l)) || lines.find(l => /\brate\b/i.test(l) && !/diff|gap|tax/i.test(l));
+  if (rl) { const n = nums(rl).map(Number).filter(v => v >= 1000 && v < 100000); if (n.length) o.rate = String(n[0]); }
+  // table bills: one item row with "22 KARAT  gross  net  VA(g)  value"
+  const header = lines.find(l => /gross/i.test(l) && /net/i.test(l)) || '';
+  const vaCol = /\bva\b|v\.a|value\s*add|wastage/i.test(header);
+  const itemRow = lines.find(l => /karat|\b\d{2}\s*kt?\b|\b916\b/i.test(l) && w3(l).length >= 2);
+  let product = 0;
+  if (itemRow) {
+    const w = w3(itemRow);
+    if (!o.gross) o.gross = w[0];
+    if (!o.net) o.net = w[1];
+    if (w.length >= 3 && (vaCol || +w[2] < +w[1])) { o.mk = w[2]; o.mku = 'vag'; }
+    const m = money(itemRow); if (m.length) product = +m[m.length - 1];
+  }
+  // stones listed in carats: weight = carats × 0.2 g, value = last amount on the row
+  let cts = 0, stv = 0;
+  for (const L of lines) if (/\(?\s*ct?s\s*\)?/i.test(L) && !/gst|cgst|sgst/i.test(L)) { const c = (L.match(/\b\d{1,3}\.\d{1,3}\b/) || [])[0]; const m = money(L); if (c) cts += +c; if (m.length && +m[m.length - 1] !== +c) stv += +m[m.length - 1]; }
+  if (cts > 0) { o.stonewt = String(Math.round(cts * 0.2 * 1000) / 1000); if (stv) o.stonech = String(Math.round(stv * 100) / 100); }
+  // labelled making / wastage
+  if (!o.mk) {
+    const vg = t.match(/(?:v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,3}\.\d{1,3})\s*[^\w\n%]{0,2}\s*(?:g|gm|gms|grams?)\b/i);
+    const mp = t.match(/(?:making|m\.?\s*c\b|labou?r)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
+    const wp = t.match(/(?:wastage|v\.?\s*a\b|value\s*add\w*)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
+    if (mp) { o.mk = mp[1]; o.mku = 'pct'; if (wp) o.wast = wp[1]; } else if (vg) { o.mk = vg[1]; o.mku = 'vag'; } else if (wp) { o.mk = wp[1]; o.mku = 'pct'; }
+  }
   o.goldbill = lineNum(/gold\s*value|metal\s*value|gold\s*amount/i);
-  o.stonech = lineNum(/stone\s*(?:value|charge|amount|price)/i);
+  if (!o.stonech) o.stonech = lineNum(/stone\s*(?:value|charge|amount|price)/i);
   o.hallmark = lineNum(/hallmark|huid\s*charge/i);
   o.cgst = lineNum(/c\s*g\s*s\s*t/i); o.sgst = lineNum(/s\s*g\s*s\s*t/i);
   o.disc = lineNum(/discount|disc\b/i);
-  o.totalbill = g(/(?:net\s*amount|grand\s*total|net\s*payable|amount\s*payable|total\s*amount|invoice\s*total|bill\s*amount)[^\d\n]{0,20}(\d{3,8}(?:\.\d{1,2})?)/i);
-  o.shop = (t.split(/\n/).map(s => s.trim()).find(s => /jewel|gold|ornament|jewell/i.test(s) && s.length < 40) || '').replace(/[^\w &.'-]/g, '').trim();
+  o.totalbill = lineNum(/net\s*amount|grand\s*total|net\s*payable|amount\s*payable|total\s*amount|invoice\s*total|bill\s*amount/i);
+  const taxable = +lineNum(/taxable/i) || 0;
+  if (o.net && o.rate) { const minP = +o.net * +o.rate * 0.95; if (!(product >= minP && product < minP * 2)) product = o.mku === 'vag' && o.mk ? Math.round((+o.net + +o.mk) * +o.rate * 100) / 100 : 0; }
+  // cross-checks that repair common reading slips
+  if (o.net && o.stonewt && cts > 0) o.gross = String(Math.round((+o.net + +o.stonewt) * 1000) / 1000);   // gross = gold + stones
+  if (taxable && product) { const d = Math.round((product + (+o.stonech || 0) - taxable) * 100) / 100; if (d > 0 && (!o.disc || !/\./.test(o.disc) || Math.abs(d - +o.disc) > 1)) o.disc = String(d); }
+  if (o.disc && !/\./.test(o.disc) && /00$/.test(o.disc) && o.disc.length >= 6) o.disc = o.disc.slice(0, -2) + '.' + o.disc.slice(-2);
+  if (taxable) { const half = Math.round(taxable * 0.015 * 100) / 100; for (const k of ['cgst', 'sgst']) if (!o[k] || Math.abs(+o[k] - half) > 1 && Math.abs(+o[k] - half) < half * 0.2) o[k] = String(half);
+    const tot = Math.round((taxable + +o.cgst + +o.sgst)); if (!o.totalbill || Math.abs(+o.totalbill - tot) <= 10) o.totalbill = String(tot); }
+  o._taxable = taxable; o._product = product;
+  o.shop = (lines.find(l => /jewel/i.test(l) && !/rate|cognizance|www|@|regd|cin\b|buying/i.test(l) && l.length < 40) || '').replace(/[^\w &.'-]/g, '').replace(/\s+/g, ' ').trim();
   return o;
 }
 async function onPhoto(e) {
@@ -435,10 +476,12 @@ async function onPhoto(e) {
     if (!worker) worker = await Tesseract.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') $('say').textContent = 'Reading your bill… ' + Math.round(m.progress * 100) + '%'; } });
     const { data } = await worker.recognize(c);
     const o = parseBill(data.text || ''), blank = { kt: '22', mku: 'pct' };
-    writeBill(Object.assign(blank, Object.fromEntries(Object.entries(o).filter(([, v]) => v))));
-    const got = Object.entries(o).filter(([k, v]) => v && !['kt', 'mku', 'shop'].includes(k)).length;
+    writeBill(Object.assign(blank, Object.fromEntries(Object.entries(o).filter(([k, v]) => v && !k.startsWith('_')))));
+    const got = Object.entries(o).filter(([k, v]) => v && !['kt', 'mku', 'shop'].includes(k) && !k.startsWith('_')).length;
+    let agree = '';
+    if (o._taxable) { const cc = calc(readBill()); agree = Math.abs(cc.taxable - o._taxable) <= 2 ? ` They match the bill's taxable amount (${rs(o._taxable)}), so the reading is consistent.` : ` They don't match the bill's taxable amount (${rs(o._taxable)}): one number was misread. Please check weights and VA.`; }
     const msg = $('readmsg'); msg.hidden = false; msg.className = 'msg' + (got >= 3 ? ' ok' : '');
-    msg.textContent = got ? `Read ${got} numbers. Check each one against the bill. Boxes left empty were not readable: fill them in.` : "Couldn't read this clearly. Type the numbers from the bill.";
+    msg.textContent = got ? `Read ${got} numbers.${agree} Check each one against the bill. Boxes left empty were not readable: fill them in.` : "Couldn't read this clearly. Type the numbers from the bill.";
   } catch (err) { const msg = $('readmsg'); msg.hidden = false; msg.className = 'msg'; msg.textContent = navigator.onLine ? "Couldn't read this photo. Type the numbers from the bill." : 'The reader needs internet the first time. Type the numbers from the bill.'; }
   $('scan').hidden = true; render();
 }
