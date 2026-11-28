@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gold Smart · know what you're really paying for</title>
+<meta name="description" content="Check your jewellery bill for hidden charges, compare two shops, and get your negotiation questions. Free, nothing uploaded.">
+<meta name="theme-color" content="#FAF8F3">
+<meta property="og:title" content="Gold Smart: check your jewellery bill before you pay">
+<meta property="og:description" content="Hidden charges, true price per gram, shop comparison and negotiation questions.">
+<link rel="icon" href="gold-smart.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="gold-smart.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #FAF8F3; --card: #FFFFFF; --ink: #222222; --soft: #66625A; --line: #E8E2D4; --gold: #B89146; --goldd: #8C6A28; --goldbg: #F5EDDB;
+  --green: #1E7B3C; --greenbg: #E5F3E9; --orange: #B45309; --orangebg: #FEF0DC; --red: #B91C1C; --redbg: #FDE5E5;
+  --shadow: 0 1px 2px rgba(34,34,34,.05), 0 10px 26px rgba(34,34,34,.07); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16.5px/1.5 'Sora', system-ui, sans-serif; -webkit-font-smoothing: antialiased; padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+button, input, select { font: inherit; color: inherit; }
+button, label.big, label.btn { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2563EB; outline-offset: 2px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: max(18px, env(safe-area-inset-top)) 16px 30px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.brand img { width: 38px; height: 38px; flex: none; }
+.brand b { font: 800 22px/1 'Sora', sans-serif; letter-spacing: -.02em; }
+.brand small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; margin-top: 3px; }
+h1 { margin: 18px 0 6px; font: 800 30px/1.08 'Sora', sans-serif; letter-spacing: -.03em; }
+h1 em { font-style: normal; color: var(--gold); }
+.sub { margin: 0; color: var(--soft); font-size: 15px; }
+h2 { margin: 22px 0 8px; font: 800 13px/1.2 'Sora', sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+.big { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; width: 100%; border-radius: 16px; border: 0; background: var(--ink); color: #fff; font: 800 17px/1.1 'Sora', sans-serif; text-align: center; }
+.big.gold { background: linear-gradient(135deg, #C9A257, #9A7330); color: #fff; }
+.big svg { width: 22px; height: 22px; flex: none; }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; padding: 6px 10px; width: 100%; border-radius: 13px; border: 1.5px solid var(--line); background: var(--card); font-weight: 700; font-size: 14.5px; line-height: 1.15; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stack { display: grid; gap: 8px; margin-top: 14px; }
+.file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.scan { margin-top: 12px; position: relative; border-radius: 16px; overflow: hidden; background: #111; min-height: 140px; }
+.scan img { display: block; width: 100%; max-height: 45vh; object-fit: contain; opacity: .9; }
+.scan .say { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(34,34,34,.9); color: #fff; border-radius: 12px; padding: 9px 12px; font-weight: 700; font-size: 14px; }
+.msg { margin-top: 12px; border-radius: 14px; padding: 11px 14px; font-weight: 600; font-size: 14px; background: var(--orangebg); color: #7A3A06; }
+.msg.ok { background: var(--greenbg); color: #145A2B; }
+.sample { margin-top: 12px; border-radius: 14px; padding: 10px 14px; background: var(--goldbg); color: var(--goldd); font-weight: 700; font-size: 13.5px; }
+/* form */
+.card { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px 10px; margin-top: 10px; }
+.card > .ct { font: 800 13px/1 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--goldd); padding: 14px 0 2px; }
+.f { padding: 9px 0; border-bottom: 1px dashed var(--line); min-width: 0; }
+.f:last-child { border-bottom: 0; }
+.f > label, .f > .lb { display: block; font-weight: 700; font-size: 14.5px; }
+.f small { display: block; color: var(--soft); font-size: 12px; font-weight: 600; margin-top: 1px; }
+.f input, .f select { margin-top: 6px; width: 100%; min-width: 0; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 11px; font-size: 16.5px; font-weight: 700; background: #FCFBF8; font-variant-numeric: tabular-nums; }
+.f input:focus, .f select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px var(--goldbg); }
+.f input.na { border-color: #E9B56A; background: #FFF8EC; }
+.g2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
+.g2 .f { border-bottom: 1px dashed var(--line); }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.pair select { width: auto; }
+.opt { color: var(--soft); font-weight: 600; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; }
+.seg span { display: block; text-align: center; padding: 9px 4px; border-radius: 12px; border: 1.5px solid var(--line); font-weight: 700; font-size: 14px; background: #FCFBF8; cursor: pointer; }
+.seg input:checked + span { border-color: var(--gold); background: var(--goldbg); color: var(--goldd); }
+.seg input:focus-visible + span { outline: 3px solid #2563EB; outline-offset: 2px; }
+/* report */
+.sum { margin-top: 18px; background: var(--ink); color: #fff; border-radius: 22px; padding: 18px 16px; }
+.sum .k { font-size: 13.5px; font-weight: 700; opacity: .8; }
+.sum .tot { font: 800 40px/1.05 'Sora', sans-serif; letter-spacing: -.03em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.sum .pg { margin-top: 6px; font-weight: 700; color: #E9D39C; }
+.split { display: grid; grid-template-columns: 136px 1fr; gap: 14px; align-items: center; margin-top: 14px; }
+.split svg { width: 136px; height: 136px; }
+.legend { display: grid; gap: 6px; font-size: 13.5px; }
+.legend div { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+.legend i { width: 12px; height: 12px; border-radius: 4px; }
+.legend b { font-variant-numeric: tabular-nums; }
+.plain { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); font-size: 15px; line-height: 1.55; }
+.plain b { color: #E9D39C; }
+.finds { display: grid; gap: 8px; }
+.fd { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; border-left: 7px solid var(--green); }
+.fd.orange { border-left-color: #E8891F; } .fd.red { border-left-color: var(--red); }
+.fd .tag { display: inline-block; font: 800 11px/1 'Sora', sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; background: var(--greenbg); color: var(--green); }
+.fd.orange .tag { background: var(--orangebg); color: var(--orange); } .fd.red .tag { background: var(--redbg); color: var(--red); }
+.fd h3 { margin: 8px 0 4px; font: 800 16.5px/1.25 'Sora', sans-serif; }
+.fd .amt { float: right; font-weight: 800; font-variant-numeric: tabular-nums; margin-left: 8px; }
+.fd.red .amt { color: var(--red); } .fd.orange .amt { color: var(--orange); }
+.fd p { margin: 4px 0 0; font-size: 14px; color: #3C3A36; }
+.fd .ask { margin-top: 8px; background: #FCFBF8; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 600; }
+.fd .ask b { color: var(--goldd); }
+.lines { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 4px 16px; }
+.ln { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+.ln:last-child { border-bottom: 0; }
+.ln span:last-child { font-weight: 800; font-variant-numeric: tabular-nums; }
+.ln.tot { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 800; }
+.ln small { display: block; color: var(--soft); font-size: 12px; font-weight: 600; }
+.note { margin-top: 16px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }
+.more { display: block; margin-top: 12px; text-align: center; color: var(--goldd); font-weight: 800; text-decoration: none; }
+/* compare */
+.ctable { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.cr { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 14px; align-items: center; }
+.cr:last-child { border-bottom: 0; }
+.cr span:not(:first-child) { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cr.hd { background: #F4EFE3; font-weight: 800; }
+.cr.hd span { text-align: right; } .cr.hd span:first-child { text-align: left; }
+.cr .lo { color: var(--green); } .cr .hi { color: var(--red); }
+.cr.key { background: #FBF7EC; font-weight: 800; }
+.verdict { margin-top: 12px; border-radius: 18px; padding: 14px 16px; background: var(--ink); color: #fff; }
+.verdict b { color: #E9D39C; }
+.verdict .big2 { font: 800 26px/1.15 'Sora', sans-serif; margin-bottom: 4px; }
+.warn { margin-top: 10px; border-radius: 14px; padding: 11px 14px; background: var(--orangebg); color: #7A3A06; font-weight: 600; font-size: 14px; }
+/* negotiate */
+.save { margin-top: 12px; border-radius: 22px; padding: 18px 16px; background: linear-gradient(135deg, #2B2B2B, #151515); color: #fff; text-align: center; }
+.save .k { font-weight: 700; opacity: .8; font-size: 14px; }
+.save .amt { font: 800 46px/1.05 'Sora', sans-serif; color: #E9D39C; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.save .from { margin-top: 6px; font-weight: 600; font-size: 14.5px; }
+.save .hyp { margin-top: 6px; font-size: 12px; opacity: .7; }
+.sl { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 16px; margin-top: 10px; }
+.sl .top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.sl .top b { font: 800 22px/1 'Sora', sans-serif; color: var(--goldd); font-variant-numeric: tabular-nums; }
+.sl small { display: block; color: var(--soft); font-size: 12.5px; font-weight: 600; }
+.sl input[type=range] { width: 100%; accent-color: var(--gold); margin: 10px 0 2px; }
+.qs { display: grid; gap: 8px; counter-reset: q; }
+.q { background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 11px 14px 11px 46px; position: relative; font-weight: 600; font-size: 15px; }
+.q::before { counter-increment: q; content: counter(q); position: absolute; left: 12px; top: 11px; width: 24px; height: 24px; border-radius: 50%; background: var(--goldbg); color: var(--goldd); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.q small { display: block; color: var(--soft); font-weight: 600; font-size: 12.5px; margin-top: 2px; }
+.empty { margin-top: 18px; background: var(--card); border-radius: 18px; box-shadow: var(--shadow); padding: 18px; text-align: center; }
+/* bottom tabs */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+.tabs .in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tabs button { border: 0; background: none; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-weight: 700; font-size: 12.5px; color: var(--soft); }
+.tabs button svg { width: 24px; height: 24px; }
+.tabs button.on { color: var(--goldd); background: var(--goldbg); }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; transition: .2s; pointer-events: none; z-index: 40; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="./"><img src="gold-smart.svg" alt="" width="38" height="38"><span><b>Gold Smart</b><small>Know what you're really paying for</small></span></a>
+
+  <!-- ============ TAB 1: CHECK BILL ============ -->
+  <section id="t-check">
+    <h1>Buying gold? <em>Check the bill</em> before you pay.</h1>
+    <p class="sub">Hidden charges, the true price per gram, and what to ask the jeweller. In seconds.</p>
+    <div class="stack">
+      <label class="big gold" for="cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Take a photo of the bill</label>
+      <input class="file" id="cam" type="file" accept="image/*" capture="environment">
+      <div class="row2">
+        <label class="btn" for="pick">Choose a photo</label>
+        <input class="file" id="pick" type="file" accept="image/*">
+        <button class="btn" id="trysample" type="button">Try a sample bill</button>
+      </div>
+    </div>
+    <div class="scan" id="scan" hidden><img id="shot" alt="Your bill"><div class="say" id="say">Reading…</div></div>
+    <div class="msg" id="readmsg" hidden></div>
+    <div class="sample" id="samplenote" hidden>This is a SAMPLE bill with planted problems, to show how the check works. Clear it and type your own.</div>
+
+    <div class="card" id="billform">
+      <div class="ct">The piece</div>
+      <div class="g2">
+        <div class="f"><label for="shop">Shop <span class="opt">(optional)</span></label><input id="shop" maxlength="30"></div>
+        <div class="f"><label for="item">Item <span class="opt">(optional)</span></label><input id="item" maxlength="30" placeholder="Chain, bangle…"></div>
+      </div>
+      <div class="f"><span class="lb">Purity</span>
+        <div class="seg" role="radiogroup" aria-label="Purity">
+          <label><input type="radio" name="kt" value="22" checked><span>22K</span></label>
+          <label><input type="radio" name="kt" value="18"><span>18K</span></label>
+          <label><input type="radio" name="kt" value="24"><span>24K</span></label>
+          <label><input type="radio" name="kt" value="14"><span>14K</span></label>
+        </div>
+      </div>
+      <div class="ct">Weight (grams)</div>
+      <div class="g2">
+        <div class="f"><label for="gross">Gross weight</label><small>Gold + stones</small><input id="gross" type="number" inputmode="decimal" step="0.001" min="0"></div>
+        <div class="f"><label for="stonewt">Stone weight</label><small>If any</small><input id="stonewt" type="number" inputmode="decimal" step="0.001" min="0"></div>
+      </div>
+      <div class="f"><label for="net">Net gold weight</label><small>Gold only. This is what the gold rate should apply to.</small><input id="net" type="number" inputmode="decimal" step="0.001" min="0"></div>
+      <div class="ct">Rates and charges</div>
+      <div class="g2">
+        <div class="f"><label for="rate">Gold rate on bill</label><small>₹ per gram</small><input id="rate" type="number" inputmode="decimal" step="1" min="0"></div>
+        <div class="f"><label for="mkt">Today's rate <span class="opt">(opt.)</span></label><small>Board / paper rate</small><input id="mkt" type="number" inputmode="decimal" step="1" min="0"></div>
+      </div>
+      <div class="f"><label for="mk">Making charges</label>
+        <div class="pair"><input id="mk" type="number" inputmode="decimal" step="0.01" min="0">
+          <select id="mku" aria-label="How making is charged"><option value="pct">% of gold</option><option value="pg">₹ per gram</option><option value="fixed">₹ fixed</option><option value="vag">VA in grams</option></select></div>
+      </div>
+      <div class="f"><label for="wast">Wastage / VA % <span class="opt">(only if charged on top of making)</span></label><input id="wast" type="number" inputmode="decimal" step="0.01" min="0"></div>
+      <div class="g2">
+        <div class="f"><label for="stonech">Stone charges ₹</label><input id="stonech" type="number" inputmode="decimal" step="1" min="0"></div>
+        <div class="f"><label for="hallmark">Hallmark ₹</label><input id="hallmark" type="number" inputmode="decimal" step="1" min="0"></div>
+        <div class="f"><label for="other">Other charges ₹</label><input id="other" type="number" inputmode="decimal" step="1" min="0"></div>
+        <div class="f"><label for="disc">Discount ₹</label><input id="disc" type="number" inputmode="decimal" step="1" min="0"></div>
+      </div>
+      <div class="ct">What the bill says <span class="opt" style="text-transform:none;letter-spacing:0">(optional, for checking)</span></div>
+      <div class="g2">
+        <div class="f"><label for="goldbill">Gold value ₹</label><input id="goldbill" type="number" inputmode="decimal" step="1" min="0"></div>
+        <div class="f"><label for="totalbill">Total ₹</label><input id="totalbill" type="number" inputmode="decimal" step="1" min="0"></div>
+        <div class="f"><label for="cgst">CGST ₹</label><input id="cgst" type="number" inputmode="decimal" step="0.01" min="0"></div>
+        <div class="f"><label for="sgst">SGST ₹</label><input id="sgst" type="number" inputmode="decimal" step="0.01" min="0"></div>
+      </div>
+      <div class="stack" style="margin:10px 0 4px"><button class="btn" id="clear" type="button">Clear everything</button></div>
+    </div>
+
+    <div id="report" hidden>
+      <div class="sum">
+        <div class="k" id="sumk">You pay</div>
+        <div class="tot" id="sumtot"></div>
+        <div class="pg" id="sumpg"></div>
+        <div class="split"><svg id="donut" viewBox="0 0 136 136"></svg><div class="legend" id="legend"></div></div>
+        <div class="plain" id="plain"></div>
+      </div>
+      <h2>What we checked</h2>
+      <div class="finds" id="finds"></div>
+      <h2>Full breakdown</h2>
+      <div class="lines" id="lines"></div>
+      <div class="stack"><button class="big gold" id="tonego" type="button">Open my negotiation kit →</button></div>
+    </div>
+    <p class="note">All maths is done on your phone with fixed formulas. GST on jewellery is 3% (CGST 1.5% + SGST 1.5%). A finding is a reason to ask, not proof of wrongdoing: making and wastage are normal charges. Your photo is read on your phone. Nothing is uploaded.</p>
+  </section>
+
+  <!-- ============ TAB 2: COMPARE ============ -->
+  <section id="t-compare" hidden>
+    <h1>Which shop is <em>really</em> cheaper?</h1>
+    <p class="sub">Put in two quotes for the same piece. We compare the true price per gram of gold, after making, wastage and GST.</p>
+    <div id="cforms"></div>
+    <div id="cresult" hidden>
+      <h2>Side by side</h2>
+      <div class="ctable" id="ctable"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="warn" id="cwarn" hidden></div>
+    </div>
+    <p class="note">Effective price per gram = everything you pay ÷ net gold weight. It is the fairest single number to compare shops on.</p>
+  </section>
+
+  <!-- ============ TAB 3: NEGOTIATE ============ -->
+  <section id="t-nego" hidden>
+    <h1>What should I <em>say</em> to the jeweller?</h1>
+    <p class="sub">See what a lower making charge saves you, and the exact questions to ask for your bill.</p>
+    <div class="empty" id="negoempty"><b>Fill your bill first.</b><p class="sub" style="margin-top:6px">Your negotiation kit is built from your own bill.</p><div class="stack"><button class="big" id="goCheck" type="button">Check my bill</button><button class="btn" id="goSample" type="button">Use the sample bill</button></div></div>
+    <div id="negobox" hidden>
+      <div class="save"><div class="k">You could save</div><div class="amt" id="savamt"></div><div class="from" id="savfrom"></div><div class="hyp">Possible savings if the shop agrees. Not guaranteed. Detailed designs can carry higher making.</div></div>
+      <div class="sl"><div class="top"><span>Making charge</span><b id="mkv"></b></div><small id="mkn"></small><input type="range" id="mkr" min="0" max="30" step="0.5"></div>
+      <div class="sl" id="wbox"><div class="top"><span>Wastage / VA on top</span><b id="wv"></b></div><small>Ask for this to be dropped or folded into making.</small><input type="range" id="wr" min="0" max="20" step="0.5"></div>
+      <h2>Ask these at the counter</h2>
+      <div class="qs" id="qs"></div>
+      <div class="stack">
+        <button class="big gold" id="wa" type="button">Send these questions on WhatsApp</button>
+        <button class="btn" id="copyq" type="button">Copy the questions</button>
+      </div>
+    </div>
+  </section>
+
+  <a class="more" href="./">More free apps →</a>
+</div>
+
+<nav class="tabs" aria-label="Sections"><div class="in">
+  <button type="button" data-t="check" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Check bill</button>
+  <button type="button" data-t="compare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h4M15 7h4M3 15l3-8 3 8a3 3 0 0 1-6 0zM15 15l3-8 3 8a3 3 0 0 1-6 0z"/></svg>Compare shops</button>
+  <button type="button" data-t="nego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>Negotiate</button>
+</div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const r2 = n => Math.round((n + Number.EPSILON) * 100) / 100;
+const rs = n => (n < 0 ? '− ' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+const num = v => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+const has = v => String(v ?? '').trim() !== '';
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2000); }
+const GST_RATE = 0.03;   // finished gold jewellery: 3% (CGST 1.5% + SGST 1.5%)
+
+/* =================== CALCULATION ENGINE (no AI) =================== */
+function calc(q) {
+  const net = num(q.net), rate = num(q.rate);
+  const gold = r2(net * rate);
+  const mkv = num(q.mk);
+  const making = r2(q.mku === 'pct' ? gold * mkv / 100 : q.mku === 'pg' ? net * mkv : q.mku === 'vag' ? mkv * rate : mkv);
+  const wastage = r2(gold * num(q.wast) / 100);
+  const stones = num(q.stonech), hallmark = num(q.hallmark), other = num(q.other), disc = num(q.disc);
+  const taxable = r2(gold + making + wastage + stones + hallmark + other - disc);
+  const gstExp = r2(taxable * GST_RATE);
+  const billGst = has(q.cgst) || has(q.sgst) ? r2(num(q.cgst) + num(q.sgst)) : null;
+  const gst = billGst ?? gstExp;
+  const total = r2(taxable + gst);
+  return { net, rate, gold, making, wastage, stones, hallmark, other, disc, taxable, gstExp, billGst, gst, total,
+    perGram: net > 0 ? r2(total / net) : 0, nonGold: r2(total - gold), mkPct: gold > 0 ? (making + wastage) / gold * 100 : 0 };
+}
+
+/* =================== HIDDEN CHARGE CHECK (rules) =================== */
+function check(q, c) {
+  const F = [], add = (level, title, why, amount, ask) => F.push({ level, title, why, amount, ask });
+  const gross = num(q.gross), stoneWt = num(q.stonewt), net = c.net, rate = c.rate;
+  const tol = v => Math.max(50, Math.abs(v) * 0.003);
+  if (!(net > 0)) add('orange', 'Net gold weight is missing', 'Without it nobody can check whether you are charged for gold or for stones.', null, 'What is the net gold weight, without stones?');
+  if (!(rate > 0)) add('orange', 'Gold rate is missing', 'The gold rate per gram should be printed on every bill.', null, 'Which gold rate per gram are you using today?');
+  if (!(net > 0 && rate > 0)) return F;
+  // weights
+  if (gross > 0 && stoneWt > 0 && Math.abs(gross - stoneWt - net) > 0.02)
+    add('orange', "The weights don't add up", `Gross ${gross} g − stones ${stoneWt} g = ${r2(gross - stoneWt)} g, but net gold says ${net} g.`, r2((gross - stoneWt - net) * rate), 'Can you weigh it again and show me gross, stone and net weight?');
+  // gold value on gross weight
+  const gb = num(q.goldbill);
+  if (has(q.goldbill)) {
+    if (gross > net && Math.abs(gb - gross * rate) <= tol(gb)) add('red', 'Gold rate applied to gross weight', `The bill's gold value matches ${gross} g × rate, which includes ${r2(gross - net)} g of stones charged at the gold price.`, r2((gross - net) * rate), 'Please charge the gold rate only on the net gold weight.');
+    else if (Math.abs(gb - c.gold) > tol(gb)) add('red', 'Gold value does not match', `Net ${net} g × ${rs(rate)} = ${rs(c.gold)}, but the bill shows ${rs(gb)}.`, r2(gb - c.gold), 'How did you calculate the gold value?');
+    else add('green', 'Gold value is correct', `Net ${net} g × ${rs(rate)} = ${rs(c.gold)}, as on the bill.`, null, null);
+  } else if (gross > net) add('orange', 'Check which weight the rate is on', `There are ${r2(gross - net)} g of non-gold material. The gold rate should apply to ${net} g only.`, r2((gross - net) * rate), 'Is the gold rate applied to the net weight or the gross weight?');
+  // stones charged at gold rate without explanation
+  if (stoneWt > 0 && num(q.stonech) === 0 && !F.some(f => f.level === 'red' && /gross/.test(f.title)) && !(has(q.goldbill) && Math.abs(gb - c.gold) <= tol(gb)))
+    add('orange', 'Stones: how are they charged?', `There are ${stoneWt} g of stones but no separate stone charge. Make sure they are not priced as gold.`, r2(stoneWt * rate), 'How are the stones priced? Are they excluded from the gold weight?');
+  // making and wastage both
+  if (num(q.mk) > 0 && num(q.wast) > 0)
+    add('orange', 'Making AND wastage both charged', `You pay ${rs(c.making)} making plus ${rs(c.wastage)} wastage. Many shops charge one combined VA. Together they are ${r2(c.mkPct).toFixed(1)}% of the gold value.`, c.wastage, 'Why are making and wastage charged separately? Can you combine them into one?');
+  // making level
+  if (c.mkPct > 18) add('orange', 'Making + wastage is high', `${c.mkPct.toFixed(1)}% of the gold value. Plain designs are usually lower; detailed or antique work can be higher.`, null, 'Can you reduce the making charge for this design?');
+  else if (c.mkPct > 0 && !(num(q.mk) > 0 && num(q.wast) > 0)) add('green', 'Making charge looks normal', `${c.mkPct.toFixed(1)}% of the gold value. Still worth asking for a little less.`, null, null);
+  // GST
+  if (c.billGst !== null) {
+    const cg = num(q.cgst), sg = num(q.sgst), half = r2(c.taxable * GST_RATE / 2);
+    if (Math.abs(c.billGst - c.gstExp) > Math.max(10, c.gstExp * 0.01)) add('red', 'GST is not 3%', `3% of ${rs(c.taxable)} is ${rs(c.gstExp)}, but the bill charges ${rs(c.billGst)}.`, r2(c.billGst - c.gstExp), 'GST on jewellery is 3%. How did you calculate this GST?');
+    else if (has(q.cgst) && has(q.sgst) && Math.abs(cg - sg) > 2) add('orange', 'CGST and SGST differ', `Each should be 1.5%, about ${rs(half)}. The bill shows ${rs(cg)} and ${rs(sg)}.`, null, 'Why are CGST and SGST different?');
+    else add('green', 'GST is correct', `3% of ${rs(c.taxable)} = ${rs(c.gstExp)}.`, null, null);
+  }
+  // unexplained other charges
+  if (num(q.other) > 0) add('orange', 'Other charges need a reason', `${rs(num(q.other))} is listed without a clear name.`, num(q.other), 'What exactly is this extra charge for? Can it be removed?');
+  // rate vs today
+  const mkt = num(q.mkt);
+  if (mkt > 0 && rate > mkt * 1.005) add('orange', "Gold rate is above today's rate", `The bill uses ${rs(rate)}/g; today's rate is ${rs(mkt)}/g.`, r2((rate - mkt) * net), "Can you match today's board rate?");
+  else if (mkt > 0) add('green', "Gold rate matches today's rate", `${rs(rate)}/g.`, null, null);
+  // total
+  if (has(q.totalbill)) {
+    const tb = num(q.totalbill), d = r2(tb - c.total);
+    if (d > tol(tb)) add('red', 'Bill total is higher than it should be', `Everything on the bill adds up to ${rs(c.total)}, but the total says ${rs(tb)}.`, d, `The items add up to ${rs(c.total)}. What is the extra ${rs(d)} for?`);
+    else if (d < -tol(tb)) add('green', 'Bill total is lower than our sum', `The bill says ${rs(tb)}, ${rs(-d)} less than the items add up to: maybe a rounding or an extra discount.`, null, null);
+    else add('green', 'Bill total adds up', `Gold + charges − discount + GST = ${rs(c.total)}.`, null, null);
+  }
+  if (!has(q.kt)) add('orange', 'Purity not mentioned', 'The bill should show 22K / 916 or 18K / 750.', null, 'Can you write the purity and HUID on the bill?');
+  const order = { red: 0, orange: 1, green: 2 };
+  return F.sort((a, b) => order[a.level] - order[b.level]);
+}
+
+/* =================== FORM STATE =================== */
+const FIELDS = ['shop', 'item', 'gross', 'stonewt', 'net', 'rate', 'mkt', 'mk', 'mku', 'wast', 'stonech', 'hallmark', 'other', 'disc', 'goldbill', 'totalbill', 'cgst', 'sgst'];
+function readBill() { const q = {}; for (const k of FIELDS) q[k] = $(k).value; q.kt = document.querySelector('input[name=kt]:checked').value; return q; }
+function writeBill(q) { for (const k of FIELDS) $(k).value = q[k] ?? (k === 'mku' ? 'pct' : ''); const r = document.querySelector(`input[name=kt][value="${q.kt || 22}"]`); if (r) r.checked = true; }
+function persist() { try { localStorage.setItem('gs-bill', JSON.stringify(readBill())); } catch (e) {} }
+
+const SAMPLE = { shop: 'Sample Jewellers', item: 'Necklace', kt: '22', gross: '12.400', stonewt: '2.400', net: '10.000', rate: '10000', mkt: '9950', mk: '15', mku: 'pct', wast: '5', stonech: '', hallmark: '45', other: '1500', disc: '', goldbill: '124000', totalbill: '154500', cgst: '2186.18', sgst: '2186.18' };
+
+/* =================== REPORT =================== */
+const SEG = [['Gold', '#B89146'], ['Making + wastage', '#E8891F'], ['Stones & other', '#7C6F5A'], ['GST', '#5B6B82']];
+function donut(parts) {
+  const tot = parts.reduce((a, b) => a + Math.max(0, b), 0) || 1, R = 52, C = 2 * Math.PI * R; let off = 0, s = `<circle cx="68" cy="68" r="${R}" fill="none" stroke="#3A3A3A" stroke-width="22"/>`;
+  parts.forEach((v, i) => { const len = Math.max(0, v) / tot * C; if (len > 0) s += `<circle cx="68" cy="68" r="${R}" fill="none" stroke="${SEG[i][1]}" stroke-width="22" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 68 68)"/>`; off += len; });
+  return s + `<text x="68" y="64" text-anchor="middle" font-family="Sora" font-weight="800" font-size="17" fill="#fff">${Math.round(parts[0] / tot * 100)}%</text><text x="68" y="82" text-anchor="middle" font-family="Sora" font-weight="700" font-size="10" fill="#bbb">is gold</text>`;
+}
+let lastBill = null;
+function render() {
+  const q = readBill(); persist();
+  const c = calc(q);
+  ['net', 'rate'].forEach(k => $(k).classList.toggle('na', !has(q[k]) && (has(q.gross) || has(q.mk) || has(q.totalbill))));
+  if (!(c.net > 0 && c.rate > 0)) { $('report').hidden = true; lastBill = null; return; }
+  const F = check(q, c);
+  lastBill = { q, c, F };
+  $('sumk').textContent = (q.item ? q.item + ': ' : '') + 'you pay';
+  $('sumtot').textContent = rs(c.total);
+  $('sumpg').textContent = `${rs(c.perGram)} per gram of gold · gold alone is ${rs(c.rate)}/g`;
+  const parts = [c.gold, c.making + c.wastage, c.stones + c.hallmark + c.other - c.disc, c.gst];
+  $('donut').innerHTML = donut(parts);
+  $('legend').innerHTML = SEG.map(([n, col], i) => `<div><i style="background:${col}"></i><span>${n}</span><b>${rs(parts[i])}</b></div>`).join('');
+  const mw = c.making + c.wastage;
+  $('plain').innerHTML = `Out of your <b>${rs(c.total)}</b> bill, <b>${rs(c.gold)}</b> is the gold. You pay <b>${rs(mw)}</b> for making${c.wastage ? ' and wastage' : ''}` +
+    (c.stones + c.hallmark + c.other > 0 ? `, <b>${rs(c.stones + c.hallmark + c.other)}</b> for stones and other charges` : '') + ` and <b>${rs(c.gst)}</b> GST.` +
+    (c.disc ? ` Your discount is ${rs(c.disc)}.` : '') + ` That is <b>${rs(c.nonGold)}</b> on top of the gold value.`;
+  $('finds').innerHTML = F.map(f => `<div class="fd ${f.level}"><span class="tag">${f.level === 'red' ? 'Calculation mismatch' : f.level === 'orange' ? 'Needs clarification' : 'Verified'}</span>` +
+    `<h3>${f.amount ? `<span class="amt">${rs(f.amount)}</span>` : ''}${f.title}</h3><p>${f.why}</p>${f.ask ? `<div class="ask"><b>Ask:</b> “${f.ask}”</div>` : ''}</div>`).join('') || '<div class="fd"><span class="tag">Verified</span><h3>Nothing unusual found</h3><p>Add the bill\'s own totals and GST to check more.</p></div>';
+  const L = [['Gold value', `${c.net} g × ${rs(c.rate)}`, c.gold], ['Making charges', c.mkPct ? `${(c.making / c.gold * 100).toFixed(1)}% of gold` : '', c.making], ['Wastage / VA', num(q.wast) ? q.wast + '% of gold' : '', c.wastage], ['Stone charges', '', c.stones], ['Hallmark', '', c.hallmark], ['Other charges', '', c.other], ['Discount', '', -c.disc], ['GST', c.billGst !== null ? 'as on the bill' : '3% of ' + rs(c.taxable), c.gst]].filter(x => x[2]);
+  $('lines').innerHTML = L.map(([a, s, v]) => `<div class="ln"><span>${a}${s ? `<small>${s}</small>` : ''}</span><span>${rs(v)}</span></div>`).join('') + `<div class="ln tot"><span>Should come to</span><span>${rs(c.total)}</span></div>` + (has(q.totalbill) ? `<div class="ln"><span>Bill says</span><span>${rs(num(q.totalbill))}</span></div>` : '');
+  $('report').hidden = false;
+}
+document.querySelectorAll('#billform input, #billform select').forEach(el => el.addEventListener('input', () => { $('samplenote').hidden = true; render(); }));
+$('trysample').onclick = () => { writeBill(SAMPLE); $('samplenote').hidden = false; $('readmsg').hidden = true; render(); $('report').scrollIntoView({ behavior: 'smooth' }); };
+$('clear').onclick = () => { writeBill({}); $('samplenote').hidden = true; $('readmsg').hidden = true; render(); window.scrollTo(0, 0); };
+$('tonego').onclick = () => tab('nego');
+
+/* =================== PHOTO READING (on the phone) =================== */
+let worker = null;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('script')); document.head.appendChild(s); }); }
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; }); }
+async function prep(url) {
+  const img = await loadImg(url), long = Math.max(img.naturalWidth, img.naturalHeight), k = long > 2200 ? 2200 / long : long < 1000 ? 1000 / long : 1;
+  const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data; let lo = 255, hi = 0;
+  for (let i = 0; i < p.length; i += 4) { const g = (p[i] * 299 + p[i + 1] * 587 + p[i + 2] * 114) / 1000; p[i] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
+  const span = Math.max(1, hi - lo); for (let i = 0; i < p.length; i += 4) { const g = (p[i] - lo) * 255 / span; p[i] = p[i + 1] = p[i + 2] = g; }
+  x.putImageData(d, 0, 0); return c;
+}
+function parseBill(raw) {
+  const t = raw.replace(/(\d),(?=\d{2,3}\b)/g, '$1'), o = {};
+  const g = re => { const m = t.match(re); return m ? m[1] : ''; };
+  const lineNum = re => { const L = t.split(/\n/).find(l => re.test(l)); if (!L) return ''; const n = (L.replace(/\d+(?:\.\d+)?\s*%/g, '').match(/\d{1,7}(?:\.\d{1,2})?/g) || []); return n.length ? n[n.length - 1] : ''; };
+  o.kt = /\b18\s*k|\b750\b/i.test(t) ? '18' : /\b24\s*k|\b999\b/i.test(t) ? '24' : /\b14\s*k|\b585\b/i.test(t) ? '14' : /\b22\s*k|\b916\b/i.test(t) ? '22' : '';
+  o.gross = g(/(?:gross\s*w(?:eigh)?t|g\.?\s*wt)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
+  o.net = g(/(?:net\s*w(?:eigh)?t|n\.?\s*wt|net\s*gold)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
+  o.stonewt = g(/(?:stone\s*w(?:eigh)?t|st\.?\s*wt|less\s*wt)[^\d\n]{0,15}(\d{1,4}\.\d{1,3})/i);
+  o.rate = g(/(?:gold\s*rate|rate\s*(?:per|\/)\s*g(?:ra)?m?|rate)[^\d\n]{0,20}(\d{4,5}(?:\.\d{1,2})?)/i);
+  const vg = t.match(/(?:v\.?\s*a\b|value\s*add\w*|wastage)[^\d\n]{0,15}(\d{1,3}\.\d{1,3})\s*[^\w\n%]{0,2}\s*(?:g|gm|gms|grams?)\b/i);
+  const mp = t.match(/(?:making|m\.?\s*c\b|labou?r)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
+  const wp = t.match(/(?:wastage|v\.?\s*a\b|value\s*add\w*)[^\d\n]{0,15}(\d{1,2}(?:\.\d{1,2})?)\s*%/i);
+  if (mp) { o.mk = mp[1]; o.mku = 'pct'; if (wp) o.wast = wp[1]; }
+  else if (vg) { o.mk = vg[1]; o.mku = 'vag'; }
+  else if (wp) { o.mk = wp[1]; o.mku = 'pct'; }
+  o.goldbill = lineNum(/gold\s*value|metal\s*value|gold\s*amount/i);
+  o.stonech = lineNum(/stone\s*(?:value|charge|amount|price)/i);
+  o.hallmark = lineNum(/hallmark|huid\s*charge/i);
+  o.cgst = lineNum(/c\s*g\s*s\s*t/i); o.sgst = lineNum(/s\s*g\s*s\s*t/i);
+  o.disc = lineNum(/discount|disc\b/i);
+  o.totalbill = g(/(?:net\s*amount|grand\s*total|net\s*payable|amount\s*payable|total\s*amount|invoice\s*total|bill\s*amount)[^\d\n]{0,20}(\d{3,8}(?:\.\d{1,2})?)/i);
+  o.shop = (t.split(/\n/).map(s => s.trim()).find(s => /jewel|gold|ornament|jewell/i.test(s) && s.length < 40) || '').replace(/[^\w &.'-]/g, '').trim();
+  return o;
+}
+async function onPhoto(e) {
+  const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+  if (!/^image\//.test(f.type) || f.size > 15e6) { toast('Please choose a photo under 15 MB.'); return; }
+  const url = URL.createObjectURL(f);
+  $('shot').src = url; $('scan').hidden = false; $('readmsg').hidden = true; $('samplenote').hidden = true; $('say').textContent = 'Getting the reader ready…';
+  try {
+    const c = await prep(url);
+    if (!window.Tesseract) await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    if (!worker) worker = await Tesseract.createWorker('eng', 1, { logger: m => { if (m.status === 'recognizing text') $('say').textContent = 'Reading your bill… ' + Math.round(m.progress * 100) + '%'; } });
+    const { data } = await worker.recognize(c);
+    const o = parseBill(data.text || ''), blank = { kt: '22', mku: 'pct' };
+    writeBill(Object.assign(blank, Object.fromEntries(Object.entries(o).filter(([, v]) => v))));
+    const got = Object.entries(o).filter(([k, v]) => v && !['kt', 'mku', 'shop'].includes(k)).length;
+    const msg = $('readmsg'); msg.hidden = false; msg.className = 'msg' + (got >= 3 ? ' ok' : '');
+    msg.textContent = got ? `Read ${got} numbers. Check each one against the bill. Boxes left empty were not readable: fill them in.` : "Couldn't read this clearly. Type the numbers from the bill.";
+  } catch (err) { const msg = $('readmsg'); msg.hidden = false; msg.className = 'msg'; msg.textContent = navigator.onLine ? "Couldn't read this photo. Type the numbers from the bill." : 'The reader needs internet the first time. Type the numbers from the bill.'; }
+  $('scan').hidden = true; render();
+}
+for (const id of ['cam', 'pick']) $(id).addEventListener('change', onPhoto);
+
+/* =================== COMPARE TWO SHOPS =================== */
+const CF = [['shop', 'Shop name', 'text'], ['net', 'Net gold weight (g)', 'number'], ['rate', 'Gold rate ₹/g', 'number'], ['mk', 'Making', 'number'], ['wast', 'Wastage / VA %', 'number'], ['stonech', 'Stones ₹', 'number'], ['other', 'Other ₹', 'number'], ['disc', 'Discount ₹', 'number']];
+$('cforms').innerHTML = ['A', 'B'].map(s => `<div class="card" data-s="${s}"><div class="ct">Shop ${s}</div>
+  <div class="f"><span class="lb">Purity</span><div class="seg">${['22', '18', '24', '14'].map((k, i) => `<label><input type="radio" name="kt${s}" value="${k}"${i ? '' : ' checked'}><span>${k}K</span></label>`).join('')}</div></div>
+  <div class="g2">${CF.map(([k, l, t]) => k === 'mk' ? `<div class="f"><label for="${s}-mk">Making</label><div class="pair"><input id="${s}-mk" type="number" inputmode="decimal" step="0.01"><select id="${s}-mku" aria-label="Making unit"><option value="pct">%</option><option value="pg">₹/g</option><option value="fixed">₹</option><option value="vag">VA g</option></select></div></div>`
+    : `<div class="f"><label for="${s}-${k}">${l}</label><input id="${s}-${k}" type="${t}" ${t === 'number' ? 'inputmode="decimal" step="any"' : 'maxlength="24"'}></div>`).join('')}</div>
+  ${s === 'A' ? '<div class="stack" style="margin:8px 0 6px"><button class="btn" id="fromBill" type="button">Fill from the bill I checked</button></div>' : ''}</div>`).join('');
+function readShop(s) { const q = { kt: document.querySelector(`input[name=kt${s}]:checked`).value, mku: $(s + '-mku').value }; for (const [k] of CF) q[k] = $(s + '-' + k).value; return q; }
+function compare() {
+  const A = readShop('A'), B = readShop('B');
+  try { localStorage.setItem('gs-cmp', JSON.stringify({ A, B })); } catch (e) {}
+  const a = calc(A), b = calc(B);
+  if (!(a.net > 0 && a.rate > 0 && b.net > 0 && b.rate > 0)) { $('cresult').hidden = true; return; }
+  const nA = A.shop || 'Shop A', nB = B.shop || 'Shop B';
+  const rows = [['Purity', A.kt + 'K', B.kt + 'K', null], ['Net gold', a.net + ' g', b.net + ' g', null], ['Gold rate', rs(a.rate), rs(b.rate), [a.rate, b.rate]], ['Gold value', rs(a.gold), rs(b.gold), null],
+    ['Making', rs(a.making), rs(b.making), [a.making, b.making]], ['Wastage', rs(a.wastage), rs(b.wastage), [a.wastage, b.wastage]], ['Stones + other', rs(a.stones + a.other), rs(b.stones + b.other), [a.stones + a.other, b.stones + b.other]],
+    ['Discount', rs(a.disc), rs(b.disc), null], ['GST 3%', rs(a.gst), rs(b.gst), null], ['You pay', rs(a.total), rs(b.total), [a.total, b.total]], ['Per gram of gold', rs(a.perGram), rs(b.perGram), [a.perGram, b.perGram], 'key']];
+  $('ctable').innerHTML = `<div class="cr hd"><span></span><span>${nA.replace(/[<>&]/g, '')}</span><span>${nB.replace(/[<>&]/g, '')}</span></div>` +
+    rows.map(([l, x, y, v, cls]) => { const lo = v && v[0] !== v[1] ? (v[0] < v[1] ? 0 : 1) : -1; return `<div class="cr ${cls || ''}"><span>${l}</span><span class="${lo === 0 ? 'lo' : lo === 1 ? 'hi' : ''}">${x}</span><span class="${lo === 1 ? 'lo' : lo === 0 ? 'hi' : ''}">${y}</span></div>`; }).join('');
+  const same = A.kt === B.kt && Math.abs(a.net - b.net) / Math.max(a.net, b.net) <= 0.02;
+  const cheap = a.perGram <= b.perGram ? 'A' : 'B', [cn, cc, ec] = cheap === 'A' ? [nA, a, b] : [nB, b, a];
+  const perG = r2(Math.abs(a.perGram - b.perGram)), onPiece = r2(perG * cc.net);
+  const why = [];
+  if (Math.abs(ec.rate - cc.rate) > 0.5) why.push(`gold rate ${rs(Math.abs(ec.rate - cc.rate))}/g ${ec.rate > cc.rate ? 'higher' : 'lower'} at the other shop`);
+  const mkA = (ec.making + ec.wastage) / ec.gold * 100, mkB = (cc.making + cc.wastage) / cc.gold * 100;
+  if (Math.abs(mkA - mkB) > 0.3) why.push(`making + wastage ${mkB.toFixed(1)}% here vs ${mkA.toFixed(1)}%`);
+  if (Math.abs((ec.stones + ec.other - ec.disc) - (cc.stones + cc.other - cc.disc)) > 50) why.push('different extra charges and discounts');
+  $('verdict').innerHTML = perG < 1 ? `<div class="big2">Both cost the same per gram</div>${rs(a.perGram)} per gram of gold at both shops.`
+    : `<div class="big2"><b>${cn.replace(/[<>&]/g, '')}</b> is cheaper</div>by <b>${rs(perG)}</b> per gram of gold` + (same ? `, about <b>${rs(onPiece)}</b> on this piece` : '') + `.${why.length ? ' Why: ' + why.join('; ') + '.' : ''}`;
+  const w = []; if (A.kt !== B.kt) w.push(`different purity (${A.kt}K vs ${B.kt}K)`); if (!same && A.kt === B.kt) w.push(`different weights (${a.net} g vs ${b.net} g)`);
+  $('cwarn').hidden = !w.length; $('cwarn').textContent = w.length ? `Not a like-for-like comparison: ${w.join(' and ')}. Compare the same piece, purity and design for a fair answer. Stone quality and design also change the price.` : '';
+  $('cresult').hidden = false;
+}
+document.querySelectorAll('#cforms input, #cforms select').forEach(el => el.addEventListener('input', compare));
+$('fromBill').onclick = () => {
+  const q = readBill(); if (!has(q.net)) { toast('Check a bill first.'); return; }
+  for (const [k] of CF) $('A-' + k).value = q[k] || ''; $('A-mku').value = q.mku; const r = document.querySelector(`input[name=ktA][value="${q.kt}"]`); if (r) r.checked = true; compare();
+};
+
+/* =================== NEGOTIATION KIT =================== */
+function questions(q, c, F) {
+  const Q = [];
+  F.filter(f => f.ask && f.level !== 'green').forEach(f => Q.push([f.ask, f.amount ? `About ${rs(f.amount)} on this bill` : '']));
+  const std = [['Is the making charge calculated on the net gold weight?', ''], ['Can you reduce the making charge on this design?', c.mkPct ? `Now ${c.mkPct.toFixed(1)}% of the gold value` : ''],
+    ['What will you deduct if I sell or exchange this later?', 'Making and GST usually do not come back'], ['Please give me an itemised bill with HUID, purity, gross, stone and net weight.', '']];
+  for (const s of std) if (!Q.some(x => x[0] === s[0])) Q.push(s);
+  return Q.slice(0, 8);
+}
+function nego() {
+  if (!lastBill) { $('negoempty').hidden = false; $('negobox').hidden = true; return; }
+  $('negoempty').hidden = true; $('negobox').hidden = false;
+  const { q, c, F } = lastBill;
+  const curMk = c.gold ? c.making / c.gold * 100 : 0, curW = num(q.wast);
+  if (!$('mkr').dataset.ready) { $('mkr').value = Math.min(30, r2(curMk)); $('wr').value = Math.min(20, curW); $('mkr').dataset.ready = 1; }
+  const tMk = +$('mkr').value, tW = +$('wr').value;
+  const nq = Object.assign({}, q, { mk: String(tMk), mku: 'pct', wast: String(tW), other: q.other, cgst: '', sgst: '' });
+  const n = calc(nq), base = calc(Object.assign({}, q, { cgst: '', sgst: '' }));
+  const save = r2(base.total - n.total);
+  $('mkv').textContent = tMk + '%'; $('mkn').textContent = `Now ${curMk.toFixed(1)}% (${rs(c.making)}). At ${tMk}%: ${rs(n.making)}.`;
+  $('wv').textContent = tW + '%'; $('wbox').hidden = !(curW > 0);
+  $('savamt').textContent = save > 0 ? rs(save) : '₹0';
+  $('savfrom').textContent = save > 0 ? `${rs(base.total)} → ${rs(n.total)}${base.total !== c.total ? ' (with GST at the correct 3%)' : ''}` : 'Move the sliders below to see your savings';
+  const Q = questions(q, c, F);
+  $('qs').innerHTML = Q.map(([a, s]) => `<div class="q">${a}${s ? `<small>${s}</small>` : ''}</div>`).join('');
+  nego.text = `Questions for the jeweller${q.shop ? ' (' + q.shop + ')' : ''}:\n` + Q.map(([a], i) => `${i + 1}. ${a}`).join('\n') + (save > 0 ? `\n\nAt ${tMk}% making${curW ? ' and ' + tW + '% wastage' : ''}, the bill would be ${rs(n.total)} (save ${rs(save)}).` : '') + `\n\nChecked with Gold Smart: ${location.origin + location.pathname}`;
+}
+['mkr', 'wr'].forEach(id => $(id).addEventListener('input', nego));
+$('copyq').onclick = async () => { try { await navigator.clipboard.writeText(nego.text || ''); toast('Questions copied'); } catch (e) { toast('Could not copy on this phone'); } };
+$('wa').onclick = () => { window.open('https://wa.me/?text=' + encodeURIComponent(nego.text || ''), '_blank', 'noopener'); };
+$('goCheck').onclick = () => tab('check');
+$('goSample').onclick = () => { writeBill(SAMPLE); $('samplenote').hidden = false; render(); delete $('mkr').dataset.ready; tab('nego'); };
+
+/* =================== TABS =================== */
+function tab(t) {
+  for (const s of ['check', 'compare', 'nego']) $('t-' + s).hidden = s !== t;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  if (t === 'nego') { delete $('mkr').dataset.ready; nego(); }
+  if (t === 'compare') compare();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => tab(b.dataset.t));
+
+/* =================== START =================== */
+try { const s = JSON.parse(localStorage.getItem('gs-bill') || 'null'); if (s) writeBill(s); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('gs-cmp') || 'null'); if (s) for (const S of ['A', 'B']) { for (const [k] of CF) $(S + '-' + k).value = s[S][k] || ''; $(S + '-mku').value = s[S].mku || 'pct'; const r = document.querySelector(`input[name=kt${S}][value="${s[S].kt}"]`); if (r) r.checked = true; } } catch (e) {}
+render();
+</script>
+</body>
+</html>
