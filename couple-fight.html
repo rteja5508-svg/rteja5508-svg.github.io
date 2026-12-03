@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Couple Fight Predictor: when is your next fight?</title>
+<meta name="description" content="You both answer 8 questions about your habits. We predict your next fight: the topic, the day, the time and who wins.">
+<meta property="og:title" content="Couple Fight Predictor 🥊 When is your next fight?">
+<meta property="og:description" content="You both answer 8 questions. We predict the topic, the day, the time and who wins.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥊</text></svg>">
+<style>
+  :root{
+    --red:#FF4E45; --navy:#0D1B3E; --white:#FFFFFF; --bg:#F7F7FA;
+    --muted:#5A6482; --line:#E4E6EE; --green:#1E9E62;
+    --shadow:0 8px 24px rgba(13,27,62,.10);
+    --shadow-lg:0 16px 40px rgba(13,27,62,.16);
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 16px 64px}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+  .eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .hero{text-align:center;padding:16px 0 8px}
+  .gloves{font-size:52px;line-height:1;margin-bottom:12px}
+  .gloves span{display:inline-block}
+  .gloves span:first-child{animation:punchL 1.6s ease-in-out infinite}
+  .gloves span:last-child{animation:punchR 1.6s ease-in-out infinite;transform:scaleX(-1)}
+  @keyframes punchL{0%,100%{transform:translateX(0)}50%{transform:translateX(10px) rotate(8deg)}}
+  @keyframes punchR{0%,100%{transform:scaleX(-1) translateX(0)}50%{transform:scaleX(-1) translateX(10px) rotate(8deg)}}
+  .hero h1{font-size:30px;line-height:1.15;margin:8px 0 10px}
+  .hero p{color:var(--muted);font-size:17px;font-weight:600;letter-spacing:-.01em;max-width:420px;margin:0 auto}
+  .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .chip{font-size:12.5px;font-weight:600;color:#34363C;background:var(--white);border:1px solid var(--line);border-radius:9999px;padding:5px 10px}
+
+  .card{background:var(--white);border-radius:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;padding:24px 20px;margin-top:16px}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+  .card h3{font-size:21px;line-height:1.2}
+  .card p{color:var(--muted);margin-top:8px}
+  .card p b{color:var(--navy)}
+
+  label.f{display:block;font-weight:600;margin:16px 0 8px}
+  label.f:first-of-type{margin-top:4px}
+  input[type=text]{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;font-family:var(--font);font-size:17px;color:var(--navy);outline:none;background:var(--white)}
+  input[type=text]:focus{border-color:var(--navy)}
+  .err{color:var(--red);font-size:14px;font-weight:600;margin-top:8px;min-height:20px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;padding:8px 20px;text-align:center;border:0;border-radius:9999px;font-family:var(--font);font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .12s}
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:var(--red);color:var(--white);box-shadow:0 8px 20px rgba(255,78,69,.35)}
+  .btn-navy{background:var(--navy);color:var(--white)}
+  .btn-ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--line)}
+  .mt8{margin-top:8px}.mt16{margin-top:16px}
+
+  /* Quiz */
+  .who{display:flex;align-items:center;gap:10px;background:var(--navy);color:var(--white);border-radius:9999px;padding:8px 16px 8px 8px;font-weight:700;width:max-content;max-width:100%;margin-bottom:16px}
+  .who i{width:32px;height:32px;border-radius:9999px;background:var(--red);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:15px;flex:none}
+  .who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:8px;background:var(--line);border-radius:9999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--red);border-radius:9999px;transition:width .3s}
+  .qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--muted)}
+  .back{background:none;border:0;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;padding:8px 0}
+  .q{font-size:24px;line-height:1.2;margin:20px 0 16px}
+  .ans{display:grid;gap:10px}
+  .ans button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:60px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--white);font-family:var(--font);font-size:16px;font-weight:600;color:var(--navy);cursor:pointer;transition:all .15s}
+  .ans button:hover{border-color:var(--navy)}
+  .ans button.picked{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .ans button b{flex:none;width:28px;height:28px;border-radius:9999px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .ans button.picked b{background:var(--red);color:var(--white)}
+  .fade{animation:fadeUp .35s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Hand-off */
+  .lock{font-size:56px;text-align:center}
+  .handoff h3{text-align:center;font-size:24px}
+  .handoff p{text-align:center}
+
+  /* Result */
+  .score{background:var(--navy);color:var(--white);text-align:center;padding:32px 20px}
+  .score::before{display:none}
+  .names{font-weight:800;font-size:20px;letter-spacing:-.01em}
+  .pct{font-weight:800;font-size:clamp(64px,20vw,96px);line-height:1;letter-spacing:-.03em;margin:12px 0 0}
+  .pct small{font-size:.4em}
+  .tier{display:inline-block;background:var(--red);color:var(--white);font-weight:700;font-size:15px;border-radius:9999px;padding:6px 14px;margin-top:12px}
+  .tierline{color:rgba(255,255,255,.8);margin-top:12px}
+  .fight .big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+  .facts{margin-top:12px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row span{color:var(--muted);font-size:15px;flex:none}
+  .row b{font-weight:800;text-align:right}
+  .treaty{background:#FFF1F0;border-radius:12px;padding:14px 16px;margin-top:16px;color:var(--navy);font-size:15px}
+  .treaty b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:2px}
+  .list .it{padding:14px 0;border-bottom:1px solid var(--line)}
+  .list .it:last-child{border-bottom:0;padding-bottom:0}
+  .list .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800;font-size:17px}
+  .list .risk{font-size:13px;font-weight:800;border-radius:9999px;padding:3px 10px;background:#FFF1F0;color:var(--red);flex:none}
+  .list .risk.low{background:#E8F6EF;color:var(--green)}
+  .list .d{color:var(--muted);font-size:14px;margin-top:4px}
+  .peace{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .peace span{background:#E8F6EF;color:var(--green);font-weight:700;font-size:14px;border-radius:9999px;padding:6px 12px}
+  #preview{width:100%;max-width:260px;display:block;margin:16px auto 0;border-radius:12px;box-shadow:var(--shadow-lg)}
+  .coach{background:var(--navy);color:var(--white)}
+  .coach::before{display:none}
+  .coach h3{font-size:24px}
+  .coach p{color:rgba(255,255,255,.82)}
+  .kw{display:inline-block;background:var(--red);color:var(--white);font-weight:800;border-radius:6px;padding:0 8px}
+  .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;display:block;margin:24px auto 0}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-height:1.6}
+  footer b{color:var(--navy)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(100px);background:var(--navy);color:var(--white);padding:12px 20px;border-radius:9999px;font-weight:600;font-size:14px;transition:transform .25s;z-index:10}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (min-width:600px){.hero h1{font-size:36px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ===== Golden 60 end card ===== */
+  .g60{background:#0B0B0D;color:#F5EFE0;border-radius:20px;padding:28px 20px;margin-top:16px;position:relative;overflow:hidden;text-align:center;box-shadow:0 16px 40px rgba(13,27,62,.25)}
+  .g60::before{content:"";position:absolute;inset:-40% -30% auto auto;width:320px;height:320px;background:radial-gradient(circle,rgba(212,175,55,.28),rgba(212,175,55,0) 70%);pointer-events:none}
+  .g60-eye{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37}
+  .g60-logo{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1;margin-top:10px;letter-spacing:-.01em}
+  .g60-logo em{color:#D4AF37;font-style:italic}
+  .g60-line{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#FFFFFF;margin:14px auto 0;max-width:340px}
+  .g60-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .g60-tags span{border:1px solid rgba(212,175,55,.45);color:#E6C55A;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .g60-call{margin-top:12px;font-size:14px;color:rgba(245,239,224,.75)}
+  .g60-call b{color:#D4AF37;white-space:nowrap}
+  .g60 form{margin-top:20px;border-top:1px solid rgba(212,175,55,.3);padding-top:20px;display:grid;gap:10px;text-align:left}
+  .g60 input[type=text],.g60 input[type=tel]{width:100%;min-height:52px;border:1.5px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.04);color:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:16px;outline:none}
+  .g60 input::placeholder{color:rgba(245,239,224,.4)}
+  .g60 input:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+  .g60-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D4AF37;margin-top:6px}
+  .g60-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .g60-opts input{position:absolute;opacity:0;pointer-events:none}
+  .g60-opts label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid rgba(212,175,55,.35);border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;color:#F5EFE0;transition:all .15s;user-select:none;text-align:center;padding:6px}
+  .g60-opts input:checked+label{background:#D4AF37;color:#0B0B0D;border-color:#D4AF37}
+  .g60-opts input:focus-visible+label{outline:2px solid #FFFFFF;outline-offset:2px}
+  .g60-err{color:#FF8A84;font-size:14px;font-weight:600;min-height:20px;text-align:center}
+  .g60-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:9999px;background:linear-gradient(180deg,#E6C55A,#C9A22B);color:#0B0B0D;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 24px rgba(212,175,55,.3);transition:transform .12s}
+  .g60-btn:active{transform:scale(.98)}
+  .g60-btn:disabled{opacity:.7}
+  .g60-small{text-align:center;font-size:13px;color:rgba(245,239,224,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Intro -->
+  <section id="v-intro">
+    <div class="hero">
+      <div class="gloves" aria-hidden="true"><span>🥊</span> <span>🥊</span></div>
+      <div class="eyebrow">Couple fight predictor</div>
+      <h1>When is your next fight?</h1>
+      <p>You both answer 8 questions about your habits. We predict the topic, the day, the time and who wins.</p>
+      <div class="chips">
+        <span class="chip">⏱ 2 minutes</span>
+        <span class="chip">👫 Needs both of you</span>
+        <span class="chip">🔒 No sign-up</span>
+      </div>
+    </div>
+    <form class="card" id="f-names" autocomplete="off">
+      <h3 id="i-title">First, names.</h3>
+      <p id="i-sub">Each of you answers on your own. No peeking at the other person's answers.</p>
+      <div id="i-fields">
+        <label class="f" for="n-a">Your name</label>
+        <input type="text" id="n-a" maxlength="16" placeholder="e.g. Arjun">
+        <label class="f" for="n-b">Your partner's name</label>
+        <input type="text" id="n-b" maxlength="16" placeholder="e.g. Riya">
+      </div>
+      <div class="err" id="i-err"></div>
+      <button class="btn btn-red mt8" type="submit" id="b-go">Start. I go first.</button>
+    </form>
+  </section>
+
+  <!-- Quiz -->
+  <section id="v-quiz" hidden>
+    <div class="who"><i id="q-init"></i><span id="q-who"></span></div>
+    <div class="qtop"><button class="back" id="b-back" type="button">← Back</button><span id="q-count"></span></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div id="q-box"></div>
+  </section>
+
+  <!-- Hand-off after player A -->
+  <section id="v-handoff" hidden>
+    <div class="card handoff">
+      <div class="lock">🔒</div>
+      <h3 id="h-title"></h3>
+      <p id="h-sub"></p>
+      <button class="btn btn-red mt16" id="b-pass" type="button"></button>
+      <a class="btn btn-ghost mt8" id="b-send" target="_blank" rel="noopener"></a>
+      <p style="font-size:14px;margin-top:12px" id="h-note"></p>
+    </div>
+  </section>
+
+  <!-- Result -->
+  <section id="v-result" hidden aria-live="polite">
+    <div class="card score">
+      <div class="names" id="r-names"></div>
+      <div class="pct" id="r-pct"></div>
+      <div style="color:rgba(255,255,255,.7);font-weight:600">peace score</div>
+      <div class="tier" id="r-tier"></div>
+      <div class="tierline" id="r-tierline"></div>
+    </div>
+
+    <div class="card fight" id="r-fight">
+      <div class="eyebrow">Your next fight</div>
+      <div class="big" id="r-topic"></div>
+      <div class="facts">
+        <div class="row"><span>When</span><b id="r-when"></b></div>
+        <div class="row"><span>Why</span><b id="r-why"></b></div>
+        <div class="row"><span>Winner</span><b id="r-winner"></b></div>
+      </div>
+      <div class="treaty"><b>Peace treaty</b><span id="r-treaty"></span></div>
+    </div>
+
+    <div class="card" id="r-more-card">
+      <div class="eyebrow">Also coming soon</div>
+      <div class="list" id="r-more"></div>
+    </div>
+
+    <div class="card" id="r-peace-card">
+      <div class="eyebrow">Zero fights here</div>
+      <p style="margin-top:4px">You agree completely on these. Protect them.</p>
+      <div class="peace" id="r-peace"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Your fight card</div>
+      <h3 class="mt8">Post it. Let your friends place bets.</h3>
+      <img id="preview" alt="Your couple fight card">
+      <button class="btn btn-red mt16" id="b-share" type="button">Share our fight card</button>
+      <a class="btn btn-ghost mt8" id="b-wa" target="_blank" rel="noopener"></a>
+      <a class="btn btn-ghost mt8" id="b-dare" target="_blank" rel="noopener">Dare another couple</a>
+    </div>
+
+    <section class="g60" id="g60">
+      <div class="g60-eye">Free · తెలుగులో</div>
+      <div class="g60-logo">Golden <em>60</em></div>
+      <p class="g60-line" id="g60-line"></p>
+      <div class="g60-tags"><span>Health</span><span>Relationships</span><span>Money</span><span>Happiness</span></div>
+      <div class="g60-call" id="g60-call">Live Zoom call · <b>Fri 11 Dec, 8 PM</b></div>
+
+      <form id="g60-form" autocomplete="on" novalidate>
+        <input id="g60-name" type="text" maxlength="40" autocomplete="name" placeholder="Your name" aria-label="Your name">
+        <input id="g60-phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number">
+        <div class="g60-k">Why do you want to join?</div>
+        <div class="g60-opts" id="g60-why" role="radiogroup" aria-label="Why do you want to join?">
+          <input type="radio" name="g60w" id="g60w1" value="Better health"><label for="g60w1">💪 Better health</label>
+          <input type="radio" name="g60w" id="g60w2" value="Happier home"><label for="g60w2">❤️ Happier home</label>
+          <input type="radio" name="g60w" id="g60w3" value="Better money"><label for="g60w3">💰 Better money</label>
+          <input type="radio" name="g60w" id="g60w4" value="All of it"><label for="g60w4">✨ All of it</label>
+        </div>
+        <div class="g60-err" id="g60-err"></div>
+        <button class="g60-btn" id="g60-go" type="submit">Join the Golden 60 group</button>
+        <div class="g60-small">Free. Limited slots.</div>
+      </form>
+    </section>
+
+    <button class="linkbtn" id="b-again" type="button">Play again</button>
+  </section>
+
+  <footer>
+    Just for fun. Please don't actually fight.<br>
+    No sign-up. Your answers stay on your phones and in the links you send.<br>
+    Made by <b>Ravi</b> · health coach<br><a href="fun.html" style="color:inherit;font-weight:700">More fun apps →</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Golden 60 settings: edit these ===== */
+const G60 = {
+  groupUrl: "https://chat.whatsapp.com/EAG3wZUGs2l86TRztRS81k?mode=gi_t",
+  sheetUrl: "",   // Google Apps Script web-app URL: saves name, mobile and reason in your Sheet
+  callAt: "2026-12-11T20:00:00+05:30",
+  app: "Couple Fight Predictor"
+};
+
+/* ===== Golden 60 end card ===== */
+function g60Fill(o){
+  document.getElementById('g60-line').textContent = o.line;
+  if (Date.now() > new Date(G60.callAt).getTime() + 3 * 3600e3) document.getElementById('g60-call').textContent = 'Limited free slots';
+}
+document.getElementById('g60-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const $g = id => document.getElementById(id);
+  const name = $g('g60-name').value.trim().replace(/\s+/g, ' ');
+  const phone = $g('g60-phone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const why = document.querySelector('#g60-why input:checked');
+  const err = t => { $g('g60-err').textContent = t; };
+  if (name.length < 2) { err('Please enter your name.'); $g('g60-name').focus(); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { err('Please enter a valid 10-digit mobile number.'); $g('g60-phone').focus(); return; }
+  if (!why) { err('Pick why you want to join.'); return; }
+  err('');
+  if (G60.sheetUrl) {
+    try { fetch(G60.sheetUrl, {method:'POST', mode:'no-cors', keepalive:true, body: JSON.stringify({name, phone, reason: why.value, app: G60.app})}); } catch(x) {}
+  }
+  $g('g60-go').disabled = true; $g('g60-go').textContent = 'Opening WhatsApp…';
+  setTimeout(() => { location.href = G60.groupUrl; }, 500);
+  setTimeout(() => { $g('g60-go').disabled = false; $g('g60-go').textContent = 'Join the Golden 60 group'; }, 4000);
+});
+
+/* ===== Questions =====
+   ord: options go from one end to the other, so the gap between answers matters.
+   cat: any two different answers clash. */
+const QS = [
+  {id:'ac', type:'ord', q:'Perfect AC temperature at night?',
+    o:['18°. Arctic.','22°. Normal.','26°. Warm.','Fan only. AC gives me a cold.'],
+    s:['18°','22°','26°','fan only'],
+    fight:'The AC remote', day:0, time:'11:40 pm',
+    why:(a,b,x,y)=>`${a} wants ${x}. ${b} wants ${y}.`,
+    treaty:'24° and an extra blanket for one of you. Nobody is fully happy, which is fair.'},
+  {id:'sleep', type:'ord', q:'What time do you actually fall asleep?',
+    o:['By 10. Lights off.','Around 11:30.','1 am. Still scrolling reels.'],
+    s:['sleep by 10','sleep by 11:30','scroll till 1 am'],
+    fight:'Phone light in bed', day:3, time:'12:50 am',
+    why:(a,b,x,y)=>`${a} wants to ${x}. ${b} wants to ${y}.`,
+    treaty:'Both phones charge outside the bedroom. Yes, both.'},
+  {id:'food', type:'cat', q:'Ordering dinner. You are the one who…',
+    o:['Decides in 10 seconds.',"Says 'anything', then rejects everything.",'Wants the same place, same dish, every time.'],
+    s:['decides in 10 seconds',"says 'anything' and rejects everything",'orders the same dish every time'],
+    fight:'What to order for dinner', day:5, time:'9:15 pm',
+    why:(a,b,x,y,same)=> same ? `You both say 'anything'. Nobody eats.` : `${a} ${x}. ${b} ${y}.`,
+    treaty:'Take turns. Odd dates one of you picks, even dates the other. No vetoes.'},
+  {id:'money', type:'ord', q:'Money?',
+    o:['Save first. Spend later.','Spend a bit, save a bit.','Money is meant to be spent.'],
+    s:['save it','balance it','spend it'],
+    fight:'That Amazon order', day:6, time:'4:30 pm',
+    why:(a,b,x,y)=>`${a} wants to ${x}. ${b} wants to ${y}.`,
+    treaty:'Each of you gets a fixed "no questions asked" amount every month.'},
+  {id:'dishes', type:'ord', q:'Dirty dishes after dinner?',
+    o:['Washed right away.','Done before bed.','Tomorrow is also a day.'],
+    s:['wash them right away','wash them before bed','leave them for tomorrow'],
+    fight:'Dishes in the sink', day:1, time:'10:30 pm',
+    why:(a,b,x,y)=>`${a} wants to ${x}. ${b} wants to ${y}.`,
+    treaty:"Whoever cooks doesn't wash. One rule. Ends most of these fights."},
+  {id:'family', type:'ord', q:'Family visiting?',
+    o:['Every weekend. The more the merrier.','Once a month is nice.','Festivals only. With notice.'],
+    s:['every weekend','once a month','festivals only'],
+    fight:'Family visits', day:0, time:'1:00 pm',
+    why:(a,b,x,y)=>`${a} wants family ${x}. ${b} wants ${y}.`,
+    treaty:'Plan visits a month ahead on one shared calendar. Surprises are for birthdays.'},
+  {id:'weekend', type:'ord', q:'Perfect weekend?',
+    o:['Out. Friends, food, plans.','A bit of both.','Home. Pyjamas. Do not disturb.'],
+    s:['go out','mix it up','stay home'],
+    fight:'Weekend plans', day:6, time:'11:00 am',
+    why:(a,b,x,y)=>`${a} wants to ${x}. ${b} wants to ${y}.`,
+    treaty:'One weekend out, one weekend in. Take turns, no arguing.'},
+  {id:'late', type:'ord', q:'Leaving for a function at 7. You are ready at…',
+    o:['6:45. Waiting at the door.','7:00 sharp.','7:40. Still looking for the keys.'],
+    s:['6:45','7:00','7:40'],
+    fight:'Getting late for a function', day:6, time:'6:55 pm',
+    why:(a,b,x,y)=>`${a} is ready at ${x}. ${b} is ready at ${y}.`,
+    treaty:'Tell the late one the function starts at 6:30.'}
+];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+/* ===== State ===== */
+const G = {a:'', b:'', A:[], B:[], turn:'A', idx:0, fromLink:false};
+const $ = id => document.getElementById(id);
+const views = ['v-intro','v-quiz','v-handoff','v-result'];
+function go(v){ views.forEach(x => $(x).hidden = x !== v); window.scrollTo({top:0}); }
+const esc = s => s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const clean = s => s.trim().replace(/\s+/g,' ').slice(0,16);
+
+/* ===== Links (answers live in the part after #, which never reaches any server) ===== */
+function enc(o){ return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function dec(s){ try { s = s.replace(/-/g,'+').replace(/_/g,'/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); } catch(e){ return null; } }
+const pageUrl = () => location.origin + location.pathname;
+const shortUrl = () => (location.host + location.pathname).replace(/\/index\.html$/,'').replace(/\/$/,'');
+const validAns = arr => Array.isArray(arr) && arr.length === QS.length && arr.every((v,i) => Number.isInteger(v) && v >= 0 && v < QS[i].o.length);
+
+/* ===== Intro ===== */
+$('f-names').addEventListener('submit', e => {
+  e.preventDefault();
+  if (G.fromLink) { G.turn = 'B'; G.idx = 0; G.B = []; renderQ(); go('v-quiz'); return; }
+  const a = clean($('n-a').value), b = clean($('n-b').value);
+  if (!a || !b) { $('i-err').textContent = 'Both names, please.'; return; }
+  if (a.toLowerCase() === b.toLowerCase()) { $('i-err').textContent = 'Two different people, please.'; return; }
+  $('i-err').textContent = '';
+  Object.assign(G, {a, b, A:[], B:[], turn:'A', idx:0});
+  renderQ(); go('v-quiz');
+});
+
+/* ===== Quiz ===== */
+function renderQ(){
+  const Q = QS[G.idx], name = G.turn === 'A' ? G.a : G.b, ans = G[G.turn];
+  $('q-init').textContent = name[0].toUpperCase();
+  $('q-who').textContent = `${name}, about you`;
+  $('q-count').textContent = `${G.idx + 1} / ${QS.length}`;
+  $('q-bar').style.width = (G.idx / QS.length * 100) + '%';
+  $('b-back').style.visibility = G.idx === 0 ? 'hidden' : 'visible';
+  $('q-box').innerHTML = `<div class="fade"><h2 class="q">${Q.q}</h2><div class="ans">${
+    Q.o.map((o, i) => `<button type="button" data-i="${i}" class="${ans[G.idx] === i ? 'picked' : ''}"><b>${'ABCD'[i]}</b>${o}</button>`).join('')
+  }</div></div>`;
+}
+$('q-box').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  G[G.turn][G.idx] = +b.dataset.i;
+  b.classList.add('picked');
+  setTimeout(() => {
+    if (G.idx < QS.length - 1) { G.idx++; renderQ(); }
+    else if (G.turn === 'A') showHandoff();
+    else showResult(true);
+  }, 220);
+});
+$('b-back').addEventListener('click', () => { if (G.idx > 0) { G.idx--; renderQ(); } });
+
+/* ===== Hand-off ===== */
+function showHandoff(){
+  $('h-title').textContent = `Done, ${G.a}. Now it's ${G.b}'s turn.`;
+  $('h-sub').textContent = `${G.b} answers the same 8 questions. Then you both see the prediction.`;
+  $("b-pass").textContent = `Hand the phone to ${G.b}`;
+  $("b-send").textContent = `Not together? Send on WhatsApp`;
+  const link = pageUrl() + '#p=' + enc({a:G.a, b:G.b, A:G.A});
+  const msg = `${G.b}, I answered 8 questions about us 🥊 Your turn. Then we see when our next fight is: ${link}`;
+  $('b-send').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  $('h-note').textContent = `${G.b} won't see your answers, only the final result.`;
+  go('v-handoff');
+}
+$('b-pass').addEventListener('click', () => { G.turn = 'B'; G.idx = 0; G.B = []; renderQ(); go('v-quiz'); });
+
+/* ===== Prediction ===== */
+function analyse(){
+  const mid = q => (q.o.length - 1) / 2;
+  const items = QS.map((q, i) => {
+    const x = G.A[i], y = G.B[i];
+    let gap, same = false;
+    if (q.type === 'ord') gap = Math.abs(x - y) / (q.o.length - 1);
+    else { gap = x === y ? 0 : 1; if (q.id === 'food' && x === 1 && y === 1) { gap = 0.75; same = true; } }
+    // The more extreme answer is the more stubborn one, so it wins.
+    let winner;
+    if (gap === 0 || same) winner = same ? 'Swiggy. You order the usual.' : null;
+    else if (q.type === 'cat') winner = x === 0 ? G.a : y === 0 ? G.b : (x === 2 ? G.a : G.b);
+    else { const dx = Math.abs(x - mid(q)), dy = Math.abs(y - mid(q)); winner = dx > dy ? G.a : dy > dx ? G.b : 'Nobody. You both sleep angry.'; }
+    return {q, i, gap, same, winner, why: q.why(G.a, G.b, q.s[x], q.s[y], same)};
+  });
+  const avg = items.reduce((s, it) => s + it.gap, 0) / items.length;
+  const pct = Math.max(12, Math.min(98, Math.round(100 - avg * 100)));
+  const fights = items.filter(it => it.gap > 0).sort((m, n) => n.gap - m.gap || m.i - n.i);
+  const peace = items.filter(it => it.gap === 0);
+  return {items, pct, fights, peace};
+}
+function tier(p){
+  if (p >= 85) return ['Made for each other', 'Fights are rare. When they happen, they are about the AC.'];
+  if (p >= 68) return ['Good team, loud arguments', 'You fight, you make up, you order food together.'];
+  if (p >= 50) return ['Tom and Jerry', "Can't live together. Can't live apart."];
+  return ['Full drama serial', 'Opposites in everything. Never boring, though.'];
+}
+function nextDate(day){
+  const d = new Date(), add = ((day - d.getDay()) + 7) % 7 || 7;
+  d.setDate(d.getDate() + add);
+  return `${DAYS[day]}, ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+}
+
+let R;
+function showResult(fresh){
+  R = analyse();
+  const [t, tl] = tier(R.pct);
+  R.tier = t;
+  $('r-names').textContent = `${G.a} ❤️ ${G.b}`;
+  $('r-pct').innerHTML = `${R.pct}<small>%</small>`;
+  $('r-tier').textContent = t;
+  $('r-tierline').textContent = tl;
+
+  const F = R.fights[0];
+  if (F) {
+    R.main = {topic: F.q.fight, when: `${nextDate(F.q.day)}, ${F.q.time}`, why: F.why, winner: F.winner, treaty: F.q.treaty};
+  } else {
+    R.main = {topic: 'No fight found', when: 'Never, apparently', why: 'You agreed on all 8. Suspicious.', winner: 'One of you is lying', treaty: 'Answer again, honestly this time.'};
+  }
+  $('r-topic').textContent = R.main.topic;
+  $('r-when').textContent = R.main.when;
+  $('r-why').textContent = R.main.why;
+  $('r-winner').textContent = R.main.winner;
+  $('r-treaty').textContent = R.main.treaty;
+
+  const more = R.fights.slice(1, 4);
+  $('r-more-card').hidden = !more.length;
+  $('r-more').innerHTML = more.map(it => {
+    const seed = [...(G.a + G.b + it.q.id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7);
+    const risk = Math.min(97, Math.round(30 + it.gap * 58 + seed % 9));
+    return `<div class="it"><div class="top"><span>${esc(it.q.fight)}</span><span class="risk ${risk < 60 ? 'low' : ''}">${risk}% risk</span></div><div class="d">${esc(it.why)}</div><div class="d"><b style="color:var(--navy)">Fix:</b> ${esc(it.q.treaty)}</div></div>`;
+  }).join('');
+  $('r-peace-card').hidden = !R.peace.length;
+  $('r-peace').innerHTML = R.peace.map(it => `<span>✓ ${esc(it.q.fight)}</span>`).join('');
+
+  const resLink = pageUrl() + '#r=' + enc({a:G.a, b:G.b, A:G.A, B:G.B});
+  $('b-wa').textContent = G.fromLink ? `Send the result to ${G.a}` : `Send the result to ${G.b}`;
+  const other = G.fromLink ? G.a : G.b;
+  $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${other}, our next fight: ${R.main.topic} 🥊 ${R.main.when}. Winner: ${R.main.winner}. Peace score ${R.pct}%. See it all: ${resLink}`);
+  $('b-dare').href = 'https://wa.me/?text=' + encodeURIComponent(`We just found out our next fight is about "${R.main.topic}" 🥊 Find out yours: ${pageUrl()}`);
+
+  g60Fill({ line: `${G.a} & ${G.b}, make 2027 your best year together.` });
+  history.replaceState(null, '', '#r=' + enc({a:G.a, b:G.b, A:G.A, B:G.B}));
+  go('v-result');
+  drawCard();
+}
+
+$('b-again').addEventListener('click', () => {
+  history.replaceState(null, '', location.pathname);
+  Object.assign(G, {a:'', b:'', A:[], B:[], turn:'A', idx:0, fromLink:false});
+  resetIntro(); go('v-intro');
+});
+
+/* ===== Share card 1080x1920 ===== */
+const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1920;
+const FONT = getComputedStyle(document.documentElement).getPropertyValue('--font');
+const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function fit(c, text, weight, max, maxW){ let s = max; do { c.font = `${weight} ${s}px ${FONT}`; s -= 4; } while (c.measureText(text).width > maxW && s > 24); }
+function wrap(c, text, x, y, maxW, lh, maxLines){
+  const words = text.split(' '); let line = '', lines = [];
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  lines.push(line); lines = lines.slice(0, maxLines || 9); lines.forEach((l, i) => c.fillText(l, x, y + i * lh)); return lines.length;
+}
+
+function drawCard(){
+  const c = canvas.getContext('2d'), W = 1080;
+  c.fillStyle = '#0D1B3E'; c.fillRect(0, 0, W, 1920);
+  const g = c.createRadialGradient(W/2, 420, 0, W/2, 420, 700);
+  g.addColorStop(0, 'rgba(255,78,69,.35)'); g.addColorStop(1, 'rgba(255,78,69,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 1920);
+
+  c.textAlign = 'center';
+  c.fillStyle = '#FF4E45'; c.font = `800 34px ${FONT}`; if ('letterSpacing' in c) c.letterSpacing = '6px';
+  c.fillText('COUPLE FIGHT PREDICTOR', W/2, 140); if ('letterSpacing' in c) c.letterSpacing = '0px';
+
+  c.font = `150px ${EMOJI}`; c.fillText('🥊', W/2 - 110, 340); c.save(); c.translate(W/2 + 110, 0); c.scale(-1, 1); c.fillText('🥊', 0, 340); c.restore();
+
+  c.fillStyle = '#FFFFFF'; fit(c, `${G.a} vs ${G.b}`, 800, 80, 960); c.fillText(`${G.a} vs ${G.b}`, W/2, 480);
+
+  c.font = `800 200px ${FONT}`; c.fillText(`${R.pct}%`, W/2, 690);
+  c.fillStyle = 'rgba(255,255,255,.7)'; c.font = `600 38px ${FONT}`; c.fillText('peace score', W/2, 750);
+
+  c.font = `700 40px ${FONT}`;
+  const tw = c.measureText(R.tier).width + 80;
+  rr(c, W/2 - tw/2, 790, tw, 80, 40); c.fillStyle = '#FF4E45'; c.fill();
+  c.fillStyle = '#FFFFFF'; c.fillText(R.tier, W/2, 844);
+
+  // Next fight panel
+  const lines = (t, font, maxW) => { c.font = font; let line = '', k = 1; t.split(' ').forEach(w => { const s = line ? line + ' ' + w : w; if (c.measureText(s).width > maxW && line) { k++; line = w; } else line = s; }); return k; };
+  const nT = Math.min(2, lines(R.main.topic, `800 72px ${FONT}`, 820));
+  const nW = Math.min(2, lines(R.main.why, `500 38px ${FONT}`, 820));
+  const ph = 190 + (nT - 1) * 82 + 90 + 200 + nW * 50 + 10;
+  const y = Math.round(900 + (820 - ph) / 2);
+  rr(c, 80, y, W - 160, ph, 36); c.fillStyle = '#FFFFFF'; c.fill();
+  rr(c, 80, y, W - 160, 12, 6); c.fillStyle = '#FF4E45'; c.fill();
+  c.fillStyle = '#FF4E45'; c.font = `800 32px ${FONT}`; if ('letterSpacing' in c) c.letterSpacing = '5px';
+  c.fillText('OUR NEXT FIGHT', W/2, y + 90); if ('letterSpacing' in c) c.letterSpacing = '0px';
+  c.fillStyle = '#0D1B3E'; c.font = `800 72px ${FONT}`;
+  const n = wrap(c, R.main.topic, W/2, y + 190, 820, 82, 2);
+  let yy = y + 190 + (n - 1) * 82 + 90;
+  c.textAlign = 'left';
+  [['When', R.main.when], ['Winner', R.main.winner]].forEach(([k, v]) => {
+    c.fillStyle = '#5A6482'; c.font = `600 34px ${FONT}`; c.fillText(k, 140, yy);
+    c.fillStyle = '#0D1B3E'; fit(c, v, 800, 44, 640); c.textAlign = 'right'; c.fillText(v, W - 140, yy); c.textAlign = 'left';
+    yy += 30; c.fillStyle = '#E4E6EE'; c.fillRect(140, yy, W - 280, 3); yy += 70;
+  });
+  c.textAlign = 'center'; c.fillStyle = '#5A6482'; c.font = `500 38px ${FONT}`;
+  wrap(c, R.main.why, W/2, yy + 10, 820, 50, 2);
+
+  c.fillStyle = '#FFFFFF'; c.font = `800 48px ${FONT}`; c.fillText('When is your next fight?', W/2, 1790);
+  c.fillStyle = '#FF4E45'; c.font = `600 34px ${FONT}`; c.fillText(shortUrl() || 'Couple Fight Predictor', W/2, 1850);
+  $('preview').src = canvas.toDataURL('image/png');
+}
+
+/* ===== Share ===== */
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+$('b-share').addEventListener('click', () => {
+  canvas.toBlob(async blob => {
+    const file = new File([blob], 'our-next-fight.png', {type:'image/png'});
+    const text = `Our next fight: ${R.main.topic} 🥊 When is yours? ${pageUrl()}`;
+    if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file], text}); } catch(e){} }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'our-next-fight.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Card saved. Post it to your story.'); }
+  }, 'image/png');
+});
+
+/* ===== Open from a link ===== */
+function resetIntro(){
+  $('i-title').textContent = 'First, names.';
+  $('i-sub').textContent = "Each of you answers on your own. No peeking at the other person's answers.";
+  $('i-fields').hidden = false;
+  $('b-go').textContent = 'Start. I go first.';
+  $('n-a').value = ''; $('n-b').value = '';
+}
+(function boot(){
+  const h = location.hash;
+  if (h.startsWith('#p=')) {
+    const d = dec(h.slice(3));
+    if (d && d.a && d.b && validAns(d.A)) {
+      Object.assign(G, {a: clean(String(d.a)), b: clean(String(d.b)), A: d.A, fromLink: true});
+      $('i-title').textContent = `${G.a} has answered. Your turn, ${G.b}.`;
+      $('i-sub').textContent = `${G.a}'s answers are hidden. Answer 8 quick questions about yourself, then you both see when your next fight is.`;
+      $('i-fields').hidden = true;
+      $('b-go').textContent = `Start, ${G.b}`;
+    }
+  } else if (h.startsWith('#r=')) {
+    const d = dec(h.slice(3));
+    if (d && d.a && d.b && validAns(d.A) && validAns(d.B)) {
+      Object.assign(G, {a: clean(String(d.a)), b: clean(String(d.b)), A: d.A, B: d.B});
+      showResult(false);
+    }
+  }
+})();
+</script>
+</body>
+</html>

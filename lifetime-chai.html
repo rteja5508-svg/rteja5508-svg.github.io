@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lifetime Chai: how much chai have you had in your life?</title>
+<meta name="description" content="Answer 7 quick questions. See how many litres of chai and kilos of sugar you've had in your life. 30 seconds, no sign-up.">
+<meta property="og:title" content="Lifetime Chai ☕ How much chai have you had in your life?">
+<meta property="og:description" content="Litres of chai, kilos of sugar, days of your life. 30 seconds, no sign-up.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<style>
+  :root{
+    --red:#FF4E45; --navy:#0D1B3E; --white:#FFFFFF; --bg:#F7F7FA;
+    --muted:#5A6482; --line:#E4E6EE;
+    --shadow:0 8px 24px rgba(13,27,62,.10);
+    --shadow-lg:0 16px 40px rgba(13,27,62,.16);
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 16px 64px}
+  h1,h2,h3,.syne{font-family:var(--font);font-weight:800;letter-spacing:-.02em}
+  .eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+
+  /* Hero */
+  .hero{text-align:center;padding:16px 0 24px}
+  .glass{width:96px;height:120px;margin:0 auto 8px;display:block}
+  .steam path{fill:none;stroke:var(--navy);stroke-opacity:.35;stroke-width:3;stroke-linecap:round;animation:rise 2.4s ease-in-out infinite}
+  .steam path:nth-child(2){animation-delay:.8s}
+  .steam path:nth-child(3){animation-delay:1.6s}
+  @keyframes rise{0%{opacity:0;transform:translateY(8px)}40%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+  .hero h1{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+  .hero p{color:var(--muted);font-size:17px;font-weight:600;letter-spacing:-.01em;max-width:400px;margin:0 auto}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .chip{font-size:12.5px;font-weight:600;color:#34363C;background:var(--white);border:1px solid var(--line);border-radius:9999px;padding:6px 12px}
+
+  /* Cards */
+  .card{background:var(--white);border-radius:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;padding:24px 20px;margin-top:16px}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+  .card.plain::before{display:none}
+
+  /* Form */
+  .field{padding:16px 0;border-bottom:1px solid var(--line)}
+  .field:first-child{padding-top:4px}
+  .field:last-of-type{border-bottom:0}
+  .label{font-weight:600;font-size:16px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .label small{font-weight:400;color:var(--muted);font-size:13px}
+  .stepper{display:flex;align-items:center;gap:12px}
+  .stepper button{width:48px;height:48px;border-radius:9999px;border:1.5px solid var(--line);background:var(--white);font-size:24px;font-weight:500;color:var(--navy);cursor:pointer;flex:none;transition:transform .1s,border-color .15s}
+  .stepper button:active{transform:scale(.92)}
+  .stepper button:hover{border-color:var(--navy)}
+  .stepper output{flex:1;text-align:center;font-family:var(--font);font-weight:800;font-size:32px;letter-spacing:-.02em}
+  .stepper output span{font-family:var(--font);font-weight:500;font-size:15px;color:var(--muted);margin-left:4px}
+  .opts{display:grid;gap:8px}
+  .opts.c5{grid-template-columns:repeat(5,1fr)}
+  .opts.c3{grid-template-columns:repeat(3,1fr)}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts label{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 4px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;font-size:15px;transition:all .15s;user-select:none}
+  .opts label small{font-weight:400;font-size:12px;color:var(--muted)}
+  .opts input:checked + label{border-color:var(--navy);background:var(--navy);color:var(--white)}
+  .opts input:checked + label small{color:rgba(255,255,255,.7)}
+  .opts input:focus-visible + label{outline:3px solid var(--red);outline-offset:2px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:9999px;font-family:var(--font);font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:var(--red);color:var(--white);box-shadow:0 8px 20px rgba(255,78,69,.35)}
+  .btn-navy{background:var(--navy);color:var(--white)}
+  .btn-ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--line)}
+  .btn-white{background:var(--white);color:var(--navy)}
+  .mt16{margin-top:16px}
+  .mt8{margin-top:8px}
+
+  /* Results */
+  #results{display:none}
+  #results.show{display:block;animation:fadeUp .5s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .big{background:var(--navy);color:var(--white);text-align:center;padding:32px 20px}
+  .big::before{display:none}
+  .badge{display:inline-block;background:var(--red);color:var(--white);font-weight:700;font-size:14px;border-radius:9999px;padding:6px 14px}
+  .big .num{font-family:var(--font);font-weight:800;font-size:clamp(56px,17vw,88px);line-height:1;margin:16px 0 4px;letter-spacing:-.02em}
+  .big .unit{font-family:var(--font);font-weight:800;font-size:22px;letter-spacing:-.01em}
+  .big .since{color:rgba(255,255,255,.7);margin-top:4px}
+  .big .quip{margin-top:16px;font-size:16px;color:rgba(255,255,255,.9)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .stat{background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:18px 14px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+  .stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .stat::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+  .stat .ico{font-size:24px}
+  .stat .v{font-family:var(--font);font-weight:800;font-size:clamp(17px,5vw,22px);line-height:1.15;letter-spacing:-.02em;margin-top:6px;overflow-wrap:break-word}
+  .stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+  .meter{height:14px;border-radius:9999px;background:var(--line);overflow:hidden;margin:14px 0 8px;position:relative}
+  .meter i{display:block;height:100%;width:0;background:var(--red);border-radius:9999px;transition:width 1s ease}
+  .meter-legend{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .card h3{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+  .card p{color:var(--muted);margin-top:8px}
+  .card p b{color:var(--navy)}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0;padding-bottom:0}
+  .row span{color:var(--muted);font-size:15px}
+  .row b{font-family:var(--font);font-size:20px;white-space:nowrap}
+  .row b.good{color:#1E9E62}
+  #preview{width:100%;max-width:260px;display:block;margin:16px auto 0;border-radius:12px;box-shadow:var(--shadow-lg)}
+  .coach{background:var(--navy);color:var(--white)}
+  .coach::before{display:none}
+  .coach h3{font-size:26px}
+  .coach p{color:rgba(255,255,255,.8)}
+  .coach .kw{display:inline-block;background:var(--red);color:var(--white);font-weight:700;border-radius:6px;padding:0 8px}
+  .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;display:block;margin:24px auto 0}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-height:1.6}
+  footer b{color:var(--navy)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(100px);background:var(--navy);color:var(--white);padding:12px 20px;border-radius:9999px;font-weight:600;font-size:14px;transition:transform .25s;z-index:10}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (min-width:600px){.hero h1{font-size:36px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ===== Golden 60 end card ===== */
+  .g60{background:#0B0B0D;color:#F5EFE0;border-radius:20px;padding:28px 20px;margin-top:16px;position:relative;overflow:hidden;text-align:center;box-shadow:0 16px 40px rgba(13,27,62,.25)}
+  .g60::before{content:"";position:absolute;inset:-40% -30% auto auto;width:320px;height:320px;background:radial-gradient(circle,rgba(212,175,55,.28),rgba(212,175,55,0) 70%);pointer-events:none}
+  .g60-eye{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37}
+  .g60-logo{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1;margin-top:10px;letter-spacing:-.01em}
+  .g60-logo em{color:#D4AF37;font-style:italic}
+  .g60-line{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#FFFFFF;margin:14px auto 0;max-width:340px}
+  .g60-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .g60-tags span{border:1px solid rgba(212,175,55,.45);color:#E6C55A;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .g60-call{margin-top:12px;font-size:14px;color:rgba(245,239,224,.75)}
+  .g60-call b{color:#D4AF37;white-space:nowrap}
+  .g60 form{margin-top:20px;border-top:1px solid rgba(212,175,55,.3);padding-top:20px;display:grid;gap:10px;text-align:left}
+  .g60 input[type=text],.g60 input[type=tel]{width:100%;min-height:52px;border:1.5px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.04);color:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:16px;outline:none}
+  .g60 input::placeholder{color:rgba(245,239,224,.4)}
+  .g60 input:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+  .g60-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D4AF37;margin-top:6px}
+  .g60-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .g60-opts input{position:absolute;opacity:0;pointer-events:none}
+  .g60-opts label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid rgba(212,175,55,.35);border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;color:#F5EFE0;transition:all .15s;user-select:none;text-align:center;padding:6px}
+  .g60-opts input:checked+label{background:#D4AF37;color:#0B0B0D;border-color:#D4AF37}
+  .g60-opts input:focus-visible+label{outline:2px solid #FFFFFF;outline-offset:2px}
+  .g60-err{color:#FF8A84;font-size:14px;font-weight:600;min-height:20px;text-align:center}
+  .g60-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:9999px;background:linear-gradient(180deg,#E6C55A,#C9A22B);color:#0B0B0D;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 24px rgba(212,175,55,.3);transition:transform .12s}
+  .g60-btn:active{transform:scale(.98)}
+  .g60-btn:disabled{opacity:.7}
+  .g60-small{text-align:center;font-size:13px;color:rgba(245,239,224,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <svg class="glass" viewBox="0 0 96 120" aria-hidden="true">
+      <g class="steam">
+        <path d="M34 30c-6-8 6-12 0-22"/>
+        <path d="M48 30c-6-8 6-12 0-22"/>
+        <path d="M62 30c-6-8 6-12 0-22"/>
+      </g>
+      <path d="M18 40h60l-7 72a6 6 0 0 1-6 5H31a6 6 0 0 1-6-5z" fill="#fff" stroke="#0D1B3E" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M21.5 56h53l-5.4 55a4 4 0 0 1-4 3.6H31a4 4 0 0 1-4-3.6z" fill="#C98A4B"/>
+      <path d="M21.5 56h53" stroke="#E3B07A" stroke-width="4"/>
+      <path d="M33 64l3 40M48 64v40M63 64l-3 40" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="eyebrow">Lifetime chai</div>
+    <h1>How much chai have you had in your life?</h1>
+    <p>Answer 7 quick ones. See the litres, the sugar, and the days of your life that went into it.</p>
+    <div class="chips">
+      <span class="chip">⏱ 30 seconds</span>
+      <span class="chip">🙅 No sign-up</span>
+      <span class="chip">🔒 Nothing leaves your phone</span>
+    </div>
+  </section>
+
+  <form class="card" id="form" autocomplete="off">
+    <div class="field">
+      <div class="label">Your age</div>
+      <div class="stepper" data-key="age" data-min="12" data-max="90" data-unit="yrs"></div>
+    </div>
+    <div class="field">
+      <div class="label">Age you started drinking chai <small>be honest</small></div>
+      <div class="stepper" data-key="start" data-min="3" data-max="89" data-unit="yrs"></div>
+    </div>
+    <div class="field">
+      <div class="label">Cups a day</div>
+      <div class="stepper" data-key="cups" data-min="1" data-max="15" data-unit="cups"></div>
+    </div>
+    <div class="field">
+      <div class="label">Spoons of sugar per cup</div>
+      <div class="opts c5" data-key="sugar">
+        <input type="radio" name="sugar" id="s0" value="0"><label for="s0">0</label>
+        <input type="radio" name="sugar" id="s1" value="1"><label for="s1">1</label>
+        <input type="radio" name="sugar" id="s2" value="2"><label for="s2">2</label>
+        <input type="radio" name="sugar" id="s3" value="3"><label for="s3">3</label>
+        <input type="radio" name="sugar" id="s4" value="4"><label for="s4">4+</label>
+      </div>
+    </div>
+    <div class="field">
+      <div class="label">Your usual cup</div>
+      <div class="opts c3" data-key="size">
+        <input type="radio" name="size" id="z60" value="60"><label for="z60">Cutting<small>small glass</small></label>
+        <input type="radio" name="size" id="z120" value="120"><label for="z120">Regular<small>cup</small></label>
+        <input type="radio" name="size" id="z220" value="220"><label for="z220">Big mug<small>office size</small></label>
+      </div>
+    </div>
+    <div class="field">
+      <div class="label">Where you mostly drink it</div>
+      <div class="opts c3" data-key="place">
+        <input type="radio" name="place" id="p6" value="6"><label for="p6">Home<small>~₹6 a cup</small></label>
+        <input type="radio" name="place" id="p15" value="15"><label for="p15">Tapri<small>~₹15 a cup</small></label>
+        <input type="radio" name="place" id="p180" value="180"><label for="p180">Café<small>~₹180 a cup</small></label>
+      </div>
+    </div>
+    <div class="field">
+      <div class="label">Your weight <small>for one fun comparison</small></div>
+      <div class="stepper" data-key="weight" data-min="30" data-max="200" data-unit="kg"></div>
+    </div>
+    <button type="submit" class="btn btn-red mt16">Show my lifetime chai ☕</button>
+  </form>
+
+  <section id="results" aria-live="polite">
+    <div class="card big">
+      <span class="badge" id="r-title"></span>
+      <div class="num" id="r-litres">0</div>
+      <div class="unit">litres of chai</div>
+      <div class="since" id="r-since"></div>
+      <div class="quip" id="r-quip"></div>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><div class="ico">🛁</div><div class="v" id="r-vol"></div><div class="l" id="r-vol-l"></div></div>
+      <div class="stat"><div class="ico">🍬</div><div class="v" id="r-sugar"></div><div class="l" id="r-sugar-l"></div></div>
+      <div class="stat"><div class="ico">⏳</div><div class="v" id="r-days"></div><div class="l">of your life, sipping</div></div>
+      <div class="stat"><div class="ico">💸</div><div class="v" id="r-money"></div><div class="l" id="r-money-l"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Sugar from chai, every day</div>
+      <h3 class="mt8" id="r-daily"></h3>
+      <div class="meter"><i id="r-meter"></i></div>
+      <div class="meter-legend"><span>0 g</span><span>25 g ideal daily limit (WHO)</span></div>
+      <p id="r-daily-p"></p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow" id="r-future-eye"></div>
+      <div class="mt8">
+        <div class="row"><span id="r-f1-l"></span><b id="r-f1"></b></div>
+        <div class="row"><span id="r-f2-l"></span><b id="r-f2" class="good"></b></div>
+      </div>
+      <p id="r-future-p"></p>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Your chai card</div>
+      <h3 class="mt8">Post it. Tag the friend who drinks more.</h3>
+      <img id="preview" alt="Your lifetime chai card">
+      <button class="btn btn-red mt16" id="b-share" type="button">Share my chai card</button>
+      <a class="btn btn-ghost mt8" id="b-wa" target="_blank" rel="noopener">Challenge a friend on WhatsApp</a>
+      <button class="btn btn-ghost mt8" id="b-copy" type="button">Copy link</button>
+    </div>
+
+    <section class="g60" id="g60">
+      <div class="g60-eye">Free · తెలుగులో</div>
+      <div class="g60-logo">Golden <em>60</em></div>
+      <p class="g60-line" id="g60-line"></p>
+      <div class="g60-tags"><span>Health</span><span>Relationships</span><span>Money</span><span>Happiness</span></div>
+      <div class="g60-call" id="g60-call">Live Zoom call · <b>Fri 11 Dec, 8 PM</b></div>
+
+      <form id="g60-form" autocomplete="on" novalidate>
+        <input id="g60-name" type="text" maxlength="40" autocomplete="name" placeholder="Your name" aria-label="Your name">
+        <input id="g60-phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number">
+        <div class="g60-k">Why do you want to join?</div>
+        <div class="g60-opts" id="g60-why" role="radiogroup" aria-label="Why do you want to join?">
+          <input type="radio" name="g60w" id="g60w1" value="Better health"><label for="g60w1">💪 Better health</label>
+          <input type="radio" name="g60w" id="g60w2" value="Happier home"><label for="g60w2">❤️ Happier home</label>
+          <input type="radio" name="g60w" id="g60w3" value="Better money"><label for="g60w3">💰 Better money</label>
+          <input type="radio" name="g60w" id="g60w4" value="All of it"><label for="g60w4">✨ All of it</label>
+        </div>
+        <div class="g60-err" id="g60-err"></div>
+        <button class="g60-btn" id="g60-go" type="submit">Join the Golden 60 group</button>
+        <div class="g60-small">Free. Limited slots.</div>
+      </form>
+    </section>
+
+    <button class="linkbtn" id="b-again" type="button">Change my answers</button>
+  </section>
+
+  <footer>
+    Just for fun. Numbers are rough estimates, not medical advice.<br>
+    Your answers stay on your phone.<br>
+    Made by <b>Ravi</b> · health coach<br><a href="fun.html" style="color:inherit;font-weight:700">More fun apps →</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Golden 60 settings: edit these ===== */
+const G60 = {
+  groupUrl: "https://chat.whatsapp.com/EAG3wZUGs2l86TRztRS81k?mode=gi_t",
+  sheetUrl: "",   // Google Apps Script web-app URL: saves name, mobile and reason in your Sheet
+  callAt: "2026-12-11T20:00:00+05:30",
+  app: "Lifetime Chai"
+};
+
+/* ===== Golden 60 end card ===== */
+function g60Fill(o){
+  document.getElementById('g60-line').textContent = o.line;
+  if (Date.now() > new Date(G60.callAt).getTime() + 3 * 3600e3) document.getElementById('g60-call').textContent = 'Limited free slots';
+}
+document.getElementById('g60-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const $g = id => document.getElementById(id);
+  const name = $g('g60-name').value.trim().replace(/\s+/g, ' ');
+  const phone = $g('g60-phone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const why = document.querySelector('#g60-why input:checked');
+  const err = t => { $g('g60-err').textContent = t; };
+  if (name.length < 2) { err('Please enter your name.'); $g('g60-name').focus(); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { err('Please enter a valid 10-digit mobile number.'); $g('g60-phone').focus(); return; }
+  if (!why) { err('Pick why you want to join.'); return; }
+  err('');
+  if (G60.sheetUrl) {
+    try { fetch(G60.sheetUrl, {method:'POST', mode:'no-cors', keepalive:true, body: JSON.stringify({name, phone, reason: why.value, app: G60.app})}); } catch(x) {}
+  }
+  $g('g60-go').disabled = true; $g('g60-go').textContent = 'Opening WhatsApp…';
+  setTimeout(() => { location.href = G60.groupUrl; }, 500);
+  setTimeout(() => { $g('g60-go').disabled = false; $g('g60-go').textContent = 'Join the Golden 60 group'; }, 4000);
+});
+
+/* ===== State ===== */
+const state = {age:32, start:14, cups:3, sugar:2, size:120, place:15, weight:70};
+
+/* ===== Steppers ===== */
+document.querySelectorAll('.stepper').forEach(el => {
+  const key = el.dataset.key;
+  el.innerHTML = `<button type="button" aria-label="Less">−</button><output>${state[key]}<span>${el.dataset.unit}</span></output><button type="button" aria-label="More">+</button>`;
+  const [minus, out, plus] = el.children;
+  let timer;
+  const step = d => {
+    let min = +el.dataset.min, max = +el.dataset.max;
+    if (key === 'start') max = state.age - 1;
+    state[key] = Math.min(max, Math.max(min, state[key] + d));
+    if (key === 'age' && state.start >= state.age) { state.start = state.age - 1; render('start'); }
+    render(key);
+  };
+  const hold = d => { step(d); timer = setTimeout(function r(){ step(d); timer = setTimeout(r, 70); }, 400); };
+  const stop = () => clearTimeout(timer);
+  [[minus,-1],[plus,1]].forEach(([b,d]) => {
+    b.addEventListener('pointerdown', e => { e.preventDefault(); hold(d); });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); step(d); } });
+  });
+});
+function render(key){
+  const el = document.querySelector(`.stepper[data-key="${key}"] output`);
+  if (el) el.innerHTML = `${state[key]}<span>${el.parentElement.dataset.unit}</span>`;
+}
+
+/* ===== Radio groups ===== */
+document.querySelectorAll('.opts').forEach(g => {
+  const key = g.dataset.key;
+  const input = g.querySelector(`input[value="${state[key]}"]`);
+  if (input) input.checked = true;
+  g.addEventListener('change', e => { state[key] = +e.target.value; });
+});
+
+/* ===== Helpers ===== */
+const IN = (n, d=0) => Number(n).toLocaleString('en-IN', {maximumFractionDigits:d, minimumFractionDigits:0});
+const smart = n => n >= 100 ? IN(Math.round(n)) : n >= 10 ? IN(n, 0) : IN(n, 1);
+function rupees(n){
+  if (n >= 1e7) return '₹' + IN(n/1e7, 1) + ' crore';
+  if (n >= 1e5) return '₹' + IN(n/1e5, 1) + ' lakh';
+  return '₹' + IN(Math.round(n));
+}
+const $ = id => document.getElementById(id);
+
+const TITLES = [
+  [1,  'The polite sipper',      'One cup, done properly. Respect.'],
+  [2,  'Morning and evening type', 'Your whole day runs between two cups.'],
+  [4,  'Tapri regular',          'The chai wala starts pouring when he sees you.'],
+  [6,  'Chai-powered human',     'Meetings are just chai breaks with slides.'],
+  [9,  'Blood type: chai',       'A blood test would find elaichi.'],
+  [99, 'Legend of the tapri',    'Someone should put up a statue of you at a tea stall.']
+];
+const ITEMS = [
+  {p:700000, one:'Maruti Swift',   many:'Maruti Swifts'},
+  {p:200000, one:'Royal Enfield',  many:'Royal Enfields'},
+  {p:80000,  one:'iPhone',         many:'iPhones'},
+  {p:40000,  one:'Goa trip for two', many:'Goa trips for two'},
+  {p:5000,   one:'pair of sneakers', many:'pairs of sneakers'},
+  {p:20,     one:'samosa',         many:'samosas'}
+];
+const GRAMS_PER_SPOON = 4, MIN_PER_CUP = 8, IDEAL_SUGAR = 25;
+
+/* ===== Calculate ===== */
+function calc(){
+  const s = state;
+  const years = Math.max(0, s.age - s.start);
+  const cups = s.cups * 365 * years;
+  const litres = cups * s.size / 1000;
+  const sugarKg = cups * s.sugar * GRAMS_PER_SPOON / 1000;
+  const days = cups * MIN_PER_CUP / 60 / 24;
+  const money = cups * s.place;
+  const dailySugar = s.cups * s.sugar * GRAMS_PER_SPOON;
+
+  let vol;
+  if (litres >= 10000) vol = {n: litres/10000, one:'water tanker', many:'water tankers', l:'of chai, if you poured it all out'};
+  else if (litres >= 300) vol = {n: litres/150, one:'bathtub', many:'bathtubs', l:'filled to the top with chai'};
+  else vol = {n: litres/20, one:'bucket', many:'buckets', l:'of chai, if you poured it all out'};
+
+  const item = ITEMS.find(i => money >= i.p) || ITEMS[ITEMS.length-1];
+  const itemN = money / item.p;
+  const title = TITLES.find(t => s.cups <= t[0]);
+
+  const futureYears = s.age < 60 ? 60 - s.age : 10;
+  const futureLabel = s.age < 60 ? 'If nothing changes till 60' : 'In the next 10 years';
+  const futureSugar = s.cups * s.sugar * GRAMS_PER_SPOON * 365 * futureYears / 1000;
+  const swapSaved = s.sugar > 1 ? s.cups * (s.sugar - 1) * GRAMS_PER_SPOON * 365 * futureYears / 1000 : 0;
+
+  return {years, cups, litres, sugarKg, days, money, dailySugar, vol, item, itemN, title, futureYears, futureLabel, futureSugar, swapSaved};
+}
+
+function plural(n, one, many){ return (Math.round(n*10)/10 === 1 ? one : many); }
+
+let R;
+function show(){
+  R = calc();
+  const s = state;
+  $('r-title').textContent = R.title[1];
+  $('r-quip').textContent = R.title[2];
+  $('r-since').textContent = `in ${R.years} ${R.years === 1 ? "year" : "years"}, since you were ${s.start}`;
+
+  $('r-vol').textContent = `${smart(R.vol.n)} ${plural(R.vol.n, R.vol.one, R.vol.many)}`;
+  $('r-vol-l').textContent = R.vol.l;
+
+  if (s.sugar === 0){
+    $('r-sugar').textContent = '0 kg sugar';
+    $('r-sugar-l').textContent = 'No sugar. Rare. Respect.';
+  } else {
+    $('r-sugar').textContent = `${smart(R.sugarKg)} kg sugar`;
+    const x = R.sugarKg / s.weight;
+    $('r-sugar-l').textContent = x >= 1 ? `${IN(x,1)}× your body weight` : `${Math.round(x*100)}% of your body weight`;
+  }
+
+  $('r-days').textContent = `${smart(R.days)} days`;
+  $('r-money').textContent = rupees(R.money);
+  $('r-money-l').textContent = `= ${smart(R.itemN)} ${plural(R.itemN, R.item.one, R.item.many)}`;
+
+  // Daily sugar
+  const pct = Math.round(R.dailySugar / IDEAL_SUGAR * 100);
+  $('r-daily').textContent = R.dailySugar === 0 ? '0 g. Your chai is sugar-free.' : `${R.dailySugar} g a day. That's ${pct}% of your limit, before any food.`;
+  $('r-meter').style.width = '0';
+  requestAnimationFrame(() => setTimeout(() => $('r-meter').style.width = Math.min(100, pct) + '%', 50));
+  $('r-daily-p').innerHTML = pct >= 100
+    ? `Your chai alone crosses the ideal daily limit. Biscuits, rice and sweets come on top of that.`
+    : pct >= 50
+      ? `Your chai takes <b>half or more</b> of your daily sugar limit. Rotis, rice, fruit and sweets share whatever is left.`
+      : R.dailySugar === 0 ? `Your chai adds no sugar. The milk is fine.` : `Your chai uses a small part of the limit. Good.`;
+
+  // Future
+  $('r-future-eye').textContent = R.futureLabel;
+  if (s.sugar === 0){
+    $('r-f1-l').textContent = 'Sugar from chai'; $('r-f1').textContent = '0 kg';
+    $('r-f2-l').textContent = 'Extra chai you\'ll enjoy'; $('r-f2').textContent = `${IN(s.cups*365*R.futureYears)} cups`;
+    $('r-future-p').textContent = 'Nothing to fix here. Keep it this way.';
+  } else {
+    $('r-f1-l').textContent = 'More sugar, from chai alone'; $('r-f1').textContent = `${smart(R.futureSugar)} kg`;
+    if (R.swapSaved > 0){
+      $('r-f2-l').textContent = 'Saved if you drop to 1 spoon'; $('r-f2').textContent = `−${smart(R.swapSaved)} kg`;
+      $('r-future-p').innerHTML = `Same ${s.cups} cups a day. <b>One spoon less per cup.</b> That's it.`;
+    } else {
+      $('r-f2-l').textContent = 'Saved if you go sugar-free'; $('r-f2').textContent = `−${smart(R.futureSugar)} kg`;
+      $('r-future-p').innerHTML = `You're already at 1 spoon. That's a good place to be.`;
+    }
+  }
+
+  // Share links
+  const url = pageUrl();
+  const msg = `I've had ${IN(Math.round(R.litres))} litres of chai in my life ☕ and ${smart(R.sugarKg)} kg of sugar with it. Check yours: ${url}`;
+  $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+
+  g60Fill({ line: `${IN(Math.round(R.litres))} litres of chai so far. Now, your health.` });
+  const res = $('results');
+  res.classList.add('show');
+  countUp($('r-litres'), Math.round(R.litres));
+  setTimeout(() => res.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+  drawCard();
+}
+
+function countUp(el, to){
+  const t0 = performance.now(), dur = 1200;
+  (function f(t){
+    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = IN(Math.round(to * e));
+    if (p < 1) requestAnimationFrame(f);
+  })(t0);
+}
+
+function pageUrl(){ return location.origin + location.pathname; }
+function shortUrl(){ return (location.host + location.pathname).replace(/\/index\.html$/,'').replace(/\/$/,''); }
+
+/* ===== Share card (1080x1920, Instagram story size) ===== */
+const canvas = document.createElement('canvas');
+canvas.width = 1080; canvas.height = 1920;
+
+function rr(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r); ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+}
+function fitFont(ctx, text, weight, family, maxSize, maxW){
+  let size = maxSize;
+  do { ctx.font = `${weight} ${size}px ${family}`; size -= 4; } while (ctx.measureText(text).width > maxW && size > 20);
+}
+
+async function drawCard(){
+
+  const c = canvas.getContext('2d'), W = 1080, s = state;
+  const SY = getComputedStyle(document.documentElement).getPropertyValue('--font'), IF = SY;
+
+  // Background
+  c.fillStyle = '#0D1B3E'; c.fillRect(0, 0, W, 1920);
+  const g = c.createRadialGradient(900, 180, 0, 900, 180, 700);
+  g.addColorStop(0, 'rgba(255,78,69,.35)'); g.addColorStop(1, 'rgba(255,78,69,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 1920);
+
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+
+  // Eyebrow
+  c.fillStyle = '#FF4E45'; c.font = `700 34px ${IF}`;
+  if ('letterSpacing' in c) c.letterSpacing = '6px';
+  c.fillText('MY LIFETIME CHAI', W/2, 150);
+  if ('letterSpacing' in c) c.letterSpacing = '0px';
+
+  // Cutting-chai glass
+  const gx = W/2, gy = 210;
+  c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 6; c.lineCap = 'round';
+  [-40, 0, 40].forEach(dx => { c.beginPath(); c.moveTo(gx+dx, gy+60); c.bezierCurveTo(gx+dx-18, gy+35, gx+dx+18, gy+25, gx+dx, gy); c.stroke(); });
+  c.beginPath(); c.moveTo(gx-90, gy+80); c.lineTo(gx+90, gy+80); c.lineTo(gx+70, gy+290); c.lineTo(gx-70, gy+290); c.closePath();
+  c.fillStyle = '#FFFFFF'; c.fill();
+  c.beginPath(); c.moveTo(gx-84, gy+125); c.lineTo(gx+84, gy+125); c.lineTo(gx+66, gy+282); c.lineTo(gx-66, gy+282); c.closePath();
+  c.fillStyle = '#C98A4B'; c.fill();
+  c.fillStyle = '#E3B07A'; c.fillRect(gx-84, gy+122, 168, 10);
+
+  // Big number
+  const litres = IN(Math.round(R.litres));
+  c.fillStyle = '#FFFFFF';
+  fitFont(c, litres, 800, SY, 230, 940);
+  c.fillText(litres, W/2, 760);
+  c.font = `800 64px ${SY}`; c.fillText('litres of chai', W/2, 850);
+  c.fillStyle = 'rgba(255,255,255,.7)'; c.font = `400 40px ${IF}`;
+  c.fillText(`in ${R.years} ${R.years === 1 ? "year" : "years"}, since I was ${s.start}`, W/2, 915);
+
+  // Title pill
+  c.font = `700 40px ${IF}`;
+  const tw = c.measureText(R.title[1]).width + 80;
+  rr(c, W/2 - tw/2, 960, tw, 80, 40); c.fillStyle = '#FF4E45'; c.fill();
+  c.fillStyle = '#FFFFFF'; c.fillText(R.title[1], W/2, 1014);
+
+  // Stat rows
+  const sugarLine = s.sugar === 0 ? 'No sugar. Rare.' : (R.sugarKg / s.weight >= 1 ? `${IN(R.sugarKg / s.weight, 1)}× my body weight` : `${Math.round(R.sugarKg / s.weight * 100)}% of my body weight`);
+  const rows = [
+    [`${smart(R.vol.n)} ${plural(R.vol.n, R.vol.one, R.vol.many)}`, R.vol.l],
+    [`${smart(R.sugarKg)} kg sugar`, sugarLine],
+    [`${smart(R.days)} days`, 'of my life, sipping'],
+    [rupees(R.money), `= ${smart(R.itemN)} ${plural(R.itemN, R.item.one, R.item.many)}`]
+  ];
+  let y = 1080;
+  c.textAlign = 'left';
+  rows.forEach(([v, l]) => {
+    rr(c, 80, y, W-160, 140, 24); c.fillStyle = 'rgba(255,255,255,.08)'; c.fill();
+    rr(c, 80, y, 10, 140, 5); c.fillStyle = '#FF4E45'; c.fill();
+    c.fillStyle = '#FFFFFF'; fitFont(c, v, 800, SY, 56, W-260); c.fillText(v, 130, y + 68);
+    c.fillStyle = 'rgba(255,255,255,.7)'; c.font = `400 32px ${IF}`; c.fillText(l, 130, y + 112);
+    y += 158;
+  });
+
+  // Footer
+  c.textAlign = 'center';
+  c.fillStyle = '#FFFFFF'; c.font = `800 44px ${SY}`; c.fillText('How much is yours?', W/2, 1790);
+  c.fillStyle = '#FF4E45'; c.font = `600 34px ${IF}`; c.fillText(shortUrl() || "Lifetime Chai", W/2, 1850);
+
+  $('preview').src = canvas.toDataURL('image/png');
+}
+
+/* ===== Actions ===== */
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+
+$('form').addEventListener('submit', e => { e.preventDefault(); show(); });
+$('b-again').addEventListener('click', () => $('form').scrollIntoView({behavior:'smooth'}));
+
+$('b-share').addEventListener('click', () => {
+  canvas.toBlob(async blob => {
+    const file = new File([blob], 'my-lifetime-chai.png', {type:'image/png'});
+    const text = `I've had ${IN(Math.round(R.litres))} litres of chai in my life ☕ Check yours: ${pageUrl()}`;
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      try { await navigator.share({files:[file], text}); } catch(e){}
+    } else {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'my-lifetime-chai.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      toast('Card saved. Post it to your story.');
+    }
+  }, 'image/png');
+});
+
+$('b-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(pageUrl()); toast('Link copied'); }
+  catch(e){ toast(pageUrl()); }
+});
+</script>
+</body>
+</html>

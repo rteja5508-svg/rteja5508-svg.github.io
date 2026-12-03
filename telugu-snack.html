@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Telugu snack are you?</title>
+<meta name="description" content="8 questions. One honest answer. Are you Garelu, Pesarattu or a Mirchi Bajji? Find out and tag your friends.">
+<meta property="og:title" content="Which Telugu snack are you? 🌶️">
+<meta property="og:description" content="8 questions. One honest answer. Then tag your friends.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D1B3E">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌶️</text></svg>">
+<style>
+  :root{
+    --red:#FF4E45; --navy:#0D1B3E; --white:#FFFFFF; --bg:#F7F7FA;
+    --muted:#5A6482; --line:#E4E6EE;
+    --shadow:0 8px 24px rgba(13,27,62,.10);
+    --shadow-lg:0 16px 40px rgba(13,27,62,.16);
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --snack:#FF4E45;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--font);background:var(--bg);color:var(--navy);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:24px 16px 64px}
+  h1,h2,h3{font-weight:800;letter-spacing:-.02em}
+  .eyebrow{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+  .hero{text-align:center;padding:16px 0 8px}
+  .plates{font-size:44px;letter-spacing:4px;line-height:1;margin-bottom:12px}
+  .plates span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+  .plates span:nth-child(2){animation-delay:.2s}.plates span:nth-child(3){animation-delay:.4s}.plates span:nth-child(4){animation-delay:.6s}.plates span:nth-child(5){animation-delay:.8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .hero h1{font-size:30px;line-height:1.15;margin:8px 0 10px}
+  .hero p{color:var(--muted);font-size:17px;font-weight:600;letter-spacing:-.01em;max-width:400px;margin:0 auto}
+  .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .chip{font-size:12.5px;font-weight:600;color:#34363C;background:var(--white);border:1px solid var(--line);border-radius:9999px;padding:5px 10px}
+
+  .card{background:var(--white);border-radius:16px;box-shadow:var(--shadow);position:relative;overflow:hidden;padding:24px 20px;margin-top:16px}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+  .card h3{font-size:21px;line-height:1.2}
+  .card p{color:var(--muted);margin-top:8px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:9999px;font-family:var(--font);font-weight:700;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .12s}
+  .btn:active{transform:scale(.98)}
+  .btn-red{background:var(--red);color:var(--white);box-shadow:0 8px 20px rgba(255,78,69,.35)}
+  .btn-ghost{background:var(--white);color:var(--navy);border:1.5px solid var(--line)}
+  .mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+
+  /* Quiz */
+  .bar{height:8px;background:var(--line);border-radius:9999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--red);border-radius:9999px;transition:width .3s}
+  .qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--muted)}
+  .back{background:none;border:0;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;padding:8px 0}
+  .q{font-size:24px;line-height:1.2;margin:20px 0 16px}
+  .ans{display:grid;gap:10px}
+  .ans button{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:60px;padding:14px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--white);font-family:var(--font);font-size:16px;font-weight:600;color:var(--navy);cursor:pointer;transition:all .15s}
+  .ans button:hover{border-color:var(--navy)}
+  .ans button.picked{background:var(--navy);color:var(--white);border-color:var(--navy)}
+  .ans button b{flex:none;width:28px;height:28px;border-radius:9999px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}
+  .ans button.picked b{background:var(--red);color:var(--white)}
+  .fade{animation:fadeUp .35s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+  /* Result */
+  .res{background:var(--snack);color:var(--white);text-align:center;padding:32px 20px}
+  .res::before{display:none}
+  .res .youre{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .res .emo{font-size:96px;line-height:1.1;margin:8px 0 4px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+  .res h2{font-size:44px;line-height:1.05}
+  .res .te{font-size:22px;font-weight:700;opacity:.9;margin-top:4px}
+  .res .line{font-size:18px;font-weight:600;margin-top:10px;opacity:.95}
+  .traits{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .traits span{background:rgba(255,255,255,.2);border-radius:9999px;padding:6px 12px;font-weight:700;font-size:14px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .mini{background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:16px;position:relative;overflow:hidden}
+  .mini::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--red)}
+  .mini .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mini .e{font-size:32px;margin-top:6px}
+  .mini .n{font-weight:800;font-size:18px;letter-spacing:-.02em}
+  .mini .t{font-size:13px;color:var(--muted);margin-top:2px}
+  #preview{width:100%;max-width:260px;display:block;margin:16px auto 0;border-radius:12px;box-shadow:var(--shadow-lg)}
+  .coach{background:var(--navy);color:var(--white)}
+  .coach::before{display:none}
+  .coach h3{font-size:24px}
+  .coach p{color:rgba(255,255,255,.82)}
+  .kw{display:inline-block;background:var(--red);color:var(--white);font-weight:800;border-radius:6px;padding:0 8px}
+  .linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;display:block;margin:24px auto 0}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px;line-height:1.6}
+  footer b{color:var(--navy)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(100px);background:var(--navy);color:var(--white);padding:12px 20px;border-radius:9999px;font-weight:600;font-size:14px;transition:transform .25s;z-index:10}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (min-width:600px){.hero h1{font-size:36px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ===== Golden 60 end card ===== */
+  .g60{background:#0B0B0D;color:#F5EFE0;border-radius:20px;padding:28px 20px;margin-top:16px;position:relative;overflow:hidden;text-align:center;box-shadow:0 16px 40px rgba(13,27,62,.25)}
+  .g60::before{content:"";position:absolute;inset:-40% -30% auto auto;width:320px;height:320px;background:radial-gradient(circle,rgba(212,175,55,.28),rgba(212,175,55,0) 70%);pointer-events:none}
+  .g60-eye{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D4AF37}
+  .g60-logo{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1;margin-top:10px;letter-spacing:-.01em}
+  .g60-logo em{color:#D4AF37;font-style:italic}
+  .g60-line{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#FFFFFF;margin:14px auto 0;max-width:340px}
+  .g60-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .g60-tags span{border:1px solid rgba(212,175,55,.45);color:#E6C55A;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700}
+  .g60-call{margin-top:12px;font-size:14px;color:rgba(245,239,224,.75)}
+  .g60-call b{color:#D4AF37;white-space:nowrap}
+  .g60 form{margin-top:20px;border-top:1px solid rgba(212,175,55,.3);padding-top:20px;display:grid;gap:10px;text-align:left}
+  .g60 input[type=text],.g60 input[type=tel]{width:100%;min-height:52px;border:1.5px solid rgba(212,175,55,.35);border-radius:12px;background:rgba(255,255,255,.04);color:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:16px;outline:none}
+  .g60 input::placeholder{color:rgba(245,239,224,.4)}
+  .g60 input:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.2)}
+  .g60-k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#D4AF37;margin-top:6px}
+  .g60-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .g60-opts input{position:absolute;opacity:0;pointer-events:none}
+  .g60-opts label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid rgba(212,175,55,.35);border-radius:12px;font-weight:700;font-size:14px;cursor:pointer;color:#F5EFE0;transition:all .15s;user-select:none;text-align:center;padding:6px}
+  .g60-opts input:checked+label{background:#D4AF37;color:#0B0B0D;border-color:#D4AF37}
+  .g60-opts input:focus-visible+label{outline:2px solid #FFFFFF;outline-offset:2px}
+  .g60-err{color:#FF8A84;font-size:14px;font-weight:600;min-height:20px;text-align:center}
+  .g60-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:9999px;background:linear-gradient(180deg,#E6C55A,#C9A22B);color:#0B0B0D;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 24px rgba(212,175,55,.3);transition:transform .12s}
+  .g60-btn:active{transform:scale(.98)}
+  .g60-btn:disabled{opacity:.7}
+  .g60-small{text-align:center;font-size:13px;color:rgba(245,239,224,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Intro -->
+  <section id="v-intro">
+    <div class="hero">
+      <div class="plates" aria-hidden="true"><span>🌶️</span><span>🧆</span><span>🍩</span><span>📜</span><span>🍪</span></div>
+      <div class="eyebrow">Snack test · Telugu edition</div>
+      <h1>Which Telugu snack are you?</h1>
+      <p>The Telugu edition. 8 questions, one honest answer. Then tag the friends who are Pootharekulu.</p>
+      <div class="chips">
+        <span class="chip">⏱ 1 minute</span>
+        <span class="chip">🙅 No sign-up</span>
+        <span class="chip">🔒 Nothing leaves your phone</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>8 snacks. One of them is you.</h3>
+      <p>Garelu, Pootharekulu, Pesarattu, Punugulu, Idli, Mirchi Bajji, Osmania Biscuit or Ulli Pakodi. Answer fast. First instinct wins.</p>
+      <button class="btn btn-red mt16" id="b-start" type="button">Start the test</button>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="v-quiz" hidden>
+    <div class="qtop"><button class="back" id="b-back" type="button">← Back</button><span id="q-count"></span></div>
+    <div class="bar"><i id="q-bar"></i></div>
+    <div id="q-box"></div>
+  </section>
+
+  <!-- Result -->
+  <section id="v-result" hidden aria-live="polite">
+    <div class="card res" id="r-card">
+      <div class="youre">You're a</div>
+      <div class="emo" id="r-emo"></div>
+      <h2 id="r-name"></h2>
+      <div class="te" id="r-te"></div>
+      <div class="line" id="r-line"></div>
+      <div class="traits" id="r-traits"></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">What this says about you</div>
+      <p id="r-about" style="color:var(--navy);font-size:17px"></p>
+    </div>
+
+    <div class="pair">
+      <div class="mini"><div class="k">Best friend</div><div class="e" id="r-bff-e"></div><div class="n" id="r-bff-n"></div><div class="t" id="r-bff-t"></div></div>
+      <div class="mini"><div class="k">Clashes with</div><div class="e" id="r-clash-e"></div><div class="n" id="r-clash-n"></div><div class="t" id="r-clash-t"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="eyebrow">Your snack card</div>
+      <h3 class="mt8">Post it. Tag your <span id="r-tagname"></span> friend.</h3>
+      <img id="preview" alt="Your snack card">
+      <button class="btn btn-red mt16" id="b-share" type="button">Share my snack card</button>
+      <a class="btn btn-ghost mt8" id="b-wa" target="_blank" rel="noopener">Send to the group on WhatsApp</a>
+      <button class="btn btn-ghost mt8" id="b-copy" type="button">Copy link</button>
+    </div>
+
+    <section class="g60" id="g60">
+      <div class="g60-eye">Free · తెలుగులో</div>
+      <div class="g60-logo">Golden <em>60</em></div>
+      <p class="g60-line" id="g60-line"></p>
+      <div class="g60-tags"><span>Health</span><span>Relationships</span><span>Money</span><span>Happiness</span></div>
+      <div class="g60-call" id="g60-call">Live Zoom call · <b>Fri 11 Dec, 8 PM</b></div>
+
+      <form id="g60-form" autocomplete="on" novalidate>
+        <input id="g60-name" type="text" maxlength="40" autocomplete="name" placeholder="Your name" aria-label="Your name">
+        <input id="g60-phone" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="Mobile number" aria-label="Mobile number">
+        <div class="g60-k">Why do you want to join?</div>
+        <div class="g60-opts" id="g60-why" role="radiogroup" aria-label="Why do you want to join?">
+          <input type="radio" name="g60w" id="g60w1" value="Better health"><label for="g60w1">💪 Better health</label>
+          <input type="radio" name="g60w" id="g60w2" value="Happier home"><label for="g60w2">❤️ Happier home</label>
+          <input type="radio" name="g60w" id="g60w3" value="Better money"><label for="g60w3">💰 Better money</label>
+          <input type="radio" name="g60w" id="g60w4" value="All of it"><label for="g60w4">✨ All of it</label>
+        </div>
+        <div class="g60-err" id="g60-err"></div>
+        <button class="g60-btn" id="g60-go" type="submit">Join the Golden 60 group</button>
+        <div class="g60-small">Free. Limited slots.</div>
+      </form>
+    </section>
+
+    <button class="linkbtn" id="b-again" type="button">Take the test again</button>
+  </section>
+
+  <footer>
+    Just for fun. No snacks were harmed.<br>
+    Your answers stay on your phone.<br>
+    Made by <b>Ravi</b> · health coach<br><a href="fun.html" style="color:inherit;font-weight:700">More fun apps →</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Golden 60 settings: edit these ===== */
+const G60 = {
+  groupUrl: "https://chat.whatsapp.com/EAG3wZUGs2l86TRztRS81k?mode=gi_t",
+  sheetUrl: "",   // Google Apps Script web-app URL: saves name, mobile and reason in your Sheet
+  callAt: "2026-12-11T20:00:00+05:30",
+  app: "Telugu Snack Test"
+};
+
+/* ===== Golden 60 end card ===== */
+function g60Fill(o){
+  document.getElementById('g60-line').textContent = o.line;
+  if (Date.now() > new Date(G60.callAt).getTime() + 3 * 3600e3) document.getElementById('g60-call').textContent = 'Limited free slots';
+}
+document.getElementById('g60-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const $g = id => document.getElementById(id);
+  const name = $g('g60-name').value.trim().replace(/\s+/g, ' ');
+  const phone = $g('g60-phone').value.replace(/\D/g, '').replace(/^(91|0)(?=\d{10}$)/, '');
+  const why = document.querySelector('#g60-why input:checked');
+  const err = t => { $g('g60-err').textContent = t; };
+  if (name.length < 2) { err('Please enter your name.'); $g('g60-name').focus(); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { err('Please enter a valid 10-digit mobile number.'); $g('g60-phone').focus(); return; }
+  if (!why) { err('Pick why you want to join.'); return; }
+  err('');
+  if (G60.sheetUrl) {
+    try { fetch(G60.sheetUrl, {method:'POST', mode:'no-cors', keepalive:true, body: JSON.stringify({name, phone, reason: why.value, app: G60.app})}); } catch(x) {}
+  }
+  $g('g60-go').disabled = true; $g('g60-go').textContent = 'Opening WhatsApp…';
+  setTimeout(() => { location.href = G60.groupUrl; }, 500);
+  setTimeout(() => { $g('g60-go').disabled = false; $g('g60-go').textContent = 'Join the Golden 60 group'; }, 4000);
+});
+
+/* ===== Snacks (Telugu states) ===== */
+const SNACKS = {
+  garelu:  {name:'Garelu', te:'గారెలు', emoji:'🍩', color:'#B7791F',
+    line:'Every festival needs you. Crispy outside, soft inside.',
+    traits:['Reliable','Feeds everyone','Hides feelings inside'],
+    about:"You show up for everyone. When plans fall apart, people call you first. You keep the spicy stuff inside and only open up over chai.",
+    bff:'osmania', clash:'idli',
+    twist:'Festival garelu are fine. Everyday garelu are the problem. Have 2 with a big bowl of sambar or perugu, not 5 with chutney.',
+    g60:'You take care of everyone. Golden 60 is the one place where someone takes care of you.'},
+  pootharekulu: {name:'Pootharekulu', te:'పూతరేకులు', emoji:'📜', color:'#E8601C',
+    line:'Paper-thin skin. Sweet inside. Many, many layers.',
+    traits:['Dramatic','Sweet talker','Sensitive'],
+    about:"Every story sounds better when you tell it. Small things hurt you, but you forgive fast. People need years to understand all your layers.",
+    bff:'garelu', clash:'mirchi',
+    twist:"Your sweet craving isn't weak willpower. A protein breakfast (eggs, pesarattu, paneer) makes the 4 pm sugar craving much smaller.",
+    g60:'You feel things deeply. The happiness and relationship sessions are made for people like you.'},
+  pesarattu: {name:'Pesarattu', te:'పెసరట్టు', emoji:'🫓', color:'#3F8F2A',
+    line:'Up at 6. Full of protein. Upma tucked inside.',
+    traits:['Early riser','Planner','Secretly healthy'],
+    about:"You're the friend with the plan and the backup plan. People think you're strict. You're just organised. Breakfast is your best hour.",
+    bff:'idli', clash:'punugulu',
+    twist:"You already eat one of the best Telugu breakfasts. Moong dal is real protein. On weekdays, skip the upma inside and add an egg or paneer on the side.",
+    g60:'You like plans. Golden 60 gives you one for 2027: health, money and family, together.'},
+  punugulu: {name:'Punugulu', te:'పునుగులు', emoji:'🧆', color:'#6C4BD8',
+    line:'Small, round, and nobody stops at one.',
+    traits:['Impulsive','Fun','Always "one more"'],
+    about:"You say yes before the plan is even finished. Life with you is never boring. You live for the roadside bandi at 6 pm.",
+    bff:'mirchi', clash:'pesarattu',
+    twist:"Punugulu are leftover batter, deep fried. One small plate with chutney is fine. Keep it the evening snack, not the dinner.",
+    g60:'You have energy for everything. Golden 60 helps you point it at what matters in 2027.'},
+  idli:    {name:'Idli', te:'ఇడ్లీ', emoji:'☁️', color:'#3B7DD8',
+    line:'Soft, simple, gets along with every chutney.',
+    traits:['Calm','Good listener','Zero drama'],
+    about:"You're the friend people call at 2 am. You take everyone's stress and somehow stay calm. Honestly, the most underrated person in the group.",
+    bff:'pesarattu', clash:'garelu',
+    twist:'Idli is light, but 6 idlis with ghee and karam podi is a lot of rice. Have 3, with sambar and an egg or sprouts.',
+    g60:'You hold everyone together. Golden 60 is time that is only for you.'},
+  mirchi:  {name:'Mirchi Bajji', te:'మిర్చి బజ్జీ', emoji:'🌶️', color:'#C8102E',
+    line:'Says what everyone is thinking. Out loud. At the wrong time.',
+    traits:['Blunt','Brave','Hot-headed'],
+    about:"Guntur karam runs in your blood. People are scared of you for a week, then they can't live without you. Rain makes you emotional. You'll deny it.",
+    bff:'punugulu', clash:'pootharekulu',
+    twist:"The chilli isn't the problem. The besan and oil are. Have 2, not 6, after a lunch with enough protein.",
+    g60:"You're honest. Golden 60 is honest with you too: real numbers, real plans."},
+  osmania: {name:'Osmania Biscuit', te:'ఉస్మానియా బిస్కెట్', emoji:'🍪', color:'#C98B00',
+    line:"Irani chai's oldest friend. Simple, reliable, always there.",
+    traits:['Loyal','No fuss','Nostalgic'],
+    about:"You've been the same since college, and that's a compliment. You don't need fancy. Everyone trusts you. Elders love you.",
+    bff:'garelu', clash:'mirchi',
+    twist:'Two biscuits become eight when you dunk without counting. Put them on a plate first. Swap one chai break for roasted chana or a fruit.',
+    g60:"You're steady. Golden 60 helps you build steady habits for health and money too."},
+  pakodi:  {name:'Ulli Pakodi', te:'ఉల్లిపకోడి', emoji:'🧅', color:'#2C7A8C',
+    line:'Comes alive when it rains. Romantic, warm, a little oily.',
+    traits:['Romantic','Moody','Comfort person'],
+    about:"You have a song for every kind of weather. Rain makes you call old friends. You're the warm hug everyone needs, with extra chutney.",
+    bff:'osmania', clash:'pesarattu',
+    twist:'Rainy-day pakodi is a ritual. Make a small batch, use less oil, and add palak or paneer to the batter.',
+    g60:'You care about your people. The relationship sessions are about exactly that.'}
+};
+
+/* ===== Questions: each answer = [main snack (2 pts), second snack (1 pt)] ===== */
+const QS = [
+  {q:"It's 5 pm at work. You…", a:[
+    ['Run to the Irani café with the gang', 'garelu','punugulu'],
+    ['Osmania biscuits with chai at the desk', 'osmania','idli'],
+    ['Already planning dinner', 'pesarattu','mirchi'],
+    ["Say 'not hungry', then eat everyone's snacks", 'pakodi','pootharekulu']]},
+  {q:'Your friends describe you as…', a:[
+    ['The planner', 'pesarattu','idli'],
+    ['The drama', 'pootharekulu','mirchi'],
+    ['The one everyone calls', 'garelu','osmania'],
+    ['The wild card', 'punugulu','pakodi']]},
+  {q:'It starts raining. Your plan?', a:[
+    ['Hot pakodi and old Ilaiyaraaja songs', 'pakodi','pootharekulu'],
+    ['Go out. Street food in the rain', 'punugulu','mirchi'],
+    ['Blanket and a series', 'idli','garelu'],
+    ['Same routine. Rain or not', 'osmania','pesarattu']]},
+  {q:'Late-night hunger hits. You…', a:[
+    ['Make Maggi. No thinking', 'garelu','punugulu'],
+    ['Find something sweet in the fridge', 'pootharekulu','osmania'],
+    ['Eat spicy mixture from the packet', 'mirchi','pakodi'],
+    ['Sleep. Hunger can wait', 'pesarattu','idli']]},
+  {q:'In the family WhatsApp group, you…', a:[
+    ['Send good morning flowers', 'idli','osmania'],
+    ['Start the argument', 'mirchi','pootharekulu'],
+    ['Plan the trip that never happens', 'pakodi','punugulu'],
+    ["Reply 'haha' to everything", 'garelu','pesarattu']]},
+  {q:'When you are stressed, you…', a:[
+    ['Eat everything in sight', 'pakodi','garelu'],
+    ['Forget to eat at all', 'mirchi','pesarattu'],
+    ['Need something sweet. Now', 'pootharekulu','osmania'],
+    ['Keep nibbling all day', 'idli','punugulu']]},
+  {q:'Sunday morning looks like…', a:[
+    ['Up at 6. Filter coffee', 'pesarattu','idli'],
+    ['Biryani lunch at 2 pm', 'pootharekulu','garelu'],
+    ['Gym first, cheat meal after', 'punugulu','mirchi'],
+    ['Chai, newspaper, no hurry', 'osmania','pakodi']]},
+  {q:'Pick a superpower.', a:[
+    ['Make anyone feel at home', 'osmania','garelu'],
+    ['Never get tired', 'punugulu','pesarattu'],
+    ['Win every argument', 'mirchi','pootharekulu'],
+    ['Fix any bad mood', 'idli','pakodi']]}
+];
+
+/* ===== State ===== */
+let picks = [], idx = 0, R;
+const $ = id => document.getElementById(id);
+const views = ['v-intro','v-quiz','v-result'];
+function go(v){ views.forEach(x => $(x).hidden = x !== v); window.scrollTo({top:0}); }
+
+function renderQ(){
+  const Q = QS[idx];
+  $('q-count').textContent = `${idx + 1} / ${QS.length}`;
+  $('q-bar').style.width = (idx / QS.length * 100) + '%';
+  $('b-back').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  $('q-box').innerHTML = `<div class="fade"><h2 class="q">${Q.q}</h2><div class="ans">${
+    Q.a.map((a, i) => `<button type="button" data-i="${i}" class="${picks[idx] === i ? 'picked' : ''}"><b>${'ABCD'[i]}</b>${a[0]}</button>`).join('')
+  }</div></div>`;
+}
+$('q-box').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if (!b) return;
+  picks[idx] = +b.dataset.i;
+  b.classList.add('picked');
+  setTimeout(() => {
+    if (idx < QS.length - 1) { idx++; renderQ(); }
+    else { $('q-bar').style.width = '100%'; showResult(); }
+  }, 220);
+});
+$('b-back').addEventListener('click', () => { if (idx > 0) { idx--; renderQ(); } });
+$('b-start').addEventListener('click', () => { picks = []; idx = 0; renderQ(); go('v-quiz'); });
+$('b-again').addEventListener('click', () => { picks = []; idx = 0; renderQ(); go('v-quiz'); });
+
+/* ===== Score ===== */
+function score(){
+  const pts = {}, last = {};
+  Object.keys(SNACKS).forEach(k => { pts[k] = 0; last[k] = -1; });
+  picks.forEach((p, qi) => {
+    const [, a, b] = QS[qi].a[p];
+    pts[a] += 2; pts[b] += 1; last[a] = qi;
+  });
+  // Highest points wins; tie goes to the snack picked most recently as main.
+  return Object.keys(pts).sort((x, y) => pts[y] - pts[x] || last[y] - last[x])[0];
+}
+
+function showResult(){
+  const key = score(), S = SNACKS[key], bff = SNACKS[S.bff], clash = SNACKS[S.clash];
+  R = {key, S, bff, clash};
+  document.documentElement.style.setProperty('--snack', S.color);
+  $('r-emo').textContent = S.emoji;
+  $('r-name').textContent = S.name;
+  $('r-te').textContent = S.te;
+  $('r-line').textContent = S.line;
+  $('r-traits').innerHTML = S.traits.map(t => `<span>${t}</span>`).join('');
+  $('r-about').textContent = S.about;
+  $('r-bff-e').textContent = bff.emoji; $('r-bff-n').textContent = bff.name; $('r-bff-t').textContent = `Tag your ${bff.name}`;
+  $('r-clash-e').textContent = clash.emoji; $('r-clash-n').textContent = clash.name; $('r-clash-t').textContent = `Keep your distance`;
+  $('r-tagname').textContent = bff.name;
+  const msg = `I'm a ${S.name} ${S.emoji} "${S.line}" Which Telugu snack are you? ${pageUrl()}`;
+  $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  g60Fill({ line: `Every ${S.name} deserves a better 2027.` });
+  go('v-result');
+  drawCard();
+}
+
+function pageUrl(){ return location.origin + location.pathname; }
+function shortUrl(){ return (location.host + location.pathname).replace(/\/index\.html$/,'').replace(/\/$/,''); }
+
+/* ===== Share card 1080x1920 ===== */
+const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1920;
+const FONT = getComputedStyle(document.documentElement).getPropertyValue('--font');
+const EMOJI = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function wrap(c, text, x, y, maxW, lh){
+  const words = text.split(' '); let line = '', lines = [];
+  words.forEach(w => { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  lines.push(line); lines.forEach((l, i) => c.fillText(l, x, y + i * lh)); return lines.length;
+}
+function fit(c, text, weight, max, maxW){ let s = max; do { c.font = `${weight} ${s}px ${FONT}`; s -= 4; } while (c.measureText(text).width > maxW && s > 30); }
+
+function drawCard(){
+  const c = canvas.getContext('2d'), W = 1080, {S, bff, clash} = R;
+  c.fillStyle = S.color; c.fillRect(0, 0, W, 1920);
+  // Soft circles
+  c.fillStyle = 'rgba(255,255,255,.08)';
+  c.beginPath(); c.arc(960, 220, 300, 0, Math.PI*2); c.fill();
+  c.beginPath(); c.arc(80, 1500, 260, 0, Math.PI*2); c.fill();
+
+  c.textAlign = 'center'; c.fillStyle = '#FFFFFF';
+  c.font = `800 40px ${FONT}`; if ('letterSpacing' in c) c.letterSpacing = '6px';
+  c.fillText("I'M A", W/2, 220); if ('letterSpacing' in c) c.letterSpacing = '0px';
+
+  c.font = `300px ${EMOJI}`; c.fillText(S.emoji, W/2, 590);
+  fit(c, S.name, 800, 150, 960); c.fillText(S.name, W/2, 790);
+  c.font = `700 56px ${FONT}`; c.fillStyle = 'rgba(255,255,255,.9)'; c.fillText(S.te, W/2, 870);
+
+  c.font = `600 46px ${FONT}`; c.fillStyle = 'rgba(255,255,255,.95)';
+  const n = wrap(c, S.line, W/2, 960, 880, 60);
+
+  // Traits
+  let y = 960 + n * 60 + 40;
+  c.font = `700 38px ${FONT}`;
+  const ws = S.traits.map(t => c.measureText(t).width + 56), total = ws.reduce((a,b)=>a+b,0) + (ws.length-1)*16;
+  if (total <= 980) {
+    let x = W/2 - total/2;
+    S.traits.forEach((t, i) => { rr(c, x, y, ws[i], 76, 38); c.fillStyle = 'rgba(255,255,255,.22)'; c.fill(); c.fillStyle = '#FFFFFF'; c.fillText(t, x + ws[i]/2, y + 51); x += ws[i] + 16; });
+    y += 76;
+  } else {
+    S.traits.forEach(t => { const w = c.measureText(t).width + 56; rr(c, W/2-w/2, y, w, 76, 38); c.fillStyle = 'rgba(255,255,255,.22)'; c.fill(); c.fillStyle = '#FFFFFF'; c.fillText(t, W/2, y + 51); y += 92; });
+    y -= 16;
+  }
+
+  // Best friend / clash panels
+  y = Math.max(y + 50, 1300);
+  [['BEST FRIEND', bff, 80], ['CLASHES WITH', clash, 560]].forEach(([k, s, x]) => {
+    rr(c, x, y, 440, 300, 32); c.fillStyle = 'rgba(13,27,62,.28)'; c.fill();
+    c.fillStyle = 'rgba(255,255,255,.75)'; c.font = `800 28px ${FONT}`; c.fillText(k, x + 220, y + 60);
+    c.font = `100px ${EMOJI}`; c.fillText(s.emoji, x + 220, y + 180);
+    c.fillStyle = '#FFFFFF'; fit(c, s.name, 800, 48, 400); c.fillText(s.name, x + 220, y + 255);
+  });
+
+  c.fillStyle = '#FFFFFF'; c.font = `800 48px ${FONT}`; c.fillText('Which Telugu snack are you?', W/2, 1790);
+  c.font = `600 34px ${FONT}`; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText(shortUrl() || 'Snack test', W/2, 1850);
+  $('preview').src = canvas.toDataURL('image/png');
+}
+
+/* ===== Share actions ===== */
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 1800); }
+$('b-share').addEventListener('click', () => {
+  canvas.toBlob(async blob => {
+    const file = new File([blob], 'my-snack.png', {type:'image/png'});
+    const text = `I'm a ${R.S.name} ${R.S.emoji} Which Telugu snack are you? ${pageUrl()}`;
+    if (navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file], text}); } catch(e){} }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-snack.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('Card saved. Post it to your story.'); }
+  }, 'image/png');
+});
+$('b-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(pageUrl()); toast('Link copied'); } catch(e){ toast(pageUrl()); } });
+</script>
+</body>
+</html>
