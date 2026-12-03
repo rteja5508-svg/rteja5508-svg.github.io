@@ -124,6 +124,10 @@
   .g60-logo{font-family:Georgia,"Times New Roman",serif;font-size:52px;line-height:1;margin-top:10px;letter-spacing:-.01em}
   .g60-logo em{color:#D4AF37;font-style:italic}
   .g60-line{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.35;color:#FFFFFF;margin:14px auto 0;max-width:340px}
+  .g60-why{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:16px;margin-top:16px;text-align:left}
+  .g60-why ul{list-style:none;margin-top:10px;display:grid;gap:8px}
+  .g60-why li{position:relative;padding-left:24px;color:rgba(245,239,224,.92);font-size:15px;line-height:1.45}
+  .g60-why li::before{content:"✦";position:absolute;left:2px;top:0;color:#D4AF37}
   .g60-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
   .g60-tags span{border:1px solid rgba(212,175,55,.45);color:#E6C55A;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700}
   .g60-call{margin-top:12px;font-size:14px;color:rgba(245,239,224,.75)}
@@ -240,6 +244,10 @@
       <div class="g60-eye">Free · తెలుగులో</div>
       <div class="g60-logo">Golden <em>60</em></div>
       <p class="g60-line" id="g60-line"></p>
+      <div class="g60-why">
+        <div class="g60-k">Why you need Golden 60</div>
+        <ul id="g60-list"></ul>
+      </div>
       <div class="g60-tags"><span>Health</span><span>Relationships</span><span>Money</span><span>Happiness</span></div>
       <div class="g60-call" id="g60-call">Live Zoom call · <b>Fri 11 Dec, 8 PM</b></div>
 
@@ -283,6 +291,8 @@ const G60 = {
 /* ===== Golden 60 end card ===== */
 function g60Fill(o){
   document.getElementById('g60-line').textContent = o.line;
+  const ul = document.getElementById('g60-list'); ul.innerHTML = '';
+  (o.why || []).filter(Boolean).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
   if (Date.now() > new Date(G60.callAt).getTime() + 3 * 3600e3) document.getElementById('g60-call').textContent = 'Limited free slots';
 }
 document.getElementById('g60-form').addEventListener('submit', e => {
@@ -496,7 +506,15 @@ function showResult(fresh){
   $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`${other}, our next fight: ${R.main.topic} 🥊 ${R.main.when}. Winner: ${R.main.winner}. Peace score ${R.pct}%. See it all: ${resLink}`);
   $('b-dare').href = 'https://wa.me/?text=' + encodeURIComponent(`We just found out our next fight is about "${R.main.topic}" 🥊 Find out yours: ${pageUrl()}`);
 
-  g60Fill({ line: `${G.a} & ${G.b}, make 2027 your best year together.` });
+  const g60money = R.items.find(it => it.q.id === 'money').gap > 0;
+  g60Fill({
+    line: `${G.a} & ${G.b}: peace score ${R.pct}%.`,
+    why: [
+      F ? `Your next fight: "${F.q.fight}". Small fights like this add up.` : 'You agree on everything. Keep it that way when life gets busy.',
+      R.pct < 60 ? 'Golden 60 helps couples fight less and understand each other more.' : 'Golden 60 helps you make a good team even better.',
+      g60money ? 'You see money differently. Golden 60 helps you plan 2027 as a team.' : 'You agree on money. Golden 60 helps you grow it in 2027.'
+    ]
+  });
   history.replaceState(null, '', '#r=' + enc({a:G.a, b:G.b, A:G.A, B:G.B}));
   go('v-result');
   drawCard();
