@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drone Show: put any photo in the night sky</title>
+<meta name="description" content="Upload a photo. 1,400 drones light it up over the city at night. Add a name, then save it as a video.">
+<meta property="og:title" content="Drone Show ✨ Put any photo in the night sky">
+<meta property="og:description" content="Upload a photo. 1,400 drones light it up over the city. Save it as a video.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05040B">
+<link rel="icon" href="drone-show.svg">
+<style>
+  :root{
+    --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ink:#F4EEFF; --soft:#B9B0D3; --gold:#FFD36B; --pink:#FF5D8F; --line:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html,body{height:100%;background:#04030A;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;overflow:hidden}
+  #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #sky{width:min(100vw, calc(100vh * 9 / 16));width:min(100vw, calc(100dvh * 9 / 16));aspect-ratio:9/16;display:block}
+
+  .panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px, calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto;
+    background:rgba(14,11,28,.82);border:1px solid var(--line);border-radius:24px;padding:24px 20px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 60px rgba(0,0,0,.55)}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:8px 0 6px}
+  .sub{color:var(--soft);font-size:15px;font-weight:500}
+  .drop{display:flex;align-items:center;gap:14px;margin-top:18px;border:1.5px dashed rgba(255,211,107,.5);border-radius:18px;padding:14px;cursor:pointer;min-height:84px;position:relative;transition:border-color .15s}
+  .drop:hover{border-color:var(--gold)}
+  .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .drop .ph{width:56px;height:56px;border-radius:14px;background:rgba(255,211,107,.12);display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;overflow:hidden}
+  .drop .ph img{width:100%;height:100%;object-fit:cover}
+  .drop b{display:block;font-size:16px}
+  .drop span{color:var(--soft);font-size:13.5px}
+  label.f{display:block;font-weight:600;font-size:14px;color:var(--soft);margin:16px 0 6px}
+  input[type=text]{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:rgba(255,255,255,.05);color:#fff;padding:12px 14px;font-family:inherit;font-size:16px;outline:none}
+  input[type=text]:focus{border-color:var(--gold)}
+  input[type=text]::placeholder{color:rgba(255,255,255,.35)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border:1.5px solid var(--line);border-radius:14px;font-weight:700;font-size:14px;cursor:pointer;user-select:none;transition:all .15s}
+  .seg input:checked+label{border-color:var(--gold);background:rgba(255,211,107,.14);color:var(--gold)}
+  .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:18px;border:0;border-radius:9999px;background:linear-gradient(180deg,#FFE08A,#F4B73E);color:#1A1200;font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 10px 28px rgba(244,183,62,.35);transition:transform .12s}
+  .go:active{transform:scale(.98)}
+  .go:disabled{opacity:.6}
+  .link{display:block;margin:12px auto 0;background:none;border:0;color:var(--soft);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+  .err{color:#FF8A84;font-size:14px;font-weight:600;margin-top:10px;text-align:center;min-height:0}
+  .foot{text-align:center;color:rgba(185,176,211,.75);font-size:12.5px;margin-top:14px;line-height:1.6}
+  .foot a{color:inherit;font-weight:700}
+
+  #controls{position:fixed;left:50%;bottom:max(18px, env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(440px, calc(100% - 24px))}
+  #controls button{flex:1;min-width:110px;min-height:50px;border-radius:9999px;border:1px solid var(--line);background:rgba(14,11,28,.85);color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #controls button.pri{background:linear-gradient(180deg,#FFE08A,#F4B73E);color:#1A1200;border:0}
+  #rec{position:fixed;left:50%;top:max(16px, env(safe-area-inset-top));transform:translateX(-50%);background:rgba(14,11,28,.88);border:1px solid var(--line);border-radius:9999px;padding:10px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+  #rec i{width:10px;height:10px;border-radius:50%;background:#FF3B30;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .toast{position:fixed;left:50%;top:24px;transform:translateX(-50%) translateY(-120px);background:#fff;color:#111;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;transition:transform .25s;z-index:5}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="sky" width="720" height="1280" aria-label="Drone show in the night sky"></canvas></div>
+
+<section class="panel" id="start">
+  <div class="eyebrow">✨ Drone show</div>
+  <h1>Put any photo in the night sky.</h1>
+  <p class="sub">1,400 drones light it up over the city. Add a name, then save it as a video.</p>
+
+  <label class="drop" id="drop">
+    <input type="file" id="file" accept="image/*">
+    <span class="ph" id="ph">📷</span>
+    <span><b id="drop-t">Choose a photo</b><span id="drop-s">A face works best. Close-up, good light.</span></span>
+  </label>
+
+  <label class="f" for="name">Name or message <span style="font-weight:400">(optional)</span></label>
+  <input type="text" id="name" maxlength="22" placeholder="e.g. Happy Birthday Amma">
+
+  <label class="f">Drone colours</label>
+  <div class="seg">
+    <input type="radio" name="tone" id="t-photo" value="photo" checked><label for="t-photo">🎨 Photo colours</label>
+    <input type="radio" name="tone" id="t-gold" value="gold"><label for="t-gold">✨ Gold</label>
+  </div>
+
+  <div class="err" id="err"></div>
+  <button class="go" id="go" type="button">Start the show</button>
+  <button class="link" id="heart" type="button">No photo? Use a heart</button>
+  <div class="foot">Your photo never leaves your phone.<br><a href="fun.html">More fun apps →</a></div>
+</section>
+
+<div id="controls" hidden>
+  <button id="replay" type="button">↺ Replay</button>
+  <button id="save" type="button" class="pri">⬇ Save video</button>
+  <button id="again" type="button">New show</button>
+</div>
+<div id="rec" hidden><i></i><span id="rec-t">Recording your video…</span></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= Setup ================= */
+const W = 720, H = 1280, N = 1400;
+const cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+const FONT = getComputedStyle(document.documentElement).getPropertyValue('--font');
+
+/* Small seeded random so the city looks the same every time */
+function rng(seed){ return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+
+/* ================= Background: sky, stars, skyline ================= */
+const bg = document.createElement('canvas'); bg.width = W; bg.height = H;
+const stars = [];
+(function paintBackground(){
+  const b = bg.getContext('2d'), r = rng(7);
+  const g = b.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#04030C'); g.addColorStop(.55, '#0B0820'); g.addColorStop(.78, '#24123F'); g.addColorStop(.86, '#3A1A4E'); g.addColorStop(1, '#0A0612');
+  b.fillStyle = g; b.fillRect(0, 0, W, H);
+  const glow = b.createRadialGradient(W/2, 1060, 10, W/2, 1060, 520);
+  glow.addColorStop(0, 'rgba(255,120,170,.22)'); glow.addColorStop(1, 'rgba(255,120,170,0)');
+  b.fillStyle = glow; b.fillRect(0, 0, W, H);
+  for (let i = 0; i < 140; i++) stars.push({x: r() * W, y: r() * 880, s: r() * 1.3 + .3, p: r() * 6.28, k: .5 + r() * 1.5});
+  // Skyline
+  let x = -10;
+  while (x < W + 10) {
+    const bw = 30 + r() * 60, bh = 70 + r() * 190 * (1 - Math.abs(x - W/2) / W * .6);
+    const top = 1135 - bh;
+    b.fillStyle = r() < .5 ? '#090611' : '#0D0918';
+    b.fillRect(x, top, bw, H - top);
+    if (r() < .25) { b.fillRect(x + bw/2 - 1, top - 26, 2, 26); }
+    for (let wy = top + 10; wy < 1130; wy += 14) for (let wx = x + 6; wx < x + bw - 8; wx += 11) {
+      if (r() < .16) { b.fillStyle = r() < .7 ? 'rgba(255,214,150,.55)' : 'rgba(170,200,255,.45)'; b.fillRect(wx, wy, 4, 6); }
+    }
+    x += bw + 2 + r() * 6;
+  }
+  // Water reflection band
+  const w = b.createLinearGradient(0, 1135, 0, H);
+  w.addColorStop(0, '#120A22'); w.addColorStop(1, '#05030A');
+  b.fillStyle = w; b.fillRect(0, 1135, W, H - 1135);
+})();
+
+/* ================= Drone glow sprites (cached per colour) ================= */
+const sprites = new Map();
+function sprite(r, g, b){
+  const key = (r >> 5) << 10 | (g >> 5) << 5 | (b >> 5);
+  let s = sprites.get(key);
+  if (s) return s;
+  const qr = (r >> 5) * 32 + 16, qg = (g >> 5) * 32 + 16, qb = (b >> 5) * 32 + 16;
+  s = document.createElement('canvas'); s.width = s.height = 28;
+  const c = s.getContext('2d'), gr = c.createRadialGradient(14, 14, 0, 14, 14, 14);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(.12, `rgba(${Math.min(255, qr + 90)},${Math.min(255, qg + 90)},${Math.min(255, qb + 90)},1)`);
+  gr.addColorStop(.3, `rgba(${qr},${qg},${qb},.55)`);
+  gr.addColorStop(1, `rgba(${qr},${qg},${qb},0)`);
+  c.fillStyle = gr; c.fillRect(0, 0, 28, 28);
+  sprites.set(key, s); return s;
+}
+
+/* ================= Formations ================= */
+// A formation is N points: {x, y, r, g, b, a}. Points are sorted along a Z-curve so
+// drone i always moves to a nearby spot in the next shape. That keeps the morph smooth.
+function morton(x, y){
+  let k = 0;
+  for (let i = 0; i < 10; i++) k |= ((x >> i) & 1) << (2 * i) | ((y >> i) & 1) << (2 * i + 1);
+  return k;
+}
+function finish(pts){
+  const r = rng(99);
+  if (!pts.length) pts = [{x: W/2, y: 500, r: 255, g: 255, b: 255, a: 0}];
+  // Shuffle, then cut to N, or pad with hidden copies.
+  for (let i = pts.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pts[i], pts[j]] = [pts[j], pts[i]]; }
+  if (pts.length > N) pts = pts.slice(0, N);
+  const real = pts.length;
+  for (let i = 0; pts.length < N; i++) { const p = pts[i % real]; pts.push({...p, a: 0}); }
+  pts.forEach(p => p.k = morton(Math.max(0, Math.min(1023, p.x / H * 1023 | 0)), Math.max(0, Math.min(1023, p.y / H * 1023 | 0))));
+  return pts.sort((m, n) => m.k - n.k);
+}
+function groundPts(){
+  const pts = [], cols = 50, rows = N / cols;
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++)
+    pts.push({x: 60 + i * (600 / (cols - 1)), y: 1150 + j * 5.5, r: 255, g: 230, b: 200, a: .22});
+  return finish(pts);
+}
+function cloudPts(){
+  const r = rng(3), pts = [];
+  for (let i = 0; i < N; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r());
+    pts.push({x: 360 + Math.cos(a) * d * 300, y: 480 + Math.sin(a) * d * 330, r: 255, g: 236, b: 210, a: .45 + r() * .5});
+  }
+  return finish(pts);
+}
+function heartPts(n, cx, cy, size, col){
+  const r = rng(5), pts = [], outline = Math.round(n * .3);
+  const s = size / 34;
+  for (let i = 0; i < outline; i++) {
+    const t = i / outline * Math.PI * 2;
+    pts.push({x: cx + 16 * Math.pow(Math.sin(t), 3) * s, y: cy - (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * s, r: col[0], g: col[1], b: col[2], a: 1});
+  }
+  // Fill the inside on an even grid, like real drone formations.
+  // Point-in-heart test against the same outline curve (in units of s, inset a little).
+  const poly = []; for (let i = 0; i < 120; i++) { const t = i / 120 * Math.PI * 2; poly.push([16 * Math.pow(Math.sin(t), 3) * .93, (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * .93 - .4]); }
+  const inH = (x, y) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+  const fill = st => { const out = [];
+    for (let y = 13, row = 0; y > -18; y -= st, row++) for (let x = -17 + (row % 2 ? st / 2 : 0); x < 17; x += st)
+      if (inH(x, y)) out.push({x, y});
+    return out; };
+  let hLo = .1, hHi = 8; const want = n - outline;
+  for (let k = 0; k < 30; k++) { const m = (hLo + hHi) / 2; if (fill(m).length > want) hLo = m; else hHi = m; }
+  for (const q of fill(hHi)) pts.push({x: cx + q.x * s + (r() - .5) * 1.5, y: cy - q.y * s, r: col[0], g: col[1], b: col[2], a: .45 + .3 * (1 - Math.hypot(q.x, q.y) / 18)});
+  return pts;
+}
+function textPts(text, n, cx, cy, maxW, maxH, col){
+  const c = document.createElement('canvas'); c.width = W; c.height = 400;
+  const t = c.getContext('2d');
+  let size = 180;
+  do { t.font = `800 ${size}px ${FONT}`; size -= 4; } while ((t.measureText(text).width > maxW || size * .9 > maxH) && size > 30);
+  t.fillStyle = '#fff'; t.textAlign = 'center'; t.textBaseline = 'middle';
+  t.fillText(text, W/2, 200);
+  const d = t.getImageData(0, 0, W, 400).data;
+  let step = 4, pts = [];
+  for (let tries = 0; tries < 6; tries++) {
+    pts = [];
+    for (let y = 0; y < 400; y += step) for (let x = 0; x < W; x += step)
+      if (d[(y * W + x) * 4 + 3] > 140) pts.push({x: x - W/2 + cx, y: y - 200 + cy, r: col[0], g: col[1], b: col[2], a: 1});
+    const ratio = pts.length / n;
+    if (ratio > .9 && ratio < 1.6) break;
+    step = Math.max(2, Math.round(step * Math.sqrt(ratio / 1.15)));
+  }
+  return pts;
+}
+
+/* Turn a photo into lit points: outlines + bright areas, centre weighted. */
+function photoPts(img, n, box, tone){
+  const S = 112, c = document.createElement('canvas'); c.width = c.height = S;
+  const t = c.getContext('2d', {willReadFrequently: true});
+  const iw = img.naturalWidth, ih = img.naturalHeight, side = Math.min(iw, ih);
+  const sx = (iw - side) / 2, sy = ih > iw ? Math.max(0, Math.min(ih - side, ih * .42 - side / 2)) : (ih - side) / 2;
+  t.drawImage(img, sx, sy, side, side, 0, 0, S, S);
+  const d = t.getImageData(0, 0, S, S).data;
+  const L = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) L[i] = (.299 * d[i*4] + .587 * d[i*4+1] + .114 * d[i*4+2]) / 255;
+  // Stretch contrast between the 3rd and 97th percentile
+  const sorted = Float32Array.from(L).sort(), lo = sorted[Math.floor(S*S*.03)], hi = sorted[Math.floor(S*S*.97)] || 1;
+  for (let i = 0; i < S * S; i++) L[i] = Math.min(1, Math.max(0, (L[i] - lo) / Math.max(.05, hi - lo)));
+  // Light blur
+  const B = new Float32Array(S * S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    let s = 0, k = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const xx = x + i, yy = y + j; if (xx >= 0 && yy >= 0 && xx < S && yy < S) { s += L[yy*S+xx]; k++; } }
+    B[y*S+x] = s / k;
+  }
+  // Edges (Sobel)
+  const E = new Float32Array(S * S); let emax = 0;
+  for (let y = 1; y < S - 1; y++) for (let x = 1; x < S - 1; x++) {
+    const p = (i, j) => B[(y + j) * S + (x + i)];
+    const gx = -p(-1,-1) - 2*p(-1,0) - p(-1,1) + p(1,-1) + 2*p(1,0) + p(1,1);
+    const gy = -p(-1,-1) - 2*p(0,-1) - p(1,-1) + p(-1,1) + 2*p(0,1) + p(1,1);
+    const e = Math.hypot(gx, gy); E[y*S+x] = e; if (e > emax) emax = e;
+  }
+  // Lay drones on a regular grid (like a real drone-show portrait); brightness follows the photo.
+  const r = rng(11), inside = (u, v) => Math.hypot(u, v * .9) < .47;
+  const grid = st => { const out = [];
+    for (let y = st / 2, row = 0; y < S; y += st, row++) for (let x = st / 2 + (row % 2 ? st / 2 : 0); x < S; x += st)
+      if (inside(x / S - .5, y / S - .5)) out.push({x, y});
+    return out; };
+  let gLo = .5, gHi = 12;
+  for (let k = 0; k < 30; k++) { const m = (gLo + gHi) / 2; if (grid(m).length > n) gLo = m; else gHi = m; }
+  const cells = grid(gHi);
+  // Local contrast: compare each pixel with its wide surroundings, so eyes, nose and mouth stand out
+  // even when the background is brighter than the face.
+  const BIG = new Float32Array(S * S), RAD = 9, tmp = new Float32Array(S * S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { let s2 = 0, k = 0; for (let i = -RAD; i <= RAD; i++) { const xx = x + i; if (xx >= 0 && xx < S) { s2 += B[y*S+xx]; k++; } } tmp[y*S+x] = s2 / k; }
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { let s2 = 0, k = 0; for (let j = -RAD; j <= RAD; j++) { const yy = y + j; if (yy >= 0 && yy < S) { s2 += tmp[yy*S+x]; k++; } } BIG[y*S+x] = s2 / k; }
+  const LF = new Float32Array(S * S);
+  for (let i = 0; i < S * S; i++) LF[i] = Math.min(1, Math.max(0, .4 * B[i] + .6 * (.5 + 2.2 * (B[i] - BIG[i]))));
+  const pts = [], at = (x, y) => (Math.min(S - 1, Math.max(0, Math.round(y))) * S + Math.min(S - 1, Math.max(0, Math.round(x))));
+  for (const c of cells) {
+    const i = at(c.x, c.y), L0 = LF[i], e = Math.min(1, E[i] / (emax * .6 || 1));
+    const u = c.x / S - .5, v = c.y / S - .5, edge = Math.max(0, 1 - Math.max(0, Math.hypot(u, v * .9) - .38) / .09);
+    const focus = 1 - .45 * Math.min(1, Math.max(0, (Math.hypot(u, v * .9) - .26) / .16));
+    const a = (.04 + .96 * Math.pow(L0, 1.6)) * edge * focus;
+    let R = d[i*4], G = d[i*4+1], Bl = d[i*4+2];
+    if (tone === 'gold') { R = 255; G = 190 + 50 * L0; Bl = 80 + 110 * L0; }
+    else { const m = Math.max(R, G, Bl, 1), f = 255 / m; R = R * f * .85 + 38; G = G * f * .85 + 38; Bl = Bl * f * .85 + 38; }
+    pts.push({x: box.x + (c.x + (r() - .5) * .25) / S * box.s, y: box.y + (c.y + (r() - .5) * .25) / S * box.s,
+              r: Math.min(255, R), g: Math.min(255, G), b: Math.min(255, Bl), a: Math.min(1, a)});
+  }
+  return pts;
+}
+
+/* ================= Show timeline ================= */
+let show = null, t0 = 0, running = false, onEnd = null;
+function buildShow(img, name, tone){
+  const PINK = [255, 93, 143], GOLD = [255, 211, 107];
+  const steps = [];
+  steps.push({f: groundPts(), at: 0, dur: 0});
+  steps.push({f: cloudPts(), at: .6, dur: 3.2});
+  steps.push({f: finish(heartPts(N, 360, 480, 560, PINK)), at: 4.6, dur: 2.4});
+  const main = img ? finish(photoPts(img, N, {x: 50, y: 160, s: 620}, tone)) : finish(heartPts(N, 360, 480, 620, tone === 'gold' ? GOLD : PINK));
+  steps.push({f: main, at: 8.4, dur: 3});
+  let end = 16.5;
+  if (name) {
+    const n1 = Math.round(N * .72);
+    const top = img ? photoPts(img, n1, {x: 110, y: 120, s: 500}, tone) : heartPts(n1, 360, 400, 440, tone === 'gold' ? GOLD : PINK);
+    const words = textPts(name, N - n1, 360, 790, 640, 150, GOLD);
+    steps.push({f: finish(top.concat(words)), at: 16, dur: 3});
+    end = 25;
+  }
+  // Each drone gets its own small hover offset
+  const r = rng(21), ph = new Float32Array(N), sp = new Float32Array(N);
+  for (let i = 0; i < N; i++) { ph[i] = r() * 6.28; sp[i] = .8 + r() * .9; }
+  return {steps, end, ph, sp, name};
+}
+const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+
+function frame(now){
+  if (!running) return;
+  const t = (now - t0) / 1000;
+  draw(t);
+  if (t >= show.end) { running = false; draw(show.end); if (onEnd) onEnd(); return; }
+  requestAnimationFrame(frame);
+}
+function draw(t){
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.drawImage(bg, 0, 0);
+  // Twinkling stars
+  for (const s of stars) { ctx.globalAlpha = .35 + .35 * Math.sin(t * s.k + s.p); ctx.fillStyle = '#fff'; ctx.fillRect(s.x, s.y, s.s, s.s); }
+  if (!show) return;
+  // Which step are we in?
+  let k = 0; while (k + 1 < show.steps.length && t >= show.steps[k + 1].at) k++;
+  const cur = show.steps[k], prev = show.steps[Math.max(0, k - 1)];
+  const spread = Math.min(1.2, cur.dur * .4), fadeOut = t > show.end - 1.2 ? Math.max(0, (show.end - t) / 1.2) * .6 + .4 : 1;
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < N; i++) {
+    const A = prev.f[i], B = cur.f[i];
+    let p = cur.dur ? (t - cur.at - (i / N) * spread) / (cur.dur - spread) : 1;
+    p = ease(Math.max(0, Math.min(1, p)));
+    const hov = k === 0 ? 0 : 1.6;
+    const x = A.x + (B.x - A.x) * p + Math.sin(t * show.sp[i] + show.ph[i]) * hov;
+    const y = A.y + (B.y - A.y) * p + Math.cos(t * show.sp[i] * .8 + show.ph[i]) * hov;
+    const a = (A.a + (B.a - A.a) * p) * fadeOut;
+    if (a < .02) continue;
+    const r = A.r + (B.r - A.r) * p, g = A.g + (B.g - A.g) * p, b = A.b + (B.b - A.b) * p;
+    ctx.globalAlpha = Math.min(1, a);
+    ctx.drawImage(sprite(r | 0, g | 0, b | 0), x - 7, y - 7, 14, 14);
+  }
+  // Reflections in the water
+  ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .1;
+  ctx.save(); ctx.translate(0, 1135 * 1.35); ctx.scale(1, -.35); ctx.drawImage(cv, 0, 0, W, 1135, 0, 0, W, 1135); ctx.restore();
+  // Watermark
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = .55;
+  ctx.fillStyle = '#fff'; ctx.font = `600 22px ${FONT}`; ctx.textAlign = 'center';
+  ctx.fillText('Make yours: ' + shortUrl(), W/2, H - 34);
+  ctx.globalAlpha = 1;
+}
+function shortUrl(){ return (location.host + location.pathname).replace(/\.html$/, '').replace(/\/$/, '') || 'Drone Show'; }
+
+function play(cb){
+  onEnd = cb || (() => { $('controls').hidden = false; });
+  $('controls').hidden = true;
+  t0 = performance.now(); running = true;
+  requestAnimationFrame(frame);
+}
+
+/* ================= Start panel ================= */
+let photo = null;
+$('file').addEventListener('change', () => {
+  const f = $('file').files[0]; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    photo = img;
+    $('ph').innerHTML = ''; const th = new Image(); th.src = url; $('ph').appendChild(th);
+    $('drop-t').textContent = 'Photo ready'; $('drop-s').textContent = 'Tap to change';
+    $('err').textContent = '';
+  };
+  img.onerror = () => { $('err').textContent = "That file didn't open. Try a JPG or PNG photo."; };
+  img.src = url;
+});
+function begin(usePhoto){
+  if (usePhoto && !photo) { $('err').textContent = 'Choose a photo first, or use a heart.'; return; }
+  const name = $('name').value.trim().replace(/\s+/g, ' ').slice(0, 22);
+  const tone = document.querySelector('input[name="tone"]:checked').value;
+  show = buildShow(usePhoto ? photo : null, name, tone);
+  $('start').hidden = true;
+  play();
+}
+$('go').addEventListener('click', () => begin(true));
+$('heart').addEventListener('click', () => begin(false));
+$('replay').addEventListener('click', () => play());
+$('again').addEventListener('click', () => { running = false; $('controls').hidden = true; $('start').hidden = false; });
+
+/* ================= Save as video ================= */
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2600); }
+$('save').addEventListener('click', () => {
+  if (!window.MediaRecorder || !cv.captureStream) { toast("This browser can't save video. Try Chrome or Safari."); return; }
+  const types = ['video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  const mime = types.find(m => MediaRecorder.isTypeSupported(m)) || '';
+  const rec = new MediaRecorder(cv.captureStream(30), mime ? {mimeType: mime, videoBitsPerSecond: 6e6} : undefined);
+  const chunks = [];
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = async () => {
+    $('rec').hidden = true; $('controls').hidden = false; clearInterval(tick);
+    const type = rec.mimeType || mime || 'video/webm', ext = type.includes('mp4') ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, {type}), file = new File([blob], `drone-show.${ext}`, {type});
+    if (navigator.canShare && navigator.canShare({files: [file]})) {
+      try { await navigator.share({files: [file], text: 'My drone show ✨ Make yours: ' + location.href.split('#')[0]}); return; } catch (e) {}
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast('Video saved. Post it to your story.');
+  };
+  $('rec').hidden = false;
+  let left = Math.ceil(show.end);
+  $('rec-t').textContent = `Recording your video… ${left}s`;
+  const tick = setInterval(() => { left = Math.max(0, left - 1); $('rec-t').textContent = `Recording your video… ${left}s`; }, 1000);
+  rec.start(500);
+  play(() => setTimeout(() => rec.stop(), 300));
+});
+
+/* Idle sky behind the start panel */
+(function idle(now){ if (!running && !show) draw(now / 1000); if (!show) requestAnimationFrame(idle); })(0);
+</script>
+</body>
+</html>

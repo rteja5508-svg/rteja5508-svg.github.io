@@ -53,7 +53,7 @@ footer .by { margin-top: 18px; }
   <h1>Ravi's fun apps</h1>
   <p class="tag">1-minute tests about your food, your chai and your partner. Play, then tag your friends.</p>
   <ul class="chips">
-    <li><b>3</b> fun apps</li>
+    <li><b>4</b> fun apps</li>
     <li>No sign-up</li>
     <li>1 minute each</li>
   </ul>
@@ -66,6 +66,11 @@ footer .by { margin-top: 18px; }
 </header>
 
 <h2>Fun</h2>
+<a class="card" href="drone-show.html">
+  <img class="ic" src="drone-show.svg" alt="" width="52" height="52">
+  <span class="tx"><span class="nm">Drone Show <span class="new">NEW</span></span><span class="ds">Put any photo in the night sky with 1,400 drones. Add a name. Save the video.</span></span>
+  <span class="go">Open</span>
+</a>
 <a class="card" href="telugu-snack.html">
   <img class="ic" src="telugu-snack.svg" alt="" width="52" height="52">
   <span class="tx"><span class="nm">Telugu Snack Test <span class="new">NEW</span></span><span class="ds">Are you Garelu, Pesarattu or a Mirchi Bajji? 8 questions. Tag your friends.</span></span>
@@ -91,7 +96,7 @@ footer .by { margin-top: 18px; }
 <script>
 document.getElementById('share').onclick = async () => {
   const url = location.href.split('#')[0];
-  try { if (navigator.share) { await navigator.share({ title: "Ravi's fun apps", text: 'Which Telugu snack are you? When is your next couple fight? Try these 1-minute tests.', url }); return; } } catch (e) { return; }
+  try { if (navigator.share) { await navigator.share({ title: "Ravi's fun apps", text: 'Put your photo in the sky with drones. Which Telugu snack are you? When is your next couple fight? Try these free apps.', url }); return; } } catch (e) { return; }
   const t = document.getElementById('toast');
   try { await navigator.clipboard.writeText(url); t.textContent = 'Link copied'; } catch (e) { t.textContent = url; }
   t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 1800);
