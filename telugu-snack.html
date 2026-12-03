@@ -106,6 +106,7 @@
   .g60-why li{position:relative;padding-left:24px;color:rgba(245,239,224,.92);font-size:15px;line-height:1.45}
   .g60-why li::before{content:"✦";position:absolute;left:2px;top:0;color:#D4AF37}
   .g60-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .g60-tags span.on{background:#D4AF37;color:#0B0B0D;border-color:#D4AF37}
   .g60-tags span{border:1px solid rgba(212,175,55,.45);color:#E6C55A;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700}
   .g60-call{margin-top:12px;font-size:14px;color:rgba(245,239,224,.75)}
   .g60-call b{color:#D4AF37;white-space:nowrap}
@@ -191,7 +192,7 @@
       <div class="g60-logo">Golden <em>60</em></div>
       <p class="g60-line" id="g60-line"></p>
       <div class="g60-why">
-        <div class="g60-k">Why you need Golden 60</div>
+        <div class="g60-k" id="g60-why-k"></div>
         <ul id="g60-list"></ul>
       </div>
       <div class="g60-tags"><span>Health</span><span>Relationships</span><span>Money</span><span>Happiness</span></div>
@@ -236,7 +237,10 @@ const G60 = {
 
 /* ===== Golden 60 end card ===== */
 function g60Fill(o){
+  const ICON = {Health:'💪', Relationships:'❤️', Money:'💰', Happiness:'😊'};
   document.getElementById('g60-line').textContent = o.line;
+  document.getElementById('g60-why-k').textContent = `${ICON[o.pillar] || ''} The ${o.pillar.toLowerCase()} pillar`;
+  document.querySelectorAll('.g60-tags span').forEach(t => t.classList.toggle('on', t.textContent === o.pillar));
   const ul = document.getElementById('g60-list'); ul.innerHTML = '';
   (o.why || []).filter(Boolean).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
   if (Date.now() > new Date(G60.callAt).getTime() + 3 * 3600e3) document.getElementById('g60-call').textContent = 'Limited free slots';
@@ -419,11 +423,22 @@ function showResult(){
   $('r-tagname').textContent = bff.name;
   const msg = `I'm a ${S.name} ${S.emoji} "${S.line}" Which Telugu snack are you? ${pageUrl()}`;
   $('b-wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  const g60eat = {
+    garelu: 'You feed everyone first. Your own meals come last, at odd times.',
+    pootharekulu: 'Your sweet cravings hit hard, especially when you are stressed.',
+    pesarattu: 'Your mornings are healthy. Evenings are where the plan slips.',
+    punugulu: "You can't stop at one. Evening snacking is your weak spot.",
+    idli: 'You eat light, but it is mostly rice. Protein is usually missing.',
+    mirchi: 'You skip meals, then eat fried snacks when you are starving.',
+    osmania: 'Chai and biscuits fill your day more than you notice.',
+    pakodi: 'You eat by mood. Rain, stress or boredom means fried food.'
+  };
   g60Fill({
-    line: `You're ${S.name}. ${S.traits[0]}, ${S.traits[1].toLowerCase()}.`,
+    pillar: 'Health',
+    line: `You're ${S.name}. Your snack says a lot about how you eat.`,
     why: [
-      S.g60,
-      `Keep eating ${S.name}. Golden 60 shows you how, without gaining weight.`
+      g60eat[R.key],
+      'Want to learn how to eat the Telugu food you love and still stay healthy? That is what the Golden 60 health pillar teaches.'
     ]
   });
   go('v-result');

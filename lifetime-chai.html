@@ -128,6 +128,7 @@
   .g60-why li{position:relative;padding-left:24px;color:rgba(245,239,224,.92);font-size:15px;line-height:1.45}
   .g60-why li::before{content:"✦";position:absolute;left:2px;top:0;color:#D4AF37}
   .g60-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+  .g60-tags span.on{background:#D4AF37;color:#0B0B0D;border-color:#D4AF37}
   .g60-tags span{border:1px solid rgba(212,175,55,.45);color:#E6C55A;border-radius:9999px;padding:4px 10px;font-size:12.5px;font-weight:700}
   .g60-call{margin-top:12px;font-size:14px;color:rgba(245,239,224,.75)}
   .g60-call b{color:#D4AF37;white-space:nowrap}
@@ -266,7 +267,7 @@
       <div class="g60-logo">Golden <em>60</em></div>
       <p class="g60-line" id="g60-line"></p>
       <div class="g60-why">
-        <div class="g60-k">Why you need Golden 60</div>
+        <div class="g60-k" id="g60-why-k"></div>
         <ul id="g60-list"></ul>
       </div>
       <div class="g60-tags"><span>Health</span><span>Relationships</span><span>Money</span><span>Happiness</span></div>
@@ -311,7 +312,10 @@ const G60 = {
 
 /* ===== Golden 60 end card ===== */
 function g60Fill(o){
+  const ICON = {Health:'💪', Relationships:'❤️', Money:'💰', Happiness:'😊'};
   document.getElementById('g60-line').textContent = o.line;
+  document.getElementById('g60-why-k').textContent = `${ICON[o.pillar] || ''} The ${o.pillar.toLowerCase()} pillar`;
+  document.querySelectorAll('.g60-tags span').forEach(t => t.classList.toggle('on', t.textContent === o.pillar));
   const ul = document.getElementById('g60-list'); ul.innerHTML = '';
   (o.why || []).filter(Boolean).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
   if (Date.now() > new Date(G60.callAt).getTime() + 3 * 3600e3) document.getElementById('g60-call').textContent = 'Limited free slots';
@@ -489,13 +493,13 @@ function show(){
 
   const g60pct = Math.round(R.dailySugar / IDEAL_SUGAR * 100);
   g60Fill({
+    pillar: 'Health',
     line: `${IN(Math.round(R.litres))} litres of chai. ${smart(R.sugarKg)} kg of sugar.`,
     why: [
-      R.dailySugar === 0 ? 'No sugar in your chai. Good start. Now the rest of your plate.'
-        : g60pct >= 100 ? 'Your chai alone crosses your daily sugar limit.'
-        : `Your chai alone uses ${g60pct}% of your daily sugar limit.`,
-      "Golden 60 shows you how to keep your chai and still fix your health.",
-      `${rupees(R.money)} spent on chai. Golden 60 also helps you plan your money for 2027.`
+      R.dailySugar === 0 ? 'No sugar in your chai. But sugar hides in rice, biscuits and sweets too.'
+        : g60pct >= 100 ? 'Your chai alone crosses your daily sugar limit. Before you eat anything.'
+        : `Your chai alone uses ${g60pct}% of your daily sugar limit. Before you eat anything.`,
+      'Want to learn how to cut sugar and stay healthy, without giving up chai? That is what the Golden 60 health pillar teaches.'
     ]
   });
   const res = $('results');
